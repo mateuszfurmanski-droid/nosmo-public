@@ -1,2 +1,3 @@
-# nosmo-public
-Public website assets and distribution files for NOSMO. No application source or private data.
+# NOSMO public distribution
+
+Only approved customer-facing website and browser distribution assets are published here. Product source repositories, servers, databases, design archives, engineering records, credentials and internal process documents are private. All rights reserved. This repository is not an open-source grant.

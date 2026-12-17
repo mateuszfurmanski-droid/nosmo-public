@@ -1,0 +1,245 @@
+.crew-planner {
+  --crew-bar-height: 56px;
+  --crew-gutter: 7px;
+}
+.crew-bar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 3vw;
+  height: var(--crew-bar-height);
+  background: #101212;
+}
+.crew-brand { white-space: nowrap; }
+.crew-brand b { font-size: clamp(18px, 4vw, 23px); }
+.crew-brand em { margin-left: 3px; }
+.crew-bar #close, .person-heading button { min-width: 36px; font-size: 19px; line-height: 1; }
+.crew-total { min-width: 0; text-align: right; padding: 0 3px; }
+.crew-total span { color: #b7bebe; font-size: 10px; }
+.crew-total strong { color: #deff22; font-size: clamp(12px, 3vw, 18px); }
+.crew-menu { position: relative; }
+.crew-menu > summary {
+  min-height: 35px;
+  padding: 7px 10px;
+  border: 1px solid #454947;
+  border-radius: 7px;
+  background: #252929;
+  list-style: none;
+}
+.crew-menu > summary::-webkit-details-marker { display: none; }
+.crew-menu[open] > summary { border-color: #deff22; }
+.crew-menu-panel {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: -39px;
+  width: min(310px, calc(100vw - 24px));
+  max-height: calc(100dvh - 65px);
+  overflow: auto;
+  padding: 8px;
+  background: #1a1e1c;
+  border: 1px solid #51564a;
+  border-radius: 9px;
+  box-shadow: 0 8px 18px #0008;
+}
+.crew-menu-panel details > summary { padding: 8px; font-weight: 700; }
+.crew-menu-panel details + details { border-top: 1px solid #363c3b; }
+.crew-menu-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5px; margin: 3px 0 7px; }
+.crew-menu-panel p, .crew-menu-panel small { padding: 4px; font-size: 11px; }
+.crew-menu-panel #status:empty { display: none; }
+.crew-bar + main { padding-block: var(--crew-gutter); }
+#loading { margin: 12px 0; }
+#crew-lineup {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(max(62px, 20%), 1fr);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  background: #303131 url("./fitting/hall.webp") center / cover;
+  border: 1px solid #454947;
+  border-radius: 12px;
+}
+#crew-lineup button, .wardrobe-pose {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+  overflow: hidden;
+}
+#crew-lineup button {
+  display: grid;
+  place-items: center;
+  align-content: end;
+  scroll-snap-align: center;
+}
+#crew-lineup button:focus-visible, .wardrobe-pose:focus-visible {
+  outline: 2px solid #deff22;
+  outline-offset: -3px;
+}
+#crew-lineup canvas {
+  width: 100%;
+  max-width: 245px;
+  height: auto;
+  max-height: min(56dvh, 460px);
+  object-fit: contain;
+  object-position: center bottom;
+}
+#crew-lineup span {
+  max-width: 100%;
+  margin: 0 2px 6px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  overflow: hidden;
+  color: #f5f6ed;
+  background: #101312d9;
+  font-weight: 700;
+  font-size: clamp(10px, 1.75vw, 15px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#crew-lineup button[aria-expanded="true"]::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  inset: auto 20% 30px;
+  height: 7%;
+  border-radius: 50%;
+  border: 2px solid #deff22;
+  background: #deff2219;
+  pointer-events: none;
+}
+#crew-lineup button.unavailable span::after { content: " · Preview unavailable"; }
+
+#crew-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  margin-top: var(--crew-gutter);
+  height: calc(100dvh - var(--crew-bar-height) - 2 * var(--crew-gutter));
+  scroll-margin-top: calc(var(--crew-bar-height) + var(--crew-gutter));
+  overflow: hidden;
+  border: 1px solid #454947;
+  border-radius: 12px;
+  background: #171a19;
+}
+#fitting-view, .person-panel { min-width: 0; min-height: 0; }
+.person-panel { display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 6px; gap: 5px; }
+.person-heading {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 6px;
+  border-bottom: 1px solid #454947;
+}
+.person-switcher {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  max-width: 350px;
+  text-align: center;
+}
+.person-switcher button { min-height: 38px; }
+.person-heading h2 { margin: 0; font-size: clamp(14px, 3vw, 19px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.person-heading strong { color: #deff22; font-size: 12px; }
+.person-heading button { min-width: 38px; padding: 4px 6px; }
+#person-tabs { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: 4px; }
+#person-tabs button { padding-inline: 2px; min-height: 32px; }
+#person-tabs button[aria-pressed="true"] { border-color: #deff22; color: #deff22; }
+#wardrobe-host, #editor, #group-settings { min-height: 0; min-width: 0; }
+#editor, #group-settings { overflow: auto; }
+#group-settings label { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 5px; padding: 4px; }
+#group-settings input { width: 100%; min-width: 0; }
+.group-actions, .kit-links { display: flex; gap: 4px; flex-wrap: wrap; padding: 4px 0; }
+
+.wardrobe-view,
+.wardrobe-rail {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  gap: 4px;
+  padding: 5px;
+}
+.wardrobe-view {
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
+  text-align: center;
+  background: #303131 url("./fitting/hall.webp") center / cover;
+}
+.wardrobe-view small,
+.wardrobe-view a {
+  padding: 3px;
+  background: #101312cf;
+  border-radius: 5px;
+}
+.wardrobe-rail { grid-template-rows: auto minmax(0, 1fr) auto; padding: 0; }
+.wardrobe-rail > button { justify-self: start; }
+.wardrobe-pose { display: block; min-height: 0; }
+.wardrobe-pose canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: clamp(6px, 2vmin, 16px);
+  object-fit: contain;
+  object-position: center;
+}
+.wardrobe-controls { display: flex; justify-content: center; gap: 5px; }
+.wardrobe-controls button { min-height: 31px; padding: 3px 8px; }
+.wardrobe-filters { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(135px,100%),1fr)); gap: 4px; }
+.wardrobe-filters input, .wardrobe-filters select { width: 100%; }
+.wardrobe-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 7px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.wardrobe-product { padding: 5px; display: grid; align-content: start; gap: 4px; }
+.wardrobe-product.worn { border-color: #deff22; }
+.wardrobe-try {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.wardrobe-try img {
+  width: 100%;
+  height: clamp(66px, 14dvh, 135px);
+  object-fit: contain;
+  background: #fafafa;
+  border-radius: 5px;
+}
+@media (max-width: 600px) {
+  #crew-lineup { grid-auto-columns: minmax(max(55px, 20%), 1fr); }
+  #crew-lineup span { padding-inline: 3px; }
+  #crew-lineup button[aria-expanded="true"]::before { inset-block-end: 25px; }
+  .crew-bar { gap: 5px; }
+  .crew-bar button, .crew-menu > summary, #crew-workspace button { padding-block: 6px; }
+}
+
+/* Mobile: stack fitting view, buttons never off-screen */
+@media(max-width:720px){
+ .crew-bar{grid-template-columns:minmax(0,1fr) auto auto;flex-wrap:wrap}
+ .crew-total{display:none}
+ .person-panel{grid-template-columns:minmax(0,1fr)!important}
+ #fitting-view{max-height:42dvh}
+ .person-heading{flex-wrap:wrap}
+ #person-tabs button,.kit-links button,.group-actions button{min-height:44px;white-space:normal}
+ .kit-links,.group-actions{display:flex;flex-wrap:wrap;gap:6px}
+ .entry{flex-wrap:wrap}
+}

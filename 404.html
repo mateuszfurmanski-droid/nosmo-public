@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NOSMO | Page not found</title>
+<link rel="icon" href="/assets/nosmo-logo.png">
+<link rel="stylesheet" href="/assets/site-v2.css">
+<script>
+(() => {
+  const route = location.pathname.match(/^\/apps\/nexus\/([a-z0-9/_-]+)$/i)?.[1];
+  if (!route) return;
+  const target = new URL('/apps/nexus/', location.origin);
+  target.searchParams.set('route', route);
+  target.hash = location.hash;
+  location.replace(target);
+})();
+</script>
+</head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="/"><img class="brand-logo" src="/assets/NOSMO_LOGO_LONG_TRANSPARENT.svg" alt="NOSMO Technology"></a></div></header>
+<main class="page not-found"><section class="panel"><p class="eyebrow">404</p><h1>Page not found.</h1><p>The requested page could not be found.</p><div class="actions"><a class="button primary" href="/">Return to NOSMO</a><a class="button" href="/assets/apparel/crew/">Shop workwear</a></div></section></main>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mandatory Uneek Clothing — T-Shirts, Polos, Hoodies &amp; Trousers | NOSMO Work Apparel</title>
+<meta name="description" content="Mandatory line: buy Uneek T-shirts, polo shirts, sweatshirts, hoodies and work trousers from NOSMO Work Apparel. Fixed prices, order by email.">
+<link rel="canonical" href="https://nosmotechnology.co.uk/assets/apparel/crew/uneek.html">
+<link rel="icon" type="image/svg+xml" href="./brand/nosmo-emblem.svg">
+<style>
+:root{color-scheme:dark;--ink:#f2f4ed;--mute:#b2b6ac;--lime:#deff22;--line:#44483e;background:#11130f;color:var(--ink);font-family:Inter,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,48px);padding-bottom:70px}
+h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.048em;line-height:.98;margin:0 0 12px}
+h2{font-size:22px;margin:34px 0 14px;letter-spacing:-.02em}
+p{margin:0}.sub{color:var(--mute);line-height:1.5;max-width:720px}
+a{color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#171914;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.ph{width:100%;aspect-ratio:1/1;background:#20231c;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:20px}
+.ph strong{color:var(--ink);font-size:28px;letter-spacing:.04em}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sku{color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.04em}
+.line{display:inline-block;align-self:flex-start;border:1px solid var(--lime);color:var(--lime);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.card h3{margin:0;font-size:18px;line-height:1.25}
+.desc{color:var(--mute);font-size:14px;line-height:1.45;flex:1}
+.price{font-size:26px;font-weight:850}
+.price small{font-size:13px;color:var(--mute);font-weight:600}
+label{font-size:13px;font-weight:650;display:block}
+select,input{width:100%;margin-top:5px;padding:10px;border:1px solid #62685b;border-radius:9px;background:#11130f;color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:1fr 84px;gap:9px}
+.total{color:var(--mute);font-size:14px}
+.total strong{color:var(--ink)}
+.order{display:block;text-align:center;background:var(--lime);color:#171914;font-weight:850;text-decoration:none;padding:13px;border-radius:10px;margin-top:4px}
+.order:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.note{color:var(--mute);font-size:14px;line-height:1.55;margin-top:28px;max-width:760px}
+.back{display:inline-block;margin-bottom:20px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← NOSMO Work Apparel shop</a>
+<h1>Mandatory Uneek clothing — full range</h1>
+<p class="sub">Mandatory line — basic, everyday workwear at fixed prices. Choose a size and quantity, then order by email — we confirm stock and send payment details. UK mainland delivery £7.99 per order — the same standard delivery across the NOSMO shop. Prices are the full price you pay for the item; no extra charges are added to the item price.</p>
+<p class="note xmas" style="margin:14px 0 0;border-left:3px solid #deff22;padding-left:10px">Christmas and New Year: we cannot promise a delivery date over the holidays. Ask us for a date before you pay.</p><script>if(new Date()>new Date("2027-01-04"))document.querySelectorAll(".xmas").forEach(e=>e.remove())</script>
+
+<h2>T-shirts & polo shirts</h2>
+<div class="grid" id="tops"></div>
+<h2>Sweatshirts & hoodies</h2>
+<div class="grid" id="sweats"></div>
+<h2>Fleeces</h2>
+<div class="grid" id="fleeces"></div>
+<h2>Jackets & body warmers</h2>
+<div class="grid" id="jackets"></div>
+<h2>Shirts</h2>
+<div class="grid" id="shirts"></div>
+<h2>Hi-vis</h2>
+<div class="grid" id="hivis"></div>
+<h2>Trousers, shorts & jog bottoms</h2>
+<div class="grid" id="trousers"></div>
+<h2>Headwear</h2>
+<div class="grid" id="headwear"></div>
+<h2>PPE</h2>
+<div class="grid" id="ppe"></div>
+
+<p class="note">Shown in Black unless stated. Sizes are subject to availability — if your size or colour is out of stock we will tell you before you pay and offer an alternative or a refund. Need another colour or a leg length? Say so in your order email and we will confirm before you pay. Company logo: clothing on this page can be personalised — tap “Add your logo / Personalise” on the garment. Each garment has its own menu: positions, print areas and method (DTF print or embroidery) change per garment, hi-vis logos are kept clear of reflective tape, and a visual proof is approved by you before production. PPE masks are not personalised.</p>
+</main>
+<script>
+const TOP = ['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL'];
+const WAIST = ['28','30','32','34','36','38','40','42','44','46','48','50','52'].map(n => n + ' waist');
+const LADIES = ['UK 8','UK 10','UK 12','UK 14','UK 16','UK 18','UK 20','UK 22','UK 24'];
+const sizes = (list, max) => list.slice(0, list.indexOf(max) + 1);
+const products = [
+  {group:'tops', sku:'GR11', name:"Uneek Eco Poloshirt", price:6.44, img:'https://www.workwear.co.uk/user/products/large/uneek-gr11-classic-unisex-polo-shirt-bottle-green-01.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'GR21', name:"Uneek Eco Sweatshirt", price:9.42, img:'https://images.uneekclothing.com/colour-highres/GR21-Eco-Sweatshirt-Charcoal-Front.jpeg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'GR31', name:"Uneek Eco T-Shirt", price:4.53, img:'https://images.uneekclothing.com/colour-highres/GR31-Eco-T-Shirt-Charcoal-Front.jpeg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'GR51', name:"Uneek Eco Hoodie", price:14.58, img:'https://assets.myworkwear.co.uk/products/4/GR51-Eco-Hoodie-Black-Front-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'headwear', sku:'UC410', name:"Uneek Heavyweight Cuffed Beanie", price:2.31, img:'https://www.safetecdirect.co.uk/prodimg/UC410_11_Zoom.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UX1', name:"Uneek UX Polo", price:4.39, img:'https://assets.myworkwear.co.uk/products/113/UX01-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC101', name:"Uneek Classic Pique Poloshirt", price:4.84, img:'./photos/crew-packs/uneek-uc101-black.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC102', name:"Uneek Heavyweight Poloshirt", price:7.77, img:'https://assets.myworkwear.co.uk/products/6/UC102-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC103', name:"Uneek Childrens Classic Poloshirt", price:4.53, img:'https://assets.myworkwear.co.uk/products/7/UC103-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC104', name:"Uneek Heavyweight Cotton Poloshirt", price:8.85, img:'https://assets.myworkwear.co.uk/products/8/UC104_M_780-standard-1.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC105', name:"Uneek Active Pique Poloshirt", price:4.66, img:'https://assets.myworkwear.co.uk/products/9/UC105-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC106', name:"Uneek Ladies Pique Poloshirt", price:5.71, img:'https://assets.myworkwear.co.uk/products/10/UC106-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC107', name:"Uneek Contrast Pique Poloshirt", price:11.26, img:'https://cdn.gopromotional.ie/images/products/poloshirts/sp-2022-UC107-Contrast-Poloshirt-Navy.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC108', name:"Uneek Deluxe Poloshirt", price:6.02, img:'https://assets.myworkwear.co.uk/products/11/UC108-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC112', name:"Uneek Classic Cotton Poloshirt", price:5.73, img:'https://old.workandweardirect.co.uk/images/products/navy/large/uneek-classic-cotton-poloshirt-uc112.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC113', name:"Uneek Longsleeve Classic Poloshirt", price:7.93, img:'https://assets.myworkwear.co.uk/products/13/UC113-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC114', name:"Uneek Mens Active Cotton Poloshirt", price:4.96, img:'https://assets.myworkwear.co.uk/products/14/UC114-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC115', name:"Uneek Ladies Active Cotton Poloshirt", price:4.96, img:'https://www.ept-workwear.co.uk/user/products/uc115-bk-h_large.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC116', name:"Uneek Childrens Active Cotton Poloshirt", price:4.18, img:'https://cdn.ecommercedns.uk/files/3/246623/5/16460355/uneek-180gsm-polo-shirt-navy-uc116.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC117', name:"Uneek Two Tone Poloshirt", price:8.85, img:'https://assets.myworkwear.co.uk/products/17/UC117-BC-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC121', name:"Uneek Processable Poloshirt", price:8.92, img:'https://www.ept-workwear.co.uk/user/products/uc121-bk-h_large.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC122', name:"Uneek Jersey Poloshirt", price:5.66, img:'https://assets.myworkwear.co.uk/products/19/UC122-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC123', name:"Uneek Sports Poloshirt", price:11.68, img:'https://old.workandweardirect.co.uk/images/products/black-red/uneek-sports-poloshirt-uc123.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC124', name:"Uneek Olympic Poloshirt", price:4.60, img:'https://www.prontodirect.co.uk/app/uploads/2024/05/UC124-RD-H.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC125', name:"Uneek Mens Ultra Cool Poloshirt", price:5.95, img:'https://assets.myworkwear.co.uk/products/22/UC125-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC126', name:"Uneek Ladies Ultra Cool Poloshirt", price:5.95, img:'https://www.safetecdirect.co.uk/prodimg/UC126_8_Zoom.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC127', name:"Uneek Mens Ultra Cool Workwear Poloshirt", price:6.09, img:'https://www.ept-workwear.co.uk/user/products/uc127-bk-h_large.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC128', name:"Uneek Ladies Ultra Cool Workwear Poloshirt", price:6.09, img:'https://assets.myworkwear.co.uk/products/25/UC128-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UX3', name:"Uneek UX Sweatshirt", price:7.19, img:'https://assets.myworkwear.co.uk/products/114/UXX03-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UX7', name:"Uneek UX Childrens Sweatshirt", price:6.44, img:'https://cdn.gopromotional.co.uk/images/products/sweatshirts/sp-2022-UX7-genesis-kids-sweatshirt-charcoal.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC201', name:"Uneek Heavyweight Sweatshirt", price:11.26, img:'https://assets.myworkwear.co.uk/products/26/UC201-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC202', name:"Uneek Childrens Classic Sweatshirt", price:7.08, img:'https://cdn.gopromotional.ie/images/products/sweatshirts/sp-2022-UC202-Childrens-Sweatshirt-Brown.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC203', name:"Uneek Classic Sweatshirt", price:7.99, img:'./photos/crew-packs/uneek-uc203-black.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC204', name:"Uneek Classic V-Neck Sweatshirt", price:10.97, img:'https://cdn.ecommercedns.uk/files/0/232520/1/9137491/uneek-premium-v-neck-sweatshirt-navy-uc204.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC205', name:"Uneek Olympic Sweatshirt", price:7.72, img:'https://cdn.gopromotional.co.uk/images/products/sweatshirts/sp-2022-UC205-Olympic-Sweatshirt-Navy.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC206', name:"Uneek Childrens Classic V-Neck Sweatshirt", price:7.43, img:'https://images.uneekclothing.com/colour-highres/UC206-MR-H.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC207', name:"Uneek Childrens Classic Cardigan", price:8.35, img:'https://www.totalworkwear.co.uk/user/products/large/UC207-BG-FRONT.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC211', name:"Uneek Ladies Deluxe Crew Neck Sweatshirt", price:8.57, img:'https://personalised.clothing/Products/Images/66520/UC211-Ladies-Deluxe-Crew-Neck-Sweatshirt-1.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC212', name:"Uneek Deluxe Sweat Jacket", price:10.55, img:'https://www.theblackshack.ltd/wp-content/uploads/2024/03/UC212-Charcoal-scaled.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC217', name:"Uneek Two Tone Sweatshirt", price:12.96, img:'https://www.bksafetywear.co.uk/user/products/Uneek%20Clothing%20UC217%20Two%20Tone%20Sweatshirt%20Black%20Charcoal.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC301', name:"Uneek Classic T-Shirt", price:3.38, img:'./photos/crew-packs/uneek-uc301-black.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC302', name:"Uneek Heavyweight T-Shirt", price:4.08, img:'https://assets.myworkwear.co.uk/products/37/UC302-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC306', name:"Uneek Childrens Classic T-Shirt", price:2.41, img:'https://www.arionshop.co.uk/images/ww/products/Childrens%20Clothing/UC306%20-%20Uneek%20-%20Classic%20Childrens%20T-Shirt%20-%20Navy.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC314', name:"Uneek Long Sleeve Classic T-Shirt", price:5.10, img:'https://images.uneekclothing.com/model-highres/UC314_M_1457.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC315', name:"Uneek Mens Ultra Cool T-Shirt", price:3.63, img:'https://assets.myworkwear.co.uk/products/40/UC315-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC316', name:"Uneek Ladies Ultra Cool T-Shirt", price:3.68, img:'https://www.safetecdirect.co.uk/prodimg/UC316_1_Zoom.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC317', name:"Uneek Classic V-Neck T-Shirt", price:3.40, img:'https://www.safetecdirect.co.uk/prodimg/UC317_3_Zoom.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC318', name:"Uneek Ladies Classic T-Shirt", price:3.12, img:'https://images.uneekclothing.com/model-highres/UC318_W_1063.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC319', name:"Uneek Ladies Classic V-Neck T-Shirt", price:3.19, img:'https://assets.myworkwear.co.uk/products/44/UC319-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC320', name:"Uneek Olympic T-Shirt", price:2.97, img:'https://images.uneekclothing.com/colour-highres/UC320-WH-H.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'tops', sku:'UC402', name:"Uneek Classic Rugby Shirt", price:12.60, img:'https://assets.myworkwear.co.uk/products/46/UC402-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UX4', name:"Uneek UX Hooded Sweatshirt", price:9.27, img:'https://assets.myworkwear.co.uk/products/115/UXX04-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UX8', name:"Uneek UX Childrens Hooded Sweatshirt", price:8.64, img:'https://cdn.gopromotional.co.uk/images/products/sweatshirts/sp-2022-UX8-genesis-kids-hooded-sweatshirt-maroon.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC501', name:"Uneek Heavyweight Hooded Sweatshirt", price:15.99, img:'https://assets.myworkwear.co.uk/products/48/UC501-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC502', name:"Uneek Classic Hooded Sweatshirt", price:11.99, img:'https://assets.myworkwear.co.uk/products/49/UC502-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC503', name:"Uneek Childrens Classic Hooded Sweatshirt", price:10.34, img:'https://cdn.ecommercedns.uk/files/8/269238/4/55468624/uc503-ja-h.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC504', name:"Uneek Classic Full Zip Hooded Sweatshirt", price:16.56, img:'https://assets.myworkwear.co.uk/products/51/UC504-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC505', name:"Uneek Ladies Classic Full Zip Hooded Sweatshirt", price:15.08, img:'https://images.uneekclothing.com/model-highres/UC505_W_302.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC506', name:"Uneek Childrens Classic Full Zip Hooded Sweatshirt", price:11.89, img:'https://assets.myworkwear.co.uk/products/53/UC506-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC507', name:"Uneek Contrast Hooded Sweatshirt", price:14.99, img:'https://assets.myworkwear.co.uk/products/54/UC507-BD-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC508', name:"Uneek Olympic Hooded Sweatshirt", price:5.95, img:'https://old.workandweardirect.co.uk/images/products/navy/large/uneek-navy-olympic-hooded-sweatshirt-uc508.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC509', name:"Uneek Deluxe Hooded Sweatshirt", price:13.68, img:'https://assets.myworkwear.co.uk/products/55/UC509-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC510', name:"Uneek Ladies Deluxe Hooded Sweatshirt", price:10.55, img:'https://cdn.gopromotional.co.uk/images/products/sweatshirts/sp-2022-UC510-Ladies-Deluxe-Hooded-Sweatshirt-Red.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'sweats', sku:'UC517', name:"Uneek Two Tone Hooded Sweatshirt", price:14.73, img:'https://cdn.gopromotional.co.uk/images/products/sweatshirts/sp-2022-UC517-Two-Tone-Hooded-Sweatshirt-BlackCharcoal.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'trousers', sku:'UX9', name:"Uneek UX Jog Bottoms", price:9.49, img:'https://images.uneekclothing.com/model-highres/UX9_0484.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'trousers', sku:'UC521', name:"Uneek Childrens Jog Bottoms", price:10.05, img:'https://personalised.clothing/Products/Images/40698/uc521-childrens-jog-bottoms-large.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'trousers', sku:'UC522', name:"Uneek Deluxe Jog Bottoms", price:10.62, img:'https://www.logomeup.co.uk/assets/product-images/Uneek/UC522NY-600.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'fleeces', sku:'UX5', name:"Uneek UX Full Zip Fleece", price:10.69, img:'https://assets.myworkwear.co.uk/products/116/UXX05-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'fleeces', sku:'UC601', name:"Uneek Heavyweight Full Zip Fleece Jacket", price:14.51, img:'https://assets.myworkwear.co.uk/products/59/UC601-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'fleeces', sku:'UC602', name:"Uneek Classic Quarter Zip Fleece Jacket", price:13.31, img:'https://assets.myworkwear.co.uk/products/60/UC602-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'fleeces', sku:'UC603', name:"Uneek Childrens Classic Full Zip Fleece Jacket", price:10.12, img:'https://assets.myworkwear.co.uk/products/61/UC603-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'fleeces', sku:'UC604', name:"Uneek Classic Full Zip Fleece Jacket", price:11.68, img:'https://assets.myworkwear.co.uk/products/62/UC604-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'fleeces', sku:'UC605', name:"Uneek Classic Reversible Fleece Jacket", price:21.88, img:'https://assets.myworkwear.co.uk/products/63/UC605-BK-H-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'fleeces', sku:'UC606', name:"Uneek Childrens Classic Reversible Fleece Jacket", price:17.84, img:'https://www.yourworkwear.co.uk/store/image/cache/catalog/data/uneek/Chidrenswear/UC606/childrens-reversible-fleece-jacketuc606-117-2-384x384.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'fleeces', sku:'UC608', name:"Uneek Ladies Classic Full Zip Fleece Jacket", price:10.90, img:'https://images.uneekclothing.com/model-highres/UC608_Hero%20Image.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'fleeces', sku:'UC617', name:"Uneek Two Tone Full Zip Fleece Jacket", price:16.57, img:'https://www.workwear.co.uk/user/products/UC617-uneek-two-tone-work-fleece-black-yellow-1.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'jackets', sku:'UX10', name:"Uneek UX Printable Soft Shell Jacket", price:16.43, img:'https://assets.myworkwear.co.uk/products/120/UX10-BK_L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'jackets', sku:'UC611', name:"Uneek Deluxe Full Zip Soft Shell Jacket", price:31.65, img:'https://assets.myworkwear.co.uk/products/66/UC611-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'jackets', sku:'UC612', name:"Uneek Classic Full Zip Soft Shell Jacket", price:19.54, img:'https://assets.myworkwear.co.uk/products/67/UC612-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'jackets', sku:'UC613', name:"Uneek Ladies Classic Soft Shell Jacket", price:19.54, img:'https://images.uneekclothing.com/model-highres/UC613_W_2277.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'jackets', sku:'UC620', name:"Uneek Premium Outdoor Jacket", price:22.44, img:'https://assets.myworkwear.co.uk/products/70/UC620-NY-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'jackets', sku:'UC621', name:"Uneek Deluxe Outdoor Jacket", price:24.21, img:'https://www.ace-embroidery.co.uk/wp-content/uploads/2022/03/UC621-M-H.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'jackets', sku:'UC630', name:"Uneek Active Jacket", price:15.93, img:'https://worklinesafety.co.uk/media/catalog/product/cache/dedf3426d6c0dfca2920091e97585339/u/c/uc630nb.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'jackets', sku:'UC640', name:"Uneek Super Pro Body Warmer", price:18.12, img:'https://assets.myworkwear.co.uk/products/73/UC640-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'shirts', sku:'UC701', name:"Uneek Mens Pinpoint Oxford Full Sleeve Shirt", price:13.59, img:'https://assets.myworkwear.co.uk/products/74/UC701-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'shirts', sku:'UC702', name:"Uneek Mens Pinpoint Oxford Half Sleeve Shirt", price:12.53, img:'https://images.uneekclothing.com/model-highres/UC702_M_2158.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'shirts', sku:'UC703', name:"Uneek Ladies Pinpoint Oxford Full Sleeve Shirt", price:12.74, img:'https://www.bksafetywear.co.uk/user/products/UC703%20Ladies%20Pinpoint%20Oxford%20Full%20Sleeve%20Shirt%20Black.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'shirts', sku:'UC704', name:"Uneek Ladies Pinpoint Oxford Half Sleeve Shirt", price:11.40, img:'https://assets.myworkwear.co.uk/products/77/UC704-WH-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'shirts', sku:'UC709', name:"Uneek Mens Poplin Full Sleeve Shirt", price:11.54, img:'https://www.fala-arbeitsschutz.de/images/product_images/popup_images/373-UC709-HB-.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'shirts', sku:'UC710', name:"Uneek Mens Poplin Half Sleeve Shirt", price:10.69, img:'https://images.uneekclothing.com/colour-highres/UC710-BU-H.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'shirts', sku:'UC711', name:"Uneek Ladies Poplin Full Sleeve Shirt", price:10.97, img:'https://cdn.ecommercedns.uk/files/3/246623/7/16461017/uneek-full-sleeve-shirt-black-uc711_medium.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'shirts', sku:'UC712', name:"Uneek Ladies Poplin Half Sleeve Shirt", price:9.84, img:'https://www.workwearexpress.com/media/catalog/product/cache/1366e688ed42c99cd6439df4031862c6/u/c/uc712_black.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'shirts', sku:'UC713', name:"Uneek Mens Long Sleeve Tailored Fit Shirt", price:11.47, img:'https://images.uneekclothing.com/colour-highres/UC713-WH-H.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'shirts', sku:'UC714', name:"Uneek Mens Short Sleeve Tailored Fit Shirt", price:10.69, img:'https://images.uneekclothing.com/colour-highres/UC714-LB-H.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'hivis', sku:'UC801', name:"Uneek Hi-Vis Safety Waistcoat", price:2.07, img:'https://www.workwear.co.uk/user/products/large/uneek-uc801-hi-vis-polyester-safety-vest-yellow-2026-1a-web.jpg', desc:"Mandatory line. Lightweight 120gsm polyester waistcoat, two reflective bands and braces, hook-and-loop front. Maker’s rating for the plain garment: EN ISO 20471 Class 2 (Yellow or Orange).", sizes:TOP, colour:'Yellow or Orange (state which in your email)'},
+  {group:'hivis', sku:'UC802', name:"Uneek Long Sleeve Hi-Vis Safety Waistcoat", price:4.89, img:'https://gocustom.com/10900-thickbox_default/uc802-uneek-clothing-long-sleeve-safety-waist-coat.jpg', desc:"Mandatory line. Long-sleeve 120gsm polyester waistcoat, two reflective bands and braces, hook-and-loop front. Maker’s rating for the plain garment: Class 3 (Yellow or Orange).", sizes:TOP, colour:'Yellow or Orange (state which in your email)'},
+  {group:'hivis', sku:'UC803', name:"Uneek Hi-Vis Road Safety Jacket", price:19.68, img:'https://assets.myworkwear.co.uk/products/86/UC803-OR-L-standard.webp', desc:"Mandatory line. Waterproof padded road safety jacket, 300D PU-coated polyester with taped seams, concealed hood and phone pocket. Maker’s rating for the plain garment: Class 3 (Yellow or Orange).", sizes:sizes(TOP.slice(1),'4XL'), colour:'Yellow or Orange (state which in your email)'},
+  {group:'hivis', sku:'UC804', name:"Uneek Hi-Vis Bomber Jacket", price:19.68, img:'https://assets.myworkwear.co.uk/products/87/UC804-OR-L-standard.webp', desc:"Mandatory line. Waterproof bomber jacket, PU-coated polyester with hood and reflective bands. Maker’s rating for the plain garment: EN ISO 20471 Class 3, rain protection EN 343 3:1 (Yellow or Orange).", sizes:sizes(TOP.slice(1),'4XL'), colour:'Yellow or Orange (state which in your email)'},
+  {group:'hivis', sku:'UC805', name:"Uneek Hi-Vis Polo Shirt", price:10.12, img:'https://old.orderuniform.co.uk/wp-content/uploads/2017/07/UC805-Yellow.jpg', desc:"Mandatory line. Short-sleeve 250gsm polyester piqué polo with three-button placket and two reflective bands.", sizes:sizes(TOP.slice(1),'4XL'), colour:'Yellow or Orange (state which in your email)'},
+  {group:'hivis', sku:'UC806', name:"Uneek Childrens Hi-Vis Waistcoat", price:2.19, img:'https://www.ept-workwear.co.uk/user/products/uc806-orange-front_large.jpg', desc:"Mandatory line. Children’s 120gsm polyester waistcoat with reflective bands and braces, hook-and-loop front. Choose by age. Not workplace PPE for adults.", sizes:['Age 4-6','Age 7-9','Age 10-13'], colour:'Yellow or Orange (state which in your email)'},
+  {group:'hivis', sku:'UC807', name:"Uneek Hi-Vis Trousers", price:9.35, img:'https://www.ace-embroidery.co.uk/wp-content/uploads/2022/03/UC807-M-L.jpg', desc:"Mandatory line. Shower-proof PU-coated polyester over-trousers with elasticated waist, two front pockets and adjustable ankles. Maker’s rating for the plain garment: Class 1, rain protection EN 343 3:1 (Yellow or Orange).", sizes:TOP.slice(1), colour:'Yellow or Orange (state which in your email)'},
+  {group:'hivis', sku:'UC808', name:"Uneek Hi-Vis Polo Shirt", price:9.27, img:'https://assets.myworkwear.co.uk/products/91/UC808-Orange-Front-standard.webp', desc:"Mandatory line. Breathable 175gsm recycled polyester polo, three-button placket, reflective bands and braces, UPF 40+. Maker’s rating for the plain garment: EN ISO 20471 Class 2 (Yellow or Orange).", sizes:TOP, colour:'Yellow or Orange (state which in your email)'},
+  {group:'hivis', sku:'UC810', name:"Uneek Hi-Vis Short Sleeve T-Shirt", price:7.95, img:'https://assets.myworkwear.co.uk/products/92/UC810-Orange-Front-standard.webp', desc:"Mandatory line. Breathable 175gsm recycled polyester T-shirt, reflective bands and braces, UPF 40+. Maker’s rating for the plain garment: EN ISO 20471 Class 2 (Yellow or Orange).", sizes:TOP, colour:'Yellow or Orange (state which in your email)'},
+  {group:'hivis', sku:'UC812', name:"Uneek Hi-Vis Executive Waistcoat", price:4.67, img:'https://images.uneekclothing.com/model-highres/UC812%20Yellow-Royal%20on%20Female%20Model-Front.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'ppe', sku:'UC850', name:"Uneek Type IIR Surgical Disposable Mask", price:0.75, img:'https://cdn.sellerscommerce.com/images/5435/uc850-m-h.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'ppe', sku:'UC851', name:"Uneek Type 1 Youth Disposable Mask", price:0.75, img:'https://topworkwear.uk/wp-content/uploads/2024/07/uneekmask-450x221.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'ppe', sku:'UC852', name:"Uneek KN95 Protective Mask", price:1.35, img:'https://www.ibexworkwear.co.uk/cdn/shop/products/UC852-M-H_c66ca8a2-a767-404b-ac3b-f7d7e2e21307_1200x.jpg?v=1632047893', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'ppe', sku:'UC853', name:"Uneek Anti-Microbial Washable Face Mask", price:1.95, img:'https://images.uneekclothing.com/colour-highres/UC853-BK-H.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:TOP, colour:'As shown / choose in email'},
+  {group:'trousers', sku:'UC901', name:"Uneek Workwear Trousers", price:11.82, img:'https://assets.myworkwear.co.uk/products/7278/UC901-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:WAIST, colour:'As shown / choose in email'},
+  {group:'trousers', sku:'UC902', name:"Uneek Cargo Trousers", price:12.78, img:'https://assets.myworkwear.co.uk/products/7279/UC902-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:WAIST, colour:'As shown / choose in email'},
+  {group:'trousers', sku:'UC903', name:"Uneek Action Trousers", price:14.92, img:'https://assets.myworkwear.co.uk/products/7280/UC903-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:WAIST, colour:'As shown / choose in email'},
+  {group:'trousers', sku:'UC904', name:"Uneek Cargo Trousers with Knee Pad Pockets", price:14.03, img:'https://assets.myworkwear.co.uk/products/7281/UC904-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:WAIST, colour:'As shown / choose in email'},
+  {group:'trousers', sku:'UC905', name:"Uneek Ladies Cargo Trousers", price:13.19, img:'https://assets.myworkwear.co.uk/products/102/UC905-BlacL-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:LADIES, colour:'As shown / choose in email'},
+  {group:'trousers', sku:'UC906', name:"Uneek Super Pro Trousers", price:24.46, img:'https://assets.myworkwear.co.uk/products/7282/UC906-BK-L-standard.webp', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:WAIST, colour:'As shown / choose in email'},
+  {group:'trousers', sku:'UC907', name:"Uneek Mens Cargo Shorts", price:11.33, img:'https://www.bksafetywear.co.uk/user/products/Uneek%20Clothing%20UC907%20Mens%20Cargo%20Shorts%20Black%281%29.jpg', desc:'Mandatory line. Colour and size confirmed before payment.', sizes:WAIST, colour:'As shown / choose in email'},
+];
+const DELIVERY = 7.99;
+const money = n => '£' + n.toFixed(2);
+for (const p of products) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.sku = p.sku;
+  card.dataset.line = 'mandatory';
+  let media;
+  if (p.img) {
+    media = document.createElement('img');
+    media.src = p.img; media.alt = p.name; media.loading = 'lazy'; media.decoding = 'async';
+    media.referrerPolicy = 'no-referrer';
+  } else {
+    media = document.createElement('div');
+    media.className = 'ph';
+    media.setAttribute('role', 'img');
+    media.setAttribute('aria-label', p.name + ' — photo to follow');
+    media.innerHTML = '<strong></strong><span>Photo to follow</span>';
+    media.querySelector('strong').textContent = p.sku;
+  }
+  const body = document.createElement('div'); body.className = 'body';
+  body.innerHTML =
+    '<p class="line">Mandatory</p>' +
+    '<p class="sku">Uneek ' + p.sku + '</p>' +
+    '<h3></h3><p class="desc"></p>' +
+    '<p class="price">' + money(p.price) + ' <small>each</small></p>' +
+    '<div class="row"><label>Size<select class="size"></select></label>' +
+    '<label>Qty<input class="qty" type="number" min="1" max="999" value="1" inputmode="numeric"></label></div>' +
+    '<p class="total"></p>' +
+    '<a class="order" href="#">Order by email</a>';
+  body.querySelector('h3').textContent = p.name;
+  body.querySelector('.desc').textContent = p.desc;
+  const size = body.querySelector('.size');
+  for (const s of p.sizes) size.add(new Option(s, s));
+  size.value = p.sizes.includes('M') ? 'M' : (p.sizes.includes('32 waist') ? '32 waist' : p.sizes[Math.floor(p.sizes.length / 2)]);
+  const qty = body.querySelector('.qty');
+  const total = body.querySelector('.total');
+  const order = body.querySelector('.order');
+  const update = () => {
+    const q = Math.max(1, Math.min(999, parseInt(qty.value, 10) || 1));
+    total.innerHTML = 'Total incl. £7.99 delivery: <strong>' + money(p.price * q + DELIVERY) + '</strong>';
+    const subject = 'Order — ' + p.name + ' (' + p.sku + ')';
+    const text = [
+      'Hello NOSMO,', '',
+      'I would like to order:',
+      p.name + ' (' + p.sku + ') — Mandatory',
+      'Colour: ' + p.colour,
+      'Size: ' + size.value,
+      'Quantity: ' + q,
+      'Item price: ' + money(p.price) + ' each',
+      'Items total: ' + money(p.price * q),
+      'UK mainland delivery: £7.99',
+      'Order total: ' + money(p.price * q + DELIVERY),
+      '', 'Name:', 'Delivery address:', 'Phone:',
+      'Leg length / other colour / logo (optional):'
+    ].join('\n');
+    order.href = 'mailto:hello@nosmo.tech?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(text);
+  };
+  size.addEventListener('change', update);
+  qty.addEventListener('input', update);
+  update();
+  card.append(media, body);
+  document.getElementById(p.group).append(card);
+}
+</script>
+<script src="./personalise.js?v=7"></script>
+<script src="./fit-buttons.js?v=hivis1"></script>
+</body>
+</html>

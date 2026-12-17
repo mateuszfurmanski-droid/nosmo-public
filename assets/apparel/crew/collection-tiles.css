@@ -1,0 +1,69 @@
+/* Collection colours belong to catalogue thumbnails only. */
+:is([data-tier="mandatory" i], [data-series="Mandatory" i]) {
+  --tile-paper: #fff;
+}
+:is([data-tier="professional" i], [data-series="Professional" i], .crew-product) {
+  --tile-paper: #d5d6d3;
+}
+:is([data-tier="quantum" i], [data-series="Quantum" i]) {
+  --tile-paper: #353a40;
+  --tile-light: radial-gradient(ellipse at center, #ffffff30, transparent 70%);
+  --tile-ink: #fff;
+}
+.footwear-collection .supplier-stage.footwear-stage,
+.collection .card .photo-zoom, .crew-product .crew-product-photo,
+.catalogue-entry-card[data-tier] .photo-zoom,
+#products article[data-series] .product-photo {
+  background: var(--tile-light, none) var(--tile-paper, white);
+  isolation: isolate;
+}
+#products article[data-series] .tile { color: var(--tile-ink, #101010); }
+#products article[data-series] .tile b { color: #101010; }
+#products article[data-series] .tile svg { color: #101010; }
+.footwear-collection .footwear-stage .supplier-image img,
+#products article[data-series] .product-photo img,
+.crew-product .crew-product-photo img {
+  background: transparent;
+  mix-blend-mode: normal;
+  filter: url("./studio.svg#paper") drop-shadow(0 3px 3px #0002);
+}
+/* Full-bleed photos may include people and scenery. Keep their colours intact. */
+.collection .card .photo-zoom img,
+.catalogue-entry-card[data-tier] .photo-zoom img {
+  box-sizing: border-box;
+  padding: clamp(5px, 1vw, 12px);
+}
+.collection .card .photo-zoom { aspect-ratio: 1; }
+.collection .studio-tile { width: 89%; margin: auto; }
+.collection .card .photo-zoom[data-frame="flat"] img {
+  object-fit: contain; filter: url("./studio.svg#paper");
+}
+.studio-tile {
+  position: relative; display: block; width: 100%; aspect-ratio: 1;
+  background: white url("./photos/studio-bases.png") no-repeat;
+  background-size: 300% 200%; isolation: isolate;
+}
+.studio-tile > span {
+  position: absolute; mix-blend-mode: screen; filter: contrast(1.45);
+}
+.home-tile:has(.studio-tile) { background: white; }
+.shop-hero { background: #efeeea; }
+.shop-hero > img { width: 55%; left: auto; right: 0; object-fit: contain; object-position: center; }
+.shop-hero::after { background: linear-gradient(90deg,#111510 0%,#111510ec 30%,transparent 66%); }
+@media (max-width: 700px) {
+  .shop-hero > img { width: 100%; height: 67%; object-position: right top; }
+  .shop-hero::after { background: linear-gradient(0deg,#111510 0%,#111510e6 35%,transparent 75%); }
+}
+.footwear-collection .footwear-stage .supplier-image img[src*="diadora-"] {
+  filter: url("./studio.svg#grey-paper") drop-shadow(0 3px 3px #0002);
+}
+#products article > a.tile-kit {
+  display: grid !important; place-items: center; position: absolute; left: 0; bottom: 0;
+  width: 44px; height: 44px; color: #e4ff46; font: 600 24px/1 system-ui;
+  text-decoration: none; z-index: 2;
+}
+#products .tile-kit::before {
+  content: ""; position: absolute; inset: 7px; background: #10130ef2;
+  border-radius: 2px; z-index: -1;
+}
+#products article:has(.tile-kit) .tile i { left: 44px; }

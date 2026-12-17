@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="paper" color-interpolation-filters="sRGB">
+    <!-- Fade only near-white studio backgrounds on catalogue thumbnails. -->
+    <feColorMatrix type="matrix" values="1 0 0 0 0
+                                         0 1 0 0 0
+                                         0 0 1 0 0
+                                         -3 -3 -3 0 8.8" result="matte"/>
+    <feComposite in="SourceGraphic" in2="matte" operator="in"/>
+  </filter>
+  <filter id="grey-paper" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.4 -2.6 -5 0 5.6" result="matte"/>
+    <feComposite in="SourceGraphic" in2="matte" operator="in"/>
+  </filter>
+</svg>

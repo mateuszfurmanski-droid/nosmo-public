@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mandatory PPE — Helmets, Eyewear &amp; Respirators | NOSMO Work Apparel</title>
+<meta name="description" content="Mandatory line: buy Portwest safety helmets, safety glasses, goggles and FFP3 respirators from NOSMO Work Apparel. Fixed prices, order by email.">
+<link rel="canonical" href="https://nosmotechnology.co.uk/assets/apparel/crew/ppe.html">
+<link rel="icon" type="image/svg+xml" href="./brand/nosmo-emblem.svg">
+<style>
+:root{color-scheme:dark;--ink:#f2f4ed;--mute:#b2b6ac;--lime:#deff22;--line:#44483e;background:#11130f;color:var(--ink);font-family:Inter,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:clamp(16px,4vw,48px);padding-bottom:70px}
+h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.048em;line-height:.98;margin:0 0 12px}
+h2{font-size:22px;margin:34px 0 14px;letter-spacing:-.02em}
+p{margin:0}.sub{color:var(--mute);line-height:1.5;max-width:720px}
+a{color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#171914;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.sku{color:var(--mute);font-size:13px;font-weight:700;letter-spacing:.04em}
+.line{display:inline-block;align-self:flex-start;border:1px solid var(--lime);color:var(--lime);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.card h3{margin:0;font-size:18px;line-height:1.25}
+.desc{color:var(--mute);font-size:14px;line-height:1.45;flex:1}
+.price{font-size:26px;font-weight:850}
+.price small{font-size:13px;color:var(--mute);font-weight:600}
+label{font-size:13px;font-weight:650;display:block}
+select,input{width:100%;margin-top:5px;padding:10px;border:1px solid #62685b;border-radius:9px;background:#11130f;color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:1fr 84px;gap:9px}
+.order{display:block;text-align:center;background:var(--lime);color:#171914;font-weight:850;text-decoration:none;padding:13px;border-radius:10px;margin-top:4px}
+.order:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.note{color:var(--mute);font-size:14px;line-height:1.55;margin-top:28px;max-width:760px}
+.back{display:inline-block;margin-bottom:20px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← NOSMO Work Apparel shop</a>
+<h1>Mandatory helmets, eyewear &amp; respirators</h1>
+<p class="sub">Mandatory line — basic, everyday PPE at fixed prices. Choose a colour and quantity, then order by email — we confirm stock and send payment details. UK mainland delivery £7.99 per order. Prices are the full price you pay for the item; no extra charges are added to the item price.</p>
+<p class="note xmas" style="margin:14px 0 0;border-left:3px solid #deff22;padding-left:10px">Christmas and New Year: we cannot promise a delivery date over the holidays. Ask us for a date before you pay.</p><script>if(new Date()>new Date("2027-01-04"))document.querySelectorAll(".xmas").forEach(e=>e.remove())</script>
+
+<h2>Mandatory safety helmets</h2>
+<div class="grid" id="helmets"></div>
+
+<h2>Mandatory eye protection</h2>
+<div class="grid" id="eyewear"></div>
+
+<h2>Mandatory respirators</h2>
+<div class="grid" id="respirators"></div>
+
+<p class="note">PPE must be selected for the hazards of your workplace and used following the manufacturer instructions supplied with the product. Helmets and eye protection are one size unless stated. If a colour is out of stock we will tell you before you pay and offer an alternative or a refund.</p>
+</main>
+<script>
+const products = [
+  {line:'Mandatory', group:'helmets', sku:'PS57', name:'Portwest Expertbase Wheel Safety Helmet', price:12.99,
+   img:'https://assets.myworkwear.co.uk/products/5414/PS57WHR-thumbnail.webp',
+   desc:'Wheel-ratchet adjustment 55–62 cm, 4-point textile harness, soft sweatband. One size.',
+   colours:['White','Yellow']},
+  {line:'Mandatory', group:'helmets', sku:'PS55', name:'Portwest Endurance Helmet', price:15.99,
+   img:'https://assets.myworkwear.co.uk/products/5413/PS55BKR-thumbnail.webp',
+   desc:'Vented ABS shell, 6-point textile harness, wheel ratchet and 4-point chin strap included. One size.',
+   colours:['Black','White','Yellow','Orange','Royal Blue','Green']},
+  {line:'Mandatory', group:'helmets', sku:'PS53', name:'Portwest Height Endurance Helmet', price:22.99,
+   img:'https://assets.myworkwear.co.uk/products/5411/PS53BKR-thumbnail.webp',
+   desc:'Peakless shell for work at height, unvented ABS, 6-point harness, wheel ratchet 52–63 cm, chin strap included. One size.',
+   colours:['Black','White','Yellow','Orange','Red','Royal Blue']},
+  {line:'Mandatory', group:'eyewear', sku:'PW35', name:'Portwest Safeguard Safety Glasses', price:3.99,
+   img:'https://assets.myworkwear.co.uk/products/5509/PW35CLR-thumbnail.webp',
+   desc:'Clear polycarbonate lens, nylon frame, adjustable temples and arm length. One size.',
+   colours:['Clear']},
+  {line:'Mandatory', group:'eyewear', sku:'PW21', name:'Portwest Indirect Vent Goggles', price:2.99,
+   img:'https://assets.myworkwear.co.uk/products/5444/PW21CLR-thumbnail.webp',
+   desc:'Flexible PVC frame, indirect ventilation, adjustable headband. Fits over most prescription glasses. One size.',
+   colours:['Clear']},
+  {line:'Mandatory', group:'eyewear', sku:'PS20', name:'Portwest Dynamic Plus KN Safety Glasses', price:7.99,
+   img:'https://assets.myworkwear.co.uk/products/5384/PS20CLR-thumbnail.webp',
+   desc:'Wrap-around lens with anti-scratch (K) and anti-fog (N) coatings, metal-free frame. One size.',
+   colours:['Clear','Smoke']},
+  {line:'Mandatory', group:'respirators', sku:'P351', name:'Portwest FFP3 Valved Dolomite Fold Flat Respirator — pack of 20', price:26.99,
+   img:'https://assets.myworkwear.co.uk/products/5292/P351WHR-thumbnail.webp',
+   desc:'FFP3 valved fold-flat respirators, individually wrapped, pack of 20. One size.',
+   colours:['White']}
+];
+const money = n => '£' + n.toFixed(2);
+for (const p of products) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.sku = p.sku;
+  card.dataset.line = 'mandatory';
+  const img = document.createElement('img');
+  img.src = p.img; img.alt = p.name; img.loading = 'lazy'; img.decoding = 'async';
+  const body = document.createElement('div'); body.className = 'body';
+  body.innerHTML =
+    '<p class="line">Mandatory</p>' +
+    '<p class="sku">Portwest ' + p.sku + '</p>' +
+    '<h3></h3><p class="desc"></p>' +
+    '<p class="price">' + money(p.price) + ' <small>each</small></p>' +
+    '<div class="row"><label>Colour<select class="colour"></select></label>' +
+    '<label>Qty<input class="qty" type="number" min="1" max="999" value="1" inputmode="numeric"></label></div>' +
+    '<a class="order" href="#">Order by email</a>';
+  body.querySelector('h3').textContent = p.name;
+  body.querySelector('.desc').textContent = p.desc;
+  const colour = body.querySelector('.colour');
+  for (const c of p.colours) colour.add(new Option(c, c));
+  const qty = body.querySelector('.qty');
+  const order = body.querySelector('.order');
+  const update = () => {
+    const q = Math.max(1, Math.min(999, parseInt(qty.value, 10) || 1));
+    const subject = 'Order — ' + p.name + ' (' + p.sku + ')';
+    const text = [
+      'Hello NOSMO,', '',
+      'I would like to order:',
+      p.name + ' (' + p.sku + ')',
+      'Colour: ' + colour.value,
+      'Quantity: ' + q,
+      'Item price: ' + money(p.price) + ' each',
+      'Items total: ' + money(p.price * q),
+      'UK mainland delivery: £7.99',
+      'Order total: ' + money(p.price * q + 7.99),
+      '', 'Name:', 'Delivery address:', 'Phone:'
+    ].join('\n');
+    order.href = 'mailto:hello@nosmo.tech?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(text);
+  };
+  colour.addEventListener('change', update);
+  qty.addEventListener('input', update);
+  update();
+  card.append(img, body);
+  document.getElementById(p.group).append(card);
+}
+</script>
+<script src="./fit-buttons.js?v=hivis1"></script>
+</body>
+</html>

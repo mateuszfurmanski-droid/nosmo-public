@@ -1,0 +1,47 @@
+/* Mobile UX fixes 2026-12-16: nothing off-screen, filters combine, buyable only. */
+html,body{overflow-x:clip;max-width:100%}
+img,video,svg{max-width:100%}
+main{box-sizing:border-box}
+button,a,input,select,textarea{box-sizing:border-box}
+.shop-nav{flex-wrap:wrap;gap:6px}
+.shop-menu-panel{position:fixed;left:8px;right:8px;top:68px;width:auto;max-height:calc(100dvh - 80px);z-index:60}
+.line-filter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.line-filter button{min-height:44px;padding:8px 12px;border:1px solid #555c4e;border-radius:999px;background:#191c18;color:#f2f4ed}
+.line-filter button[aria-pressed="true"]{background:#deff22;color:#111;border-color:#deff22}
+.line-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.line-card{min-width:0;overflow-wrap:anywhere}
+dialog{box-sizing:border-box;max-width:calc(100vw - 12px)}
+.viewer-head{flex-wrap:wrap}
+.viewer-head h2{min-width:0;overflow-wrap:anywhere}
+.filters,.actions,.trade-tabs,.glove-filters,.footwear-filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button,.actions button,.actions a,.trade-tabs button{min-height:44px}
+.bar{flex-wrap:wrap}
+.bar .cta{flex:1 1 auto}
+/* Buyable only: hide quote/guide-only entry points from menu and hero. */
+.shop-menu-panel [data-range="Footwear"],.shop-menu-panel [data-range="Gloves"],.shop-menu-panel [data-range="Trades"],.shop-menu-panel [data-range="Business"],.shop-menu-panel [data-range="Brands"],
+.shop-menu-panel a[href*="multibrand"],.shop-menu-panel a[href*="crew-packs"],.shop-menu-panel a[href*="designs.html"]{display:none!important}
+@media(max-width:720px){
+ main{padding-inline:10px}
+ .shop-hero{min-height:auto;padding:20px 16px}
+ .shop-hero h2{font-size:clamp(52px,15vw,76px)}
+ .hero-actions{display:grid;grid-template-columns:1fr;max-width:none}
+ .hero-actions .cta{width:100%}
+ .nosmo-series{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .nosmo-series button{white-space:normal;overflow-wrap:anywhere;padding:8px 3px;font-size:13px}
+ .nosmo-series button small{display:none}
+ .line-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .line-card-body{padding:10px}
+ .line-card-price{font-size:20px}
+ .grid,.home-categories,.footwear-grid,.range-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}
+ .viewer-body{display:block!important;overflow:auto}
+ .product-sidebar,#photo-details{padding:12px}
+ dialog{width:calc(100vw - 12px)!important;max-height:94dvh}
+ .fields{grid-template-columns:1fr}
+ .order-card{grid-template-columns:minmax(0,1fr)}
+ .home-crew{flex-direction:column;align-items:stretch}
+ .site-footer{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ .line-grid,.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .shop-icon{width:40px;height:40px}
+}

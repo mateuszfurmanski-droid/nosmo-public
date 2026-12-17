@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Build a NOSMO crew pack of 5 or 10 garments. Mix sizes, from £90.99 with your company logo and UK delivery included."><link rel="canonical" href="https://nosmotechnology.co.uk/assets/apparel/crew/crew-packs.html"><meta property="og:type" content="website"><meta property="og:site_name" content="NOSMO Work Apparel"><meta property="og:title" content="Outfit your crew | NOSMO Work Apparel"><meta property="og:description" content="Build a NOSMO crew pack of 5 or 10 garments. Mix sizes, from £90.99 with your company logo and UK delivery included."><meta property="og:url" content="https://nosmotechnology.co.uk/assets/apparel/crew/crew-packs.html"><meta property="og:image" content="https://nosmotechnology.co.uk/assets/apparel/crew/photos/share/crew.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<title>Outfit your crew | NOSMO Work Apparel</title>
+<link rel="icon" href="./brand/nosmo-emblem.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#101310;--panel:#191e18;--ink:#f4f5ed;--mute:#bbc3b6;--line:#40483c;--lime:#deff22;--danger:#ffb3a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:inherit}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+[hidden]{display:none!important}
+.top,main{width:min(100% - 32px,1080px);margin-inline:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px}
+.top a:first-child{display:inline-flex;align-items:center;min-height:44px}
+.top img{width:123px;height:auto}
+.top a:last-child{font-size:.9rem;color:var(--mute);text-underline-offset:4px}
+.hero{border:1px solid var(--line);background:linear-gradient(115deg,#1d2b1e,#161b16);padding:clamp(24px,6vw,56px);margin:0 0 clamp(24px,4vw,42px)}
+.hero h1{font-size:clamp(2.1rem,7vw,4.3rem);line-height:.99;letter-spacing:-.045em;margin:0 0 .44em}
+.hero p{max-width:46ch;margin:0;color:var(--mute);font-size:clamp(1rem,2.2vw,1.13rem)}
+form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(275px,1fr);gap:clamp(18px,3vw,32px)}
+.form-main,.summary{min-width:0}
+.form-main{display:grid;gap:24px}
+fieldset{min-width:0;padding:0;border:0;margin:0}
+legend{font-weight:750;font-size:1.2rem;margin-bottom:12px;padding:0}
+.choices{display:grid;gap:7px}
+.garments{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice{position:relative;min-width:0;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);padding:12px;font-weight:650}
+.choice:has(input:checked){background:#293820;border-color:var(--lime)}
+.choice input{accent-color:var(--lime);margin:0;flex:none}
+.choice small{display:block;color:var(--mute);font-size:.82rem;font-weight:500}
+.garment-choice{display:grid;grid-template-columns:auto 1fr;align-content:start}
+.garment-choice img{grid-column:1/-1;display:block;width:100%;height:clamp(105px,15vw,175px);object-fit:contain;background:#fff}
+.size-guide{margin-top:12px;color:var(--mute)}
+.size-guide summary{min-height:44px;display:list-item;padding-block:9px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.size-guide p{margin:0 0 10px}
+.size-guide table{width:100%;border-collapse:collapse;text-align:left;color:var(--ink)}
+.size-guide th,.size-guide td{border-bottom:1px solid var(--line);padding:7px 5px}
+.size-guide td{font-variant-numeric:tabular-nums}
+.extended-sizes{margin-top:10px}
+.extended-sizes summary{min-height:44px;padding-block:9px;cursor:pointer}
+.size-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.size-row label{font-weight:700}
+.counter{display:grid;grid-template-columns:44px 52px 44px;gap:4px}
+.counter button,input,textarea{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:2px}
+.counter button{min-height:44px;font-size:1.2rem}
+.counter input{text-align:center;width:100%;padding:5px;appearance:textfield}
+.counter input::-webkit-inner-spin-button,.counter input::-webkit-outer-spin-button{appearance:none;margin:0}
+.counter button:hover{border-color:var(--lime)}
+.field{display:grid;gap:5px;font-size:.92rem;font-weight:650}
+.field input,.field textarea{width:100%;min-height:45px;padding:10px 12px}
+.field small{color:var(--mute);font-weight:500}
+.field textarea{min-height:90px;resize:vertical}
+.summary{align-self:start;position:sticky;top:14px;background:var(--panel);border:1px solid var(--line);padding:clamp(18px,3vw,25px)}
+.summary h2{font-size:1.38rem;margin:0 0 8px}
+.summary p{margin:0 0 12px}
+#size-status{color:var(--lime);font-weight:720}
+#size-status[data-invalid]{color:var(--danger)}
+.summary .summary-note{color:var(--mute);font-size:.92rem}
+.action,.copy{min-height:48px;width:100%;padding:10px 14px;border-radius:2px;border:1px solid var(--lime);font-weight:780}
+.action{color:#141711;background:var(--lime)}
+.copy{color:var(--ink);background:transparent;margin-top:8px;border-color:var(--line)}
+#email-copy{margin-top:14px;display:grid;gap:7px}
+#email-copy textarea{width:100%;min-height:160px;padding:8px}
+#form-feedback{font-size:.9rem;margin-top:10px}
+footer{margin:30px 0 44px;font-size:.92rem;color:var(--mute)}
+footer a{text-underline-offset:3px}
+@media(max-width:720px){form{grid-template-columns:1fr}.summary{position:static}.top{min-height:62px}.garment-choice{grid-template-columns:1fr;padding:6px;gap:5px}.garment-choice img{grid-column:auto}.garment-choice small{font-size:.75rem}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a href="./" aria-label="NOSMO Work Apparel home"><img src="./brand/nosmo-wordmark.svg" alt="NOSMO"></a>
+ <a href="./?collection=crew-workwear">Back to crew workwear</a>
+</header>
+<main>
+ <section class="hero" aria-labelledby="crew-title">
+  <h1 id="crew-title">Outfit your crew</h1>
+  <p>Choose 5 or 10 black garments, mix sizes and add your company logo. Prices shown include a left-chest logo, setup and UK mainland delivery.</p>
+  <p class="xmas" style="border-left:3px solid #deff22;padding-left:10px;margin-top:14px">Christmas and New Year: printed crew packs need a proof first, so we cannot promise a delivery date over the holidays. Ask us for a date before you pay.</p><script>if(new Date()>new Date("2027-01-04"))document.querySelectorAll(".xmas").forEach(e=>e.remove())</script>
+ </section>
+ <form id="crew-request">
+  <div class="form-main">
+   <fieldset>
+    <legend>Garment</legend>
+    <div class="choices garments">
+     <label class="choice garment-choice"><img src="./photos/crew-packs/uneek-uc301-black.webp" width="720" height="960" alt=""><input type="radio" name="garment" value="tee" checked><span>Cotton T-shirts<small>Uneek UC301</small></span></label>
+     <label class="choice garment-choice"><img src="./photos/crew-packs/uneek-uc101-black.webp" width="720" height="960" alt=""><input type="radio" name="garment" value="polo"><span>Piqué polos<small>Uneek UC101</small></span></label>
+     <label class="choice garment-choice"><img src="./photos/crew-packs/uneek-uc203-black.webp" width="720" height="960" alt=""><input type="radio" name="garment" value="sweatshirt"><span>Crewneck sweatshirts<small>Uneek UC203</small></span></label>
+    </div>
+   </fieldset>
+   <fieldset>
+    <legend>Pack size</legend>
+    <div class="choices two">
+     <label class="choice"><input type="radio" name="pack" value="5" checked> 5 garments</label>
+     <label class="choice"><input type="radio" name="pack" value="10"> 10 garments</label>
+    </div>
+   </fieldset>
+   <fieldset>
+    <legend>Sizes and quantities</legend>
+    <details class="size-guide">
+     <summary>Garment measurements</summary>
+     <p>Lay a similar garment flat. Measure across the chest 2.5 cm below the armholes and from the neck point at the shoulder to the hem.</p>
+     <table><caption id="size-caption"></caption><thead><tr><th scope="col">Size</th><th scope="col">Chest width</th><th scope="col">Length</th></tr></thead><tbody id="size-measurements"></tbody></table>
+    </details>
+    <div id="size-rows"></div>
+    <details class="extended-sizes">
+     <summary>More sizes · XS and 3XL–6XL</summary>
+     <div id="extended-size-rows"></div>
+    </details>
+   </fieldset>
+   <fieldset>
+    <legend>Logo placement</legend>
+    <div class="choices two">
+     <label class="choice"><input type="radio" name="placement" value="Left chest" checked> Left chest</label>
+     <label class="choice"><input type="radio" name="placement" value="Left chest and back"> Chest and back</label>
+    </div>
+   </fieldset>
+   <label class="field">UK delivery postcode <input name="postcode" autocomplete="postal-code" maxlength="12" required></label>
+   <label class="field">Anything else? <small>Optional</small><textarea name="notes" rows="3" maxlength="500"></textarea></label>
+  </div>
+  <aside class="summary" aria-labelledby="summary-title">
+   <h2 id="summary-title">Your crew pack</h2>
+   <p id="pack-summary"></p>
+   <p id="pack-price" style="font-size:1.7rem;font-weight:800;margin:0"></p>
+   <p id="price-note" class="summary-note"></p>
+   <p id="size-status" aria-live="polite"></p>
+   <p class="summary-note">Your email opens with the pack details filled in. Attach your logo if you have it. We confirm stock and send a proof and invoice before production.</p>
+   <button type="submit" class="action">Order by email</button>
+   <button type="button" class="copy" id="copy-request">Copy request</button>
+   <div id="email-copy" hidden><label for="request-text">Email to <a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></label><textarea id="request-text" readonly></textarea></div>
+   <p id="form-feedback" aria-live="polite"></p>
+  </aside>
+ </form>
+ <noscript><p>To request a crew pack by email, <a href="mailto:hello@nosmo.tech?subject=NOSMO%20crew%20pack%20quote">contact NOSMO</a> with your sizes, logo position and UK postcode.</p></noscript>
+ <footer>Need work trousers? <a href="./?collection=trousers">Browse the trousers range</a>.<br><br>NOSMO Technology Limited · Registered in England and Wales, company no. 16963588 · Registered office: Flat 3, 45 Longwood Gate, Huddersfield HD3 4UP · hello@nosmo.tech · <a href="./privacy.html" style="color:#deff22">Privacy</a></footer>
+</main>
+<script type="module">
+import {crewProducts as garments, crewSizes as sizes} from './crew-products.js';
+
+const form = document.getElementById('crew-request');
+const status = document.getElementById('size-status');
+const feedback = document.getElementById('form-feedback');
+const requestText = document.getElementById('request-text');
+const query = new URLSearchParams(location.search);
+if (Object.hasOwn(garments, query.get('garment'))) form.elements.garment.value = query.get('garment');
+if (['5','10'].includes(query.get('pack'))) form.elements.pack.value = query.get('pack');
+
+const inputs = sizes.map((size,index) => {
+ const row = document.createElement('div');
+ const label = document.createElement('label');
+ const group = document.createElement('div');
+ const input = document.createElement('input');
+ row.className = 'size-row';
+ group.className = 'counter';
+ label.textContent = size;
+ label.htmlFor = input.id = 'size-' + size;
+ input.type = 'number';
+ input.inputMode = 'numeric';
+ input.value = '0';
+ input.min = '0';
+ input.max = '10';
+ input.step = '1';
+ input.required = true;
+ function changeButton(symbol, action, change) {
+   const button = document.createElement('button');
+   button.type = 'button';
+   button.textContent = symbol;
+   button.setAttribute('aria-label', action + ' size ' + size);
+   button.addEventListener('click', () => {
+     input.value = String(Math.min(10, Math.max(0,(Number(input.value) || 0) + change)));
+     update();
+   });
+   return button;
+ }
+ group.append(changeButton('−','Remove one',-1),input,changeButton('+','Add one',1));
+ row.append(label,group);
+ document.getElementById(index >= 1 && index <= 5 ? 'size-rows' : 'extended-size-rows').append(row);
+ return input;
+});
+
+function packSelection() {
+ const pack = Number(form.elements.pack.value);
+ const counts = inputs.map(input => Number(input.value));
+ return {pack, counts, total:counts.reduce((sum, count) => sum + count, 0)};
+}
+function updateSizeGuide() {
+ const garment = garments[form.elements.garment.value];
+ document.getElementById('size-caption').textContent = garment.code + ' · measurements in cm';
+ const body = document.getElementById('size-measurements');
+ body.replaceChildren(...garment.measurements.map(([width,length], index) => {
+   const row = document.createElement('tr');
+   const size = document.createElement('th');
+   size.scope = 'row';
+   size.textContent = sizes[index];
+   row.append(size);
+   for (const measurement of [width,length]) {
+     const cell = document.createElement('td');
+     cell.textContent = measurement.toString();
+     row.append(cell);
+   }
+   return row;
+ }));
+}
+const packPrices = {tee:{5:'£90.99',10:'£140.99'},polo:{5:'£103.99',10:'£164.99'},sweatshirt:{5:'£131.99',10:'£206.99'}};
+function priceFor(pack) {
+ const value = packPrices[form.elements.garment.value][pack];
+ return form.elements.placement.value === 'Left chest' ? value : value + ' + back print';
+}
+function update() {
+ const {pack, total} = packSelection();
+ const garment = garments[form.elements.garment.value];
+ document.getElementById('pack-summary').textContent = pack + ' × ' + garment.name.toLowerCase() + ' · Black';
+ status.textContent = total === pack
+   ? total + ' of ' + pack + ' garments assigned'
+   : total > pack ? 'Remove ' + (total - pack) + ' from your sizes'
+   : 'Assign ' + (pack - total) + ' more to sizes';
+ status.toggleAttribute('data-invalid',total > pack);
+ document.getElementById('pack-price').textContent = priceFor(pack);
+ document.getElementById('price-note').textContent = form.elements.placement.value === 'Left chest'
+   ? 'Logo, setup and delivery included. Sizes above 2XL may cost more; we confirm before you pay.'
+   : 'The back print is priced separately; we confirm the total before you pay.';
+ feedback.textContent = '';
+ document.getElementById('email-copy').hidden = true;
+}
+function request() {
+ if (!form.reportValidity()) return null;
+ const {pack, counts, total} = packSelection();
+ if (total !== pack) {
+   feedback.textContent = 'The size quantities must add up to ' + pack + '.';
+   inputs[1].focus();
+   return null;
+ }
+ const postcode = form.elements.postcode.value.trim().toUpperCase();
+ if (!postcode) {
+   feedback.textContent = 'Enter your delivery postcode.';
+   form.elements.postcode.focus();
+   return null;
+ }
+ const garment = garments[form.elements.garment.value];
+ const breakdown = sizes.map((size,index) => counts[index] ? size + ' × ' + counts[index] : '').filter(Boolean);
+ const notes = form.elements.notes.value.trim();
+ return {
+   subject:'NOSMO crew pack order · ' + pack + ' ' + garment.name.toLowerCase(),
+   body:['Hello NOSMO,','','I would like to order the following crew pack.','',
+     'Garment: Uneek ' + garment.code + ' · ' + garment.name + ' (black)','Quantity: ' + pack,
+     'Sizes: ' + breakdown.join(', '),'Logo print: ' + form.elements.placement.value,
+     'UK delivery postcode: ' + postcode, 'Price shown: ' + priceFor(pack), ...(notes ? ['','Notes: ' + notes] : [])
+   ].join('\n')
+ };
+}
+form.addEventListener('input',event => {
+ if (event.target.name === 'garment') updateSizeGuide();
+ update();
+});
+form.addEventListener('submit',event => {
+ event.preventDefault();
+ const message = request();
+ if (!message) return;
+ showRequest(message);
+ location.href = 'mailto:hello@nosmo.tech?subject=' + encodeURIComponent(message.subject) + '&body=' + encodeURIComponent(message.body);
+});
+function showRequest(message) {
+ const plain = 'To: hello@nosmo.tech\nSubject: ' + message.subject + '\n\n' + message.body;
+ requestText.value = plain;
+ document.getElementById('email-copy').hidden = false;
+ return plain;
+}
+document.getElementById('copy-request').addEventListener('click',async () => {
+ const message = request();
+ if (!message) return;
+ const plain = showRequest(message);
+ try {
+   await navigator.clipboard.writeText(plain);
+   feedback.textContent = 'Request copied. Paste it into your email app.';
+ } catch {
+   requestText.focus();
+   requestText.select();
+   feedback.textContent = 'Your request is selected. Copy it into your email app.';
+ }
+});
+updateSizeGuide();
+update();
+</script>
+</body>
+</html>
