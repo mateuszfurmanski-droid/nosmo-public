@@ -1,3 +1,4 @@
+import {markItem} from './item-traits.js';
 import { qualityLine } from './quality-lines.js?v=1';
 
 const feed = 'https://nosmo-crew-quotes.mateusz-furmanski.chatgpt.site/api/catalogue';
@@ -85,6 +86,7 @@ export function mountCatalogueEntries({ section, grid, dialog, gallery }) {
     button.append(image, price);
     button.addEventListener('click', () => open(item, button));
     article.append(button);
+    markItem(article, item);
     return article;
   }
 

@@ -185,6 +185,16 @@ const inputs = sizes.map((size,index) => {
  return input;
 });
 
+// A showroom selection allocates only the requested pieces. Leave the rest for the customer.
+const sizeIndex = sizes.indexOf(query.get('size'));
+const requestedQty = Number(query.get('qty'));
+if (query.get('garment') === 'polo' && sizeIndex >= 0 && Number.isInteger(requestedQty) &&
+    requestedQty > 0 && requestedQty <= Number(form.elements.pack.value)) {
+ inputs[sizeIndex].value = String(requestedQty);
+ const extended = inputs[sizeIndex].closest('details');
+ if (extended) extended.open = true;
+}
+
 function packSelection() {
  const pack = Number(form.elements.pack.value);
  const counts = inputs.map(input => Number(input.value));

@@ -1,0 +1,71 @@
+/* A frame occupies no layout space and never intercepts the product controls. */
+:is([data-tone=multi],[data-item-frame=multi]) { --trait:#ffc740 }
+:is([data-tone=set],[data-item-frame=set]) { --trait:#27df77 }
+:is([data-tone=flame],[data-item-frame=flame]) { --trait:#ff721c }
+:is([data-tone=arc],[data-item-frame=arc]) { --trait:#409aff }
+:is([data-tone=chemical],[data-item-frame=chemical]) { --trait:#35edc8 }
+:is([data-tone=cold],[data-item-frame=cold]) { --trait:#87e6ff }
+:is([data-tone=rain],[data-item-frame=rain]) { --trait:#31bdde }
+:is([data-tone=visibility],[data-item-frame=visibility]) { --trait:#f3ef39 }
+:is([data-tone=static],[data-item-frame=static]) { --trait:#c696ff }
+:is([data-tone=cut],[data-item-frame=cut]) { --trait:#ff7796 }
+:is([data-tone=contact],[data-item-frame=contact]) { --trait:#ff976e }
+[data-item-frame] { position:relative; isolation:isolate }
+[data-item-frame]::after {
+  content:""; position:absolute; inset:0; z-index:5; border:2px solid var(--trait);
+  box-shadow:inset 0 0 8px color-mix(in srgb,var(--trait) 55%,transparent);
+  pointer-events:none;
+}
+[data-item-frame]:is(:hover,:focus-within)::after {
+  box-shadow:inset 0 0 11px color-mix(in srgb,var(--trait) 70%,transparent),0 0 7px var(--trait);
+}
+[data-item-frame] > button.trait-button, #products article[data-item-frame] > button.trait-button {
+  position:absolute; right:0; top:50%; transform:translateY(-50%); z-index:6;
+  display:flex; justify-content:center; align-items:center; min-width:36px; min-height:40px;
+  margin:0; padding:4px; background:transparent; border:0; border-radius:0;
+  font:700 11px/1 system-ui; cursor:pointer; color:var(--trait);
+}
+.trait-glyph {
+  display:inline-grid; place-items:center; width:26px; height:26px; box-sizing:border-box;
+  background:#111610; border:1px solid currentColor; color:var(--trait); flex:none;
+}
+.trait-glyph svg {
+  width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8;
+  stroke-linejoin:round; stroke-linecap:round;
+}
+.trait-count { position:absolute; right:1px; bottom:1px; background:var(--trait); color:#111; padding:2px 3px }
+.trait-button:focus-visible { outline:2px solid #111; outline-offset:-3px }
+#shop-ready[hidden] ~ .trait-key {display:none}
+.trait-key { color:#d1d4cc; font:500 13px/1.35 system-ui; margin:0 0 10px }
+.trait-key summary { display:flex; align-items:center; cursor:pointer; gap:5px; min-height:40px; width:fit-content }
+.trait-key summary::-webkit-details-marker {display:none}
+.trait-key summary::after {content:"+"; font-size:18px; padding-left:4px}
+.trait-key[open] summary::after {content:"−"}
+.trait-key summary .trait-glyph {width:19px; height:19px}
+.trait-key summary svg {width:14px;height:14px}
+.trait-key .trait-list { grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr)) }
+.trait-list { list-style:none; display:grid; padding:0; margin:14px 0; gap:8px }
+.trait-row { display:flex; gap:9px; align-items:center; font:600 13px/1.3 system-ui; color:#f6f6f1 }
+.trait-row small {display:block; color:#bec4ba; margin-top:2px; font:400 12px/1.3 system-ui}
+dialog.trait-dialog {
+  box-sizing:border-box; width:min(400px,calc(100% - 20px)); max-height:90dvh;
+  padding:16px; border:1px solid #596052; border-radius:0; background:#131712; color:#f6f6f1;
+  margin:auto; overflow:auto; font:14px/1.4 system-ui;
+}
+.trait-dialog::backdrop { background:#050904bd }
+.trait-dialog h2 {font:700 17px/1.35 system-ui; padding:6px 44px 10px 0; margin:0; overflow-wrap:anywhere}
+.trait-dialog p,.trait-key p { color:#bcc3b8; font:13px/1.45 system-ui; margin:10px 0 }
+.trait-dialog a { color:#deff22; text-decoration:underline }
+.trait-dialog .trait-close {
+  position:absolute; right:9px; top:9px; color:#eee; background:#101210; width:40px;
+  height:40px; border:1px solid #deff22; border-radius:0; cursor:pointer; font:24px/1 system-ui;
+}
+@media (max-width:600px) {
+  .product-card[data-item-frame] > button.trait-button {min-width:24px;min-height:24px;padding:2px}
+  .product-card .trait-glyph {width:17px;height:17px}
+  .product-card .trait-glyph svg {width:13px;height:13px}
+}
+@media (forced-colors: active) {
+  [data-item-frame]::after {border-color:ButtonText}
+  .trait-glyph {color:ButtonText}
+}

@@ -1,16 +1,7 @@
 import { category, render, sequence, slot, stepPose } from './crew-fit.js?v=1';
 
-const people = [
-  ['Labourer', 0],
-  ['Joiner', 1],
-  ['Plumber', 2],
-  ['Manager', 4],
-  ['Sparky', 3],
-];
-
-export function starterCrew() {
-  return people.map(([name, portrait]) => ({ name, portrait, n: 1, angle: 0, items: [] }));
-}
+import { people } from './crew-session.js';
+export { starterCrew } from './crew-session.js';
 
 export function portraitFor(group, index) {
   return group.portrait ?? people[index % people.length][1];

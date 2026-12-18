@@ -1,5 +1,6 @@
+import { readKit, saveKit } from './crew-session.js'
 import { outfit, render as renderPortrait, slot, stepPose } from './crew-fit.js?v=1'
-import { bindPortrait, mountWardrobe, portraitFor, starterCrew } from './crew-wardrobe.js?v=4'
+import { bindPortrait, mountWardrobe, portraitFor, starterCrew } from './crew-wardrobe.js?v=5'
 
 // NOSMO Crew. Money is always stored as integer pence. All totals are planning estimates.
 const presets={"knee-fade8-0.3":{"name":"Knees / Hex Fade / 0.3 mm","part":"knee","mg":2690,"zones":2},"knee-fade8-0.45":{"name":"Knees / Hex Fade / 0.45 mm","part":"knee","mg":4036,"zones":2},"knee-leaf8-0.3":{"name":"Knees / Ripple / 0.3 mm","part":"knee","mg":1219,"zones":2},"knee-leaf8-0.45":{"name":"Knees / Ripple / 0.45 mm","part":"knee","mg":1828,"zones":2},"elbow-fade8-0.3":{"name":"Elbows / Hex Fade / 0.3 mm","part":"elbow","mg":809,"zones":2},"elbow-fade8-0.45":{"name":"Elbows / Hex Fade / 0.45 mm","part":"elbow","mg":1213,"zones":2},"elbow-leaf8-0.3":{"name":"Elbows / Ripple / 0.3 mm","part":"elbow","mg":345,"zones":2},"elbow-leaf8-0.45":{"name":"Elbows / Ripple / 0.45 mm","part":"elbow","mg":518,"zones":2},"chest-fade8-0.3":{"name":"Chest / Hex Fade / 0.3 mm","part":"chest","mg":271,"zones":1},"chest-fade8-0.45":{"name":"Chest / Hex Fade / 0.45 mm","part":"chest","mg":406,"zones":1},"chest-leaf8-0.3":{"name":"Chest / Ripple / 0.3 mm","part":"chest","mg":146,"zones":1},"chest-leaf8-0.45":{"name":"Chest / Ripple / 0.45 mm","part":"chest","mg":218,"zones":1}}
@@ -886,14 +887,13 @@ function orbit20(canvas,p,item){
   request()
  },stop(){alive=false;resize.disconnect();cancelAnimationFrame(frame)}}
 }
-const session20='nosmo-current-kit-20'
 function remember20(){
  if(!team.length)return
- try{sessionStorage.setItem(session20,JSON.stringify({version:'nosmo-crew-25',groups:team,current}))}catch{}
+ try{saveKit(team,current)}catch{}
 }
 function restore20(){
  try{
-  const data=JSON.parse(sessionStorage.getItem(session20))
+  const data=readKit()
   if(!data)return false
   const [legacyKit, ...otherGroups] = data.groups || []
   if (legacyKit?.name === 'My kit' && legacyKit.n === 1 && legacyKit.items?.length === 0 && !otherGroups.length) return false
@@ -1362,7 +1362,7 @@ function loadPlan(o){
  if(!Array.isArray(rows)||!rows.length||rows.length>9)throw Error()
  const clean=rows.map(a=>{
  if(typeof a.name!=='string'||a.name.length>42||!Number.isInteger(a.n)||a.n<1||a.n>9999||!Array.isArray(a.items)||a.items.length>1500)throw Error()
- return {name:a.name,n:a.n,portrait:Number.isInteger(a.portrait)&&a.portrait>=0&&a.portrait<5?a.portrait:undefined,angle:Number.isFinite(a.angle)?a.angle:0,items:a.items.map(i=>{
+ return {name:a.name,n:a.n,...(a.showroom===true?{showroom:true}:{}),portrait:Number.isInteger(a.portrait)&&a.portrait>=0&&a.portrait<5?a.portrait:undefined,angle:Number.isFinite(a.angle)?a.angle:0,items:a.items.map(i=>{
  if(typeof i.key!=='string'||!i.key||i.key.length>160||!Number.isInteger(i.qty)||i.qty<1||i.qty>999||typeof i.variant!=='string'||i.variant.length>150)throw Error()
  if(i.tpu!==undefined&&(typeof i.tpu!=='string'||i.tpu&&!optionsFor(db.get(i.key)).includes(i.tpu)))throw Error()
  if(i.layers!==undefined){
@@ -1430,6 +1430,7 @@ function launch(){
  $('copy').onclick=()=>{
   if(team.length>=9)return
   const group=structuredClone(team[current])
+  delete group.showroom
   group.portrait=portraitFor(group,current);group.name=group.name.slice(0,34)+' · copy';group.n=1
   group.items.forEach(item=>item.variant='')
   closeFitting();team.splice(++current,0,group);draw();openFitting(current,'group-settings');remember20()

@@ -1,3 +1,4 @@
+import {markItem} from './item-traits.js';
 import { colours, styles, trouserVariants, printedOffers } from './trousers.js?rev=singlepair2';
 
 import {mountProductGallery, showProductSources} from './product-gallery.js?rev=gallery4';
@@ -223,6 +224,7 @@ export function mountTrousers(selected, updateBasket) {
           const next = makeCardPhoto(v);
           product.replaceWith(next); product = next;
         }
+        markItem(card, {brand:style.brand, sku:v.id});
         chosenColours.set(style.key,v.id);
         paintCard(card,v);
         main.setAttribute('aria-label',style.brand+' '+style.name+', '+v.detail+', estimate '+money(style.price));
