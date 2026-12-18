@@ -145,17 +145,16 @@ button:focus-visible, a:focus-visible, select:focus-visible, textarea:focus-visi
 .fitting-stage { position: relative; min-height: 0; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 26%, #473127, #251b16 60%, #17140e); }
 .fitting-stage::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,#1a130e48,#1a130e35), var(--showroom-photo, url("./assets/showroom-view.webp")) var(--frame-x, 50%) var(--frame-y, 40%) / auto 190%; filter: blur(3px) brightness(.64); transform: scale(1.025); }
 .fitting-stage::after { position: absolute; inset: 0; content: ""; pointer-events: none; background: linear-gradient(0deg, #13130de8 0, transparent 21%); z-index: 1; }
-.fitting-photo { position: absolute; container-type: size; align-items: center; inset: 0; padding: 32px 8px 58px; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; display: flex; justify-content: center; isolation: isolate; }
-.fitting-photo img, .fitting-photo canvas { flex: none; height: 100%; max-height: 200cqw; max-width: none; width: auto; object-fit: contain; }
+.fitting-photo { position: absolute; container-type: size; align-items: center; inset: 0; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; display: flex; justify-content: center; isolation: isolate; }
+.fitting-photo img, .fitting-photo canvas { flex: none; height: 100%; max-height: 248cqw; max-width: none; width: auto; object-fit: contain; }
 .fitting-photo canvas { aspect-ratio: 440 / 845; }
 .fitting-stage:has(.fitting-photo:not([hidden]))::after { display: none; }
 .fitting-caption { text-shadow: 0 1px 4px #000, 0 0 7px #000; }
 .fitting-photo.turn { animation: focus-model .43s ease-out backwards; }
 @keyframes focus-model { from { transform: perspective(800px) rotateY(-24deg) scale(.76); opacity: .4; } to { transform: none; opacity: 1; } }
-.pose-controls { position: absolute; top: 9px; right: 9px; z-index: 4; display: flex; gap: 3px; }
+.pose-controls { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; gap: 3px; }
 .pose-controls button { min-height: 32px; border: 1px solid #656957; background: #171c14e8; color: var(--ink); }
 .pose-controls .icon-button { width: 32px; }
-.pose-controls .text-button { padding-inline: 7px; }
 .fitting-caption { z-index: 2; position: absolute; bottom: 14px; left: 19px; right: 110px; pointer-events: none; }
 .scene-arrows { position: absolute; right: 20px; bottom: 22px; z-index: 4; display: flex; gap: 6px; }
 .scene-arrows .icon-button { border-color: #7e795f; background: #171c14df; }
@@ -345,13 +344,11 @@ dialog::backdrop { background: #050704c4; }
   .site-footer { margin-top: 15px; }
   .fitting { display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); }
   .fitting { height: var(--fit-height, clamp(380px, 100svh - 120px, 720px)); }
-  .fitting-photo { padding: 55px 2px 93px; }
   .fitting-caption { bottom: 38px; left: 8px; right: 8px; }
   .fitting-caption h2 { font-size: 27px; }
   .fitting-caption p { font-size: 10px; }
   .scene-arrows { bottom: 5px; right: 6px; gap: 3px; }
   .scene-arrows .icon-button { width: 28px; min-height: 27px; }
-  .pose-controls { top: 4px; right: 4px; }
   .pose-controls button { min-height: 25px; font-size: 10px; }
   .pose-controls .icon-button { width: 25px; }
   .fitting-catalog { min-width: 0; padding: 8px; gap: 7px; }
@@ -375,25 +372,10 @@ dialog::backdrop { background: #050704c4; }
 .fitting-photo:focus-visible { outline: 1px solid var(--lime); }
 .fitting-photo > :is(img, canvas) { pointer-events: none; user-select: none; }
 #retry-figure { position: absolute; top: 20%; z-index: 1; padding: 10px; background: var(--bg); color: var(--lime); border: 1px solid; }
-/* The same stage stays next to the catalogue. Remove the empty padding.
-   The 440px portrait has transparent sides, so only the margins can extend
-   past a narrow panel. The measured person and shoes remain inside. */
-.fitting-stage.zoomed .fitting-photo { padding: 0; }
-.fitting-stage.zoomed .fitting-photo > :is(canvas, img) { max-height: 248cqw; }
-.zoomed .fitting-caption p { display: none; }
-.zoomed .fitting-caption h2 { font-size: clamp(20px, 2.4vw, 30px); }
-.zoomed #wardrobe-zoom { background: var(--lime); border-color: var(--lime); color: #10130e; }
-.zoomed .turn-hint { font-size: 0; }
-.zoomed .turn-hint span { padding: 0; font-size: 12px; }
-@media (max-width: 850px) {
-  .fitting-stage.zoomed .fitting-photo { padding: 46px 0 50px; }
-  .zoomed .pose-controls { top: 6px; }
-  .fitting-stage.zoomed .turn-hint { top: 50px; left: 5px; width: auto; padding: 4px; }
-  .fitting-stage.zoomed .fitting-caption { bottom: 12px; left: 6px; right: auto; }
-  .zoomed .fitting-caption h2 { font-size: clamp(16px, 3vw, 20px); }
-}
-.turn-hint { position: absolute; left: 12px; top: 12px; padding: 6px 9px; background: #10140fe0; color: var(--ink); font-size: 12px; pointer-events: none; }
-.turn-hint span { color: var(--lime); font-weight: 700; padding-right: 7px; }
+/* Use the full portrait column for people. Keep the shelf descriptions on collection pages. */
+.fitting-stage:has(.fitting-photo:not([hidden])) .fitting-caption p { display: none; }
+.fitting-stage:has(.fitting-photo:not([hidden])) .fitting-caption h2 { font-size: clamp(20px, 2.4vw, 30px); }
+.turn-hint { position: absolute; left: 12px; top: 12px; padding: 6px 9px; background: #10140fe0; color: var(--lime); font-size: 12px; font-weight: 700; pointer-events: none; }
 .product-list, .selection { scrollbar-color: #828873 var(--surface); scrollbar-width: thin; }
 .fitting.full-product .fitting-catalog > :not(.selection),
 .full-product .fitting-caption, .full-product .fitting-stage::after { display: none; }
@@ -432,9 +414,11 @@ dialog::backdrop { background: #050704c4; }
   .catalog-actions button { flex: 1; min-height: 34px; padding-inline: 2px; font-size: 11px; white-space: nowrap; }
 }
 @media (max-width: 850px) {
-  .turn-hint { top: 6px; left: 6px; right: auto; font-size: 10px; }
-  .pose-controls { top: 34px; left: 0; right: 0; justify-content: center; }
-  .fitting-photo { padding-top: 67px; }
+  .turn-hint { top: 6px; left: 5px; padding: 4px; }
+  .pose-controls { top: 6px; right: 5px; }
+  .fitting-photo { padding: 46px 0 50px; }
+  .fitting-stage:has(.fitting-photo:not([hidden])) .fitting-caption { bottom: 12px; left: 6px; right: auto; }
+  .fitting-stage:has(.fitting-photo:not([hidden])) .fitting-caption h2 { font-size: clamp(16px, 3vw, 20px); }
   .item-summary { flex-wrap: wrap; gap: 8px; }
   .full-product .selection { gap: 9px; }
   .full-product .product-selection p, .full-product .product-selection details, .detail-nav button { font-size: 12px; }
@@ -450,11 +434,8 @@ dialog::backdrop { background: #050704c4; }
 }
 @media (max-width: 575px) {
   .fitting-caption { bottom: 44px; right: 6px; }
-  .turn-hint { left: 0; top: 0; text-align: center; width: 100%; padding-inline: 1px; }
-  .pose-controls { top: 25px; }
   .pose-controls button { min-height: 33px; font-size: 12px; }
   .pose-controls .icon-button { width: 33px; }
-  .fitting-photo { padding-top: 58px; }
   .selection .text-button { font-size: 12px; line-height: 1.2; }
   .product-selection th, .product-selection td { padding: 4px 2px; font-size: 11px; overflow-wrap: anywhere; }
   .detail-nav { position: static; }
@@ -464,15 +445,10 @@ dialog::backdrop { background: #050704c4; }
   .fitting:not(.full-product) .selection { max-height: min(39%, 238px); }
 }
 @media (max-width: 370px) {
-  .turn-hint { font-size: 9px; }
   .fitting-catalog { padding: 5px; }
   .tile-price { font-size: 9px; }
 }
 
-@media (min-width: 851px) {
-  .fitting-stage.zoomed .pose-controls { top: 10px; right: 10px; }
-  .fitting-stage:not(.zoomed) .fitting-photo { padding-block: 40px 62px; }
-}
 @media (max-width: 410px) {
-  .fitting-stage.zoomed .scene-arrows { right: 4px; bottom: 8px; gap: 2px; }
+  .fitting-stage .scene-arrows { right: 4px; bottom: 8px; gap: 2px; }
 }

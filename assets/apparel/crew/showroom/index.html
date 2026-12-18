@@ -7,11 +7,11 @@
   <meta name="description" content="Odwiedź salon NOSMO Work Apparel, przymierz odzież roboczą i wybierz technikę personalizacji w warsztacie.">
   <title>NOSMO Work Apparel — Salon i warsztat</title>
   <link rel="icon" type="image/svg+xml" href="../brand/nosmo-emblem.svg">
-  <link rel="stylesheet" href="./shop.css?v=10">
+  <link rel="stylesheet" href="./shop.css?v=11">
   <link rel="stylesheet" href="../item-traits.css">
   <link rel="stylesheet" href="./embed.css?v=10">
   <link rel="stylesheet" href="./crew-plans.css?v=1">
-  <script type="module" src="./shop.js?v=10"></script>
+  <script type="module" src="./shop.js?v=11"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -122,7 +122,7 @@
           <img id="fitting-portrait" draggable="false" alt="">
           <canvas id="fitting-canvas" width="440" height="845" role="img" hidden></canvas>
         </div>
-        <div class="turn-hint" id="turn-hint" hidden><span id="pose-count">1 / 6</span> Przeciągnij, aby obrócić</div>
+        <div class="turn-hint" id="turn-hint" hidden><span id="pose-count">1 / 6</span></div>
         <div id="product-gallery" class="product-gallery" hidden></div>
         <div class="rack-preview" id="rack-preview" hidden></div>
         <div class="fitting-caption">
@@ -136,7 +136,6 @@
         </div>
         <div class="pose-controls" id="pose-controls" aria-label="Obrót i podgląd sylwetki" hidden>
           <button type="button" class="icon-button" data-action="rotate-left" aria-label="Obróć postać w lewo"><svg><use href="#rotate-left"/></svg></button>
-          <button type="button" class="text-button" id="wardrobe-zoom" aria-controls="fitting-photo" data-action="wardrobe-zoom" aria-pressed="false">Zbliż</button>
           <button type="button" class="icon-button" data-action="rotate-right" aria-label="Obróć postać w prawo"><svg><use href="#rotate-right"/></svg></button>
         </div>
       </div>

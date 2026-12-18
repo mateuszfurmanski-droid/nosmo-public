@@ -72,8 +72,6 @@ function productThumbnail(product) {
   const portrait = byId("fitting-portrait");
   const fittingCanvas = byId("fitting-canvas");
   const fittingPhoto = byId("fitting-photo");
-  const stage = byId("fitting-stage");
-  const zoom = byId("wardrobe-zoom");
   const retryFigure = byId("retry-figure");
   const rackPhoto = byId("rack-preview");
   const custom = byId("customize");
@@ -370,7 +368,6 @@ function productThumbnail(product) {
     const before = route;
     const [beforeKind, beforeId] = before.split("/");
     const [kind, id] = next.split("/");
-    if (stage.classList.contains("zoomed") && kind !== "postac") zoomInPlace(false);
     cameraFlight?.cancel();
     finishIntro(false);
     const doorFlight = kind === "warsztat" && before && !options.skipFilm;
@@ -445,8 +442,7 @@ function productThumbnail(product) {
     }
     if (kind === "salon") runCourier();
     else stopCourier();
-    if (stage.classList.contains("zoomed")) fittingPhoto.focus({ preventScroll: true });
-    else if (before) {
+    if (before) {
       byId("room-title").focus({ preventScroll: true });
       focusStage();
     }
@@ -560,8 +556,9 @@ function productThumbnail(product) {
       return choices.filter === "Wszystkie" || choices.filter === product.category;
     });
     if (choices.filter === "Dla tej sylwetki") {
-      results.sort((a, b) => Number(a.preview === "footwear") - Number(b.preview === "footwear") ||
-        model.fits.indexOf(a.fit) - model.fits.indexOf(b.fit));
+      // Footwear is available to every model, in catalogue order.
+      const rank = item => item.preview === "footwear" ? model.fits.length : model.fits.indexOf(item.fit);
+      results.sort((a, b) => rank(a) - rank(b));
     }
     if (!results.some(product => product.id === choices.item)) {
       choices.item = "";
@@ -622,7 +619,11 @@ function productThumbnail(product) {
     for (const card of byId("product-list").children) {
       if (!card.dataset.productId) continue;
       card.classList.toggle("selected", card.dataset.productId === choices.item);
-      card.querySelector(".tile-profile").setAttribute("aria-pressed", String(outfit.includes(card.dataset.productId)));
+      if (model) {
+        const worn = String(outfit.includes(card.dataset.productId));
+        card.querySelector(".product-card-media").setAttribute("aria-pressed", worn);
+        card.querySelector(".tile-profile")?.setAttribute("aria-pressed", worn);
+      }
     }
   }
 
@@ -673,11 +674,6 @@ function productThumbnail(product) {
     });
   }
 
-  function zoomInPlace(open) {
-    stage.classList.toggle("zoomed", open);
-    zoom.textContent = open ? "Oddal" : "Zbliż";
-    zoom.setAttribute("aria-pressed", String(open));
-  }
   retryFigure.addEventListener("click", drawWardrobe);
 
   // Crew uses six photographic views. Keep the remainder when a fast drag crosses
@@ -749,16 +745,20 @@ function productThumbnail(product) {
       card.append(review);
     }
 
-    const profile = preferredModel(product);
-    const tryButton = tileAction("profile-" + profile, "Przymierz " + product.name, "tile-profile");
-    if (!onModel) tryButton.title += " · " + models[profile].name;
+    card.prepend(media);
+    card.append(el("span", "tile-price", amount));
+    if (product.preview !== "footwear") {
+      const profile = preferredModel(product);
+      const tryButton = tileAction("profile-" + profile, "Przymierz " + product.name, "tile-profile");
+      if (!onModel) tryButton.title += " · " + models[profile].name;
+      tryButton.addEventListener("click", () => tryOn(product));
+      card.append(tryButton);
+    }
     const add = tileAction("plus", "Dodaj " + product.name + " do koszyka", "tile-add");
     const preview = tileAction("magnifier", "Zobacz zdjęcie " + product.name, "tile-magnifier");
-    tryButton.addEventListener("click", () => tryOn(product));
     add.addEventListener("click", () => addFromTile(product));
     preview.addEventListener("click", () => showPhoto(product));
-    card.prepend(media);
-    card.append(el("span", "tile-price", amount), tryButton, add, preview);
+    card.append(add, preview);
     markItem(card, {brand:product.brand, sku:product.id, pack:product.order === "pack"});
     return card;
   }
@@ -1665,12 +1665,11 @@ function productThumbnail(product) {
       finishDelivery();
     } else if (control.dataset.action?.startsWith("rotate-") && window.nosmoFitting) {
       rotateBy(control.dataset.action === "rotate-left" ? -1 : 1);
-    } else if (control.dataset.action === "wardrobe-zoom") {
-      zoomInPlace(!stage.classList.contains("zoomed"));
     } else if (control.dataset.close) byId(control.dataset.close).close();
     else {
       const choices = preference();
       if (control.dataset.filter) {
+        if (choices.filter !== control.dataset.filter) byId("product-list").scrollTop = 0;
         choices.filter = control.dataset.filter;
         choices.quick = false;
       }
@@ -1702,11 +1701,6 @@ function productThumbnail(product) {
         trigger?.focus({ preventScroll: true });
         return;
       }
-      if (!detailsOpen && stage.classList.contains("zoomed")) {
-        event.preventDefault();
-        zoomInPlace(false);
-        return;
-      }
     }
     if (["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) return;
     if (deliveryOrder) {
@@ -1722,8 +1716,7 @@ function productThumbnail(product) {
     const direction = event.key === "ArrowLeft" ? -1 : 1;
     if (route.startsWith("postac/")) {
       event.preventDefault();
-      if (event.target === fittingPhoto || (!detailsOpen && stage.classList.contains("zoomed"))) rotateBy(direction);
-      else if (!detailsOpen) cycleModel(direction);
+      if (!detailsOpen) rotateBy(direction);
     }
     if (route === "warsztat" && byId("workshop-entry").hidden) { event.preventDefault(); cycleStation(direction); }
   });
