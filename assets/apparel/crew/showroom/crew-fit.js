@@ -301,8 +301,12 @@ async function render(canvas,look,index,angle,zoom=false){
    Math.min(h*.05+10,70)-offset*scale
  g.translate(w/2,y);g.scale(side>3?-scale:scale,scale);g.translate(-body.width/2,0)
  if(shoes){
-  const cut=j===2?740:739
-  g.drawImage(body,0,0,body.width,cut,0,0,body.width,cut)
+  // In the oblique view the far foot is higher, with the toes pointing right.
+  // Clip the two original shoes separately, retaining each trouser cuff.
+  const split=j===1?half[j][i]:body.width
+  const cut=j===2?726:735
+  g.drawImage(body,0,0,split,cut,0,0,split,cut)
+  if(j===1)g.drawImage(body,split,0,split,714,split,0,split,714)
  }else g.drawImage(body,0,0)
  equip(g,i,j,half[j][i]);footwear(g,foot,shoes,i,j,body);g.restore()
  canvas.dataset.shoes=shoes?foot.key:''
@@ -841,10 +845,9 @@ function footwear(g,foot,im,i,j,body){
  const points=atob(encoded)
  if(r-l<45||b-t<15)return
  const side=j===2
- const width=side?139:81
  const height=clamp(134*(b-t)*160/(120*(r-l)*aspect/100),62,165)
- const mid=body.width/2,heel=side?778:777
- const draw=(x,direction)=>{
+ const mid=body.width/2
+ const draw=(x,direction,width,heel)=>{
   g.save()
   g.translate(x,heel)
   g.scale(direction*sign*width/(r-l),height/(b-t));g.translate(-(l+r)/2,-b)
@@ -854,10 +857,13 @@ function footwear(g,foot,im,i,j,body){
   g.closePath();g.clip();g.drawImage(im,0,0,160,120)
   g.restore()
  }
- if(side)draw(mid+14,1)
- else{
-  const spread=[70,67,72,67,69][i]
-  draw(mid-spread,-1);draw(mid+spread,1)
+ if(side)draw(mid+[9,6,10,18,12][i],1,139,778)
+ else if(j===1){
+  draw(mid+[55,55,70,57,70][i],1,121,759)
+  draw(mid-[64,57,63,58,46][i],1,101,779)
+ }else{
+  draw(mid-[72,76,84,70,76][i],-1,81,777)
+  draw(mid+[68,70,66,72,79][i],1,81,777)
  }
 }
 

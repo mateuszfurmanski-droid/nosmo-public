@@ -14,6 +14,3 @@ html[data-embedded] { overflow: hidden; }
 [data-embedded] .cart-drawer[open] { height: var(--visible-height); }
 [data-embedded] #preview-image img { max-height: calc(var(--visible-height) - 74px); }
 [data-embedded] .toast { bottom: calc(100% - var(--visible-top) - var(--visible-height) + 12px); }
-@media (max-width: 630px) {
-  [data-embedded] .fitting-stage { min-height: clamp(365px, 128vw, 570px); }
-}

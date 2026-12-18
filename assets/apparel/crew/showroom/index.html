@@ -7,11 +7,11 @@
   <meta name="description" content="Odwiedź salon NOSMO Work Apparel, przymierz odzież roboczą i wybierz technikę personalizacji w warsztacie.">
   <title>NOSMO Work Apparel — Salon i warsztat</title>
   <link rel="icon" type="image/svg+xml" href="./assets/nosmo.svg">
-  <link rel="stylesheet" href="./shop.css?v=2">
-  <script src="./crew-fit.js?v=2" defer></script>
+  <link rel="stylesheet" href="./shop.css?v=7">
+  <script src="./crew-fit.js?v=3" defer></script>
   <link rel="stylesheet" href="../item-traits.css">
-  <link rel="stylesheet" href="./embed.css">
-  <script type="module" src="./shop.js?v=5"></script>
+  <link rel="stylesheet" href="./embed.css?v=7">
+  <script type="module" src="./shop.js?v=7"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -104,10 +104,12 @@
 
     <section id="fitting" class="room fitting" hidden aria-label="Przymierzalnia">
       <div class="fitting-stage" id="fitting-stage">
-        <div class="fitting-photo" id="fitting-photo">
-          <img id="fitting-portrait" alt="">
+        <div class="fitting-photo" id="fitting-photo" tabindex="0" role="group" aria-label="Obróć sylwetkę przeciągnięciem lub strzałkami klawiatury">
+          <img id="fitting-portrait" draggable="false" alt="">
           <canvas id="fitting-canvas" width="440" height="845" role="img" hidden></canvas>
         </div>
+        <div class="turn-hint" id="turn-hint" hidden><span id="pose-count">1 / 6</span> Przeciągnij, aby obrócić</div>
+        <div id="product-gallery" class="product-gallery" hidden></div>
         <div class="rack-preview" id="rack-preview" hidden></div>
         <div class="fitting-caption">
           <p>Przymierzalnia</p>
@@ -128,7 +130,11 @@
         <h2>Katalog</h2>
         <div id="product-filters" class="filters" aria-label="Filtr odzieży"></div>
         <div id="product-list" class="product-list" aria-label="Produkty"></div>
-        <div class="selection">
+        <div id="selection" class="selection">
+          <div class="detail-nav" id="detail-nav" hidden>
+            <button type="button" class="text-button" id="detail-back"><svg aria-hidden="true"><use href="#arrow-left"/></svg> Katalog</button>
+            <button type="button" class="text-button" id="detail-toggle"></button>
+          </div>
           <div id="product-selection" class="product-selection"></div>
           <div id="size-list" class="size-list" aria-label="Rozmiary"></div>
           <button id="add-garment" class="primary-button" type="button" disabled><svg><use href="#bag"/></svg> Dodaj do koszyka</button>

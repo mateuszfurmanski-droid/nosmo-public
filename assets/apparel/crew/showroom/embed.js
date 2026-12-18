@@ -12,6 +12,8 @@ export function attachToShop() {
   footer.querySelector('a:not([data-route])').target = '_top';
   root.dataset.embedded = '';
   function viewport() {
+    // The iframe resizes to the document, so use the shop viewport, never its own vh.
+    root.style.setProperty('--fit-height', Math.max(350, Math.min(720, host.innerHeight - headerHeight() - 58)) + 'px');
     const rect = frame.getBoundingClientRect();
     if (rect.height <= 0) return;
     const top = Math.max(0, headerHeight() - rect.top);
