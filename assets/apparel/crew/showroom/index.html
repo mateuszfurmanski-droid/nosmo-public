@@ -7,11 +7,11 @@
   <meta name="description" content="Odwiedź salon NOSMO Work Apparel, przymierz odzież roboczą i wybierz technikę personalizacji w warsztacie.">
   <title>NOSMO Work Apparel — Salon i warsztat</title>
   <link rel="icon" type="image/svg+xml" href="./assets/nosmo.svg">
-  <link rel="stylesheet" href="./shop.css?v=7">
+  <link rel="stylesheet" href="./shop.css?v=8">
   <script src="./crew-fit.js?v=3" defer></script>
   <link rel="stylesheet" href="../item-traits.css">
   <link rel="stylesheet" href="./embed.css?v=7">
-  <script type="module" src="./shop.js?v=7"></script>
+  <script type="module" src="./shop.js?v=8"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -127,7 +127,13 @@
         </div>
       </div>
       <div class="fitting-catalog">
-        <h2>Katalog</h2>
+        <div class="catalog-head">
+          <h2 id="catalog-title" aria-live="polite">Katalog</h2>
+          <div class="catalog-actions" id="catalog-actions" hidden>
+            <button type="button" id="choose-size" aria-expanded="false" aria-controls="selection">Rozmiar</button>
+            <button type="button" id="view-item">Pełna karta</button>
+          </div>
+        </div>
         <div id="product-filters" class="filters" aria-label="Filtr odzieży"></div>
         <div id="product-list" class="product-list" aria-label="Produkty"></div>
         <div id="selection" class="selection">

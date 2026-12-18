@@ -68,7 +68,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   const selection = byId("selection");
   const poseHint = byId("turn-hint");
   let drag = null;
-  let detailMode = "";
+  let detailsOpen = false;
   let listOffset = 0;
   const startDziadek = [.265, .966];
   const startMono = [.507, .941];
@@ -374,7 +374,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     if (kind === "postac" && before === "salon") fittingReturn = "salon";
     if (before === "warsztat") closeWorkshop();
     drag = null;
-    detailMode = "";
+    detailsOpen = false;
     route = next;
     if (location.hash !== "#" + next) {
       try {
@@ -422,7 +422,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   }
 
   function goBack() {
-    if (detailMode) {
+    if (detailsOpen) {
       closeDetails();
       return;
     }
@@ -544,27 +544,24 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
       return option;
     }));
     const list = byId("product-list");
-    list.replaceChildren(...results.map(item => productCard(item, item.id === choices.item, Boolean(model))));
+    list.replaceChildren(...results.map(item => productCard(item, Boolean(model))));
+    updateCatalogSelection(product, model, choices);
     if (!results.length) list.append(el("p", "empty-list", "Brak produktów w tej kategorii."));
     byId("model-name").textContent = view.name;
-    byId("model-description").textContent = model ?
-      view.hint + (Object.keys(choices.worn).length ? " · wizualizacja kroju" : "") :
-      (product?.brand || view.description);
-    const fullPage = detailMode === "full";
-    fitting.classList.toggle("with-detail", Boolean(detailMode));
-    fitting.classList.toggle("full-product", fullPage);
-    byId("detail-nav").hidden = !detailMode;
-    byId("model-arrows").hidden = !model || fullPage;
-    byId("pose-controls").hidden = poseHint.hidden = !model || !window.nosmoFitting || fullPage;
+    if (!model) byId("model-description").textContent = product?.brand || view.description;
+    fitting.classList.toggle("full-product", detailsOpen);
+    byId("detail-nav").hidden = !detailsOpen;
+    byId("model-arrows").hidden = !model || detailsOpen;
+    byId("pose-controls").hidden = poseHint.hidden = !model || !window.nosmoFitting || detailsOpen;
     const frame = sceneModel(id) || view;
     byId("fitting-stage").style.setProperty("--frame-x", frame.point[0] + "%");
     byId("fitting-stage").style.setProperty("--frame-y", frame.point[1] + "%");
-    fittingPhoto.hidden = !model || fullPage;
-    rackPhoto.hidden = Boolean(model) || fullPage;
-    gallery.hidden = !fullPage;
+    fittingPhoto.hidden = !model || detailsOpen;
+    rackPhoto.hidden = Boolean(model) || detailsOpen;
+    gallery.hidden = !detailsOpen;
     gallery.replaceChildren();
     if (model) drawWardrobe();
-    else if (!fullPage) {
+    else if (!detailsOpen) {
       portraitRevision++;
       const preview = product ? productImage(product) : roomPhoto(salonStill);
       rackPhoto.classList.toggle("is-product", Boolean(product));
@@ -572,16 +569,41 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
       rackPhoto.replaceChildren(preview);
     }
     renderSizing(product, model, choices);
-    if (detailMode) {
+    if (detailsOpen) {
       const toggle = byId("detail-toggle");
-      toggle.textContent = !model ? "Przymierz" : fullPage ? "Na postaci" : "Pełna karta";
-      toggle.onclick = () => {
-        if (!model) {
-          tryOn(product, choices.size);
-          openDetails(product);
-        } else openDetails(product, !fullPage);
-      };
-      if (fullPage) renderGallery(product);
+      toggle.textContent = model ? "Na postaci" : "Przymierz";
+      toggle.onclick = model ? closeDetails : () => tryOn(product, choices.size);
+      renderGallery(product);
+    }
+  }
+
+  function updateCatalogSelection(product, model, choices) {
+    const selected = model && product;
+    byId("catalog-title").textContent = selected ? product.name : "Katalog";
+    byId("catalog-actions").hidden = !selected;
+    byId("choose-size").setAttribute("aria-expanded", String(Boolean(choices.quick)));
+    if (model) {
+      byId("model-description").textContent = model.hint +
+        (Object.keys(choices.worn).length ? " · wizualizacja kroju" : "");
+    }
+    const outfit = Object.values(choices.worn);
+    for (const card of byId("product-list").children) {
+      if (!card.dataset.productId) continue;
+      card.classList.toggle("selected", card.dataset.productId === choices.item);
+      card.querySelector(".tile-profile").setAttribute("aria-pressed", String(outfit.includes(card.dataset.productId)));
+    }
+  }
+
+  // A fitting is an in-place change. Keep the same tiles, focus, filter, scroll and pose.
+  function wearFromList(product) {
+    const id = route.split("/")[1];
+    const choices = preference();
+    setProduct(choices, product, id);
+    updateCatalogSelection(product, models[id], choices);
+    drawWardrobe();
+    if (choices.quick) {
+      renderSizing(product, models[id], choices);
+      selection.scrollTop = 0;
     }
   }
 
@@ -809,13 +831,13 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
       image => image.replaceWith(productPlaceholder()));
   }
 
-  function productCard(product, selected, onModel) {
+  function productCard(product, onModel) {
     const card = el("article", "product-card");
-    card.classList.toggle("selected", selected);
+    card.dataset.productId = product.id;
     card.setAttribute("aria-label", product.name);
     card.dataset.collection = product.collection;
-    const media = button(undefined, "product-card-media", (onModel ? "Załóż i zobacz " : "Zobacz produkt ") + product.name);
-    media.addEventListener("click", () => openDetails(product));
+    const media = button(undefined, "product-card-media", (onModel ? "Załóż " : "Zobacz produkt ") + product.name);
+    media.addEventListener("click", () => onModel ? wearFromList(product) : openDetails(product));
     const face = el("span", "tile-face");
     face.append(studioTile(product) || productImage(product));
     const label = el("span", "tile-label", product.name);
@@ -836,10 +858,9 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
 
     const profile = preferredModel(product);
     const tryButton = tileAction("profile-" + profile, "Przymierz " + product.name, "tile-profile");
-    tryButton.title += " · " + models[profile].name;
+    if (!onModel) tryButton.title += " · " + models[profile].name;
     const add = tileAction("plus", "Dodaj " + product.name + " do koszyka", "tile-add");
     const preview = tileAction("magnifier", "Zobacz zdjęcie " + product.name, "tile-magnifier");
-    tryButton.setAttribute("aria-pressed", String(onModel && selected));
     tryButton.addEventListener("click", () => tryOn(product));
     add.addEventListener("click", () => addFromTile(product));
     preview.addEventListener("click", () => showPhoto(product));
@@ -878,10 +899,9 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     gallery.append(stage, caption, rail);
   }
 
-  function openDetails(product, full = !route.startsWith("postac/")) {
-    if (!detailMode) listOffset = byId("product-list").scrollTop;
-    preference().quick = false;
-    detailMode = full ? "full" : "wear";
+  function openDetails(product) {
+    listOffset = byId("product-list").scrollTop;
+    detailsOpen = true;
     showChosenProduct(product);
     selection.scrollTop = 0;
     byId("detail-back").focus({ preventScroll:true });
@@ -891,8 +911,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   function closeDetails() {
     const selected = productById.get(preference().item);
     const list = byId("product-list");
-    detailMode = "";
-    preference().quick = false;
+    detailsOpen = false;
     // Keep the outfit and size when returning to the same spot in the results.
     renderFitting();
     list.scrollTop = listOffset;
@@ -940,7 +959,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   function showChosenProduct(product) {
     const list = byId("product-list");
     const scrollTop = list.scrollTop;
-    preference().quick = !detailMode;
+    if (!detailsOpen) preference().quick = true;
     setProduct(preference(), product, route.startsWith("postac/") ? route.split("/")[1] : undefined);
     renderFitting();
     list.scrollTop = scrollTop;
@@ -955,9 +974,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
 
   function tryOn(product, size) {
     if (route.startsWith("postac/")) {
-      showChosenProduct(product);
-      const selected = byId("product-list").querySelector('.product-card.selected button[aria-pressed="true"]');
-      selected?.focus({ preventScroll: true });
+      wearFromList(product);
       return;
     }
     const model = preferredModel(product);
@@ -966,7 +983,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     setProduct(choices, product, model);
     if (size) choices.size = size;
     choices.filter = "Wszystkie";
-    choices.quick = true;
+    choices.quick = Boolean(size);
     navigate(destination);
   }
 
@@ -976,7 +993,10 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
       putInCart({ product: product.id, size: choices.size });
       return;
     }
-    showChosenProduct(product);
+    if (route.startsWith("postac/")) {
+      choices.quick = true;
+      wearFromList(product);
+    } else showChosenProduct(product);
     byId("size-list").querySelector("button, input")?.focus();
   }
 
@@ -989,36 +1009,30 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   }
 
   function renderSizing(product, model, choices) {
-    selection.hidden = !product || (!detailMode && !choices.quick);
+    selection.hidden = !product || (!detailsOpen && !choices.quick);
     const info = byId("product-selection");
     const sizes = byId("size-list");
     const add = byId("add-garment");
     info.replaceChildren();
     sizes.replaceChildren();
     add.disabled = true;
-    if (!product) return;
+    if (selection.hidden) return;
     const data = productData(product);
     const meta = [product.brand, collections[product.collection].name];
     if (product.preview !== "footwear") meta.push(fitNames[product.fit]);
     const summary = el("div", "item-summary");
     const copy = el("div", "item-copy");
-    if (detailMode === "wear") {
-      const thumb = button(undefined, "item-photo", "Otwórz pełną kartę " + product.name);
-      thumb.append(productImage(product, true), icon("magnifier"));
-      thumb.addEventListener("click", () => openDetails(product, true));
-      summary.append(thumb);
-    }
     copy.append(el("p", "item-meta", meta.join(" · ")), el("h3", "", product.name),
       el("strong", "item-amount", product.order === "pack" ? "Pakiet 5 lub 10 szt." :
         product.pence === null ? "Wycena" : "≈ " + tileMoney.format(product.pence / 100)));
     summary.append(copy);
     info.append(summary);
-    if (detailMode) {
+    if (detailsOpen) {
       info.append(el("p", "item-code", [data.colour, (product.order === "retail" ? "ID " : "Model ") + data.code].filter(Boolean).join(" · ")),
         el("p", "item-description", data.description));
-    } else {
+    } else if (!model) {
       const more = button("Pełna karta produktu", "more-info");
-      more.addEventListener("click", () => openDetails(product, true));
+      more.addEventListener("click", () => openDetails(product));
       info.append(more);
     }
     const sizeInfo = el("p", "", product.sizeSystem + " · ");
@@ -1033,7 +1047,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
     else sizeInfo.append("Rozmiar i dostępność potwierdzimy przy wycenie.");
     info.append(sizeInfo);
-    if (detailMode === "full" && data.sources.length > 1) {
+    if (detailsOpen && data.sources.length > 1) {
       const sources = el("details", "item-links");
       sources.append(el("summary", "", "Zdjęcia producenta"));
       data.sources.forEach((src, i) => {
@@ -1740,11 +1754,21 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     if (route.startsWith("postac/")) {
       event.preventDefault();
       if (event.target === fittingPhoto) rotateBy(direction);
-      else if (!detailMode) cycleModel(direction);
+      else if (!detailsOpen) cycleModel(direction);
     }
     if (route === "warsztat" && byId("workshop-entry").hidden) { event.preventDefault(); cycleStation(direction); }
   });
 
+  byId("view-item").addEventListener("click", () => openDetails(productById.get(preference().item)));
+  byId("choose-size").addEventListener("click", () => {
+    const choices = preference();
+    const product = productById.get(choices.item);
+    const model = models[route.split("/")[1]];
+    choices.quick = !choices.quick;
+    updateCatalogSelection(product, model, choices);
+    renderSizing(product, model, choices);
+    selection.scrollTop = 0;
+  });
   byId("detail-back").addEventListener("click", closeDetails);
   byId("previous-model").addEventListener("click", () => cycleModel(-1));
   byId("next-model").addEventListener("click", () => cycleModel(1));
