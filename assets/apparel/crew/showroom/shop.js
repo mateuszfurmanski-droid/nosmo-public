@@ -1,10 +1,30 @@
-import "./crew-fit.js?v=4";
+import "./crew-fit.js?v=10";
 import { mountMascot, mascotRack } from "./crew-plans.js?v=1";
-import { attachToShop } from "./embed.js?v=9";
+import { attachToShop } from "./embed.js?v=10";
 import { productData } from "./product-data.js";
 import { markItem } from "../item-traits.js";
 import "./catalog.js";
 import { addToKit, kitLines, removeFromKit } from "./kit.js";
+
+function wardrobeSlot(product) {
+  return product.preview === "footwear" ? "foot" : product.preview === "trousers" ? "leg" : "top";
+}
+
+export function wardrobeProduct(product) {
+  const categories = { footwear: "Footwear", trousers: "Trousers", polo: "Polo shirts", hoodie: "Hoodies", zip: "Hoodies", long: "Long sleeves" };
+  const key = wardrobeSlot(product) === "foot" ? "shoe:" + product.id :
+    product.id === "UC101" ? "sku:UC101" : product.kitKey;
+  return {
+    key, name: product.name, cat: categories[product.preview] || "T-shirts",
+    img: product.image ? new URL(productThumbnail(product), document.baseURI).href : "",
+    contour: product.id === "TRJ334" || product.id === "6241",
+    tone: product.tone || "black"
+  };
+}
+
+function productThumbnail(product) {
+  return product.image.replace(/\.webp$/, "-photo.webp");
+}
 
 (() => {
   "use strict";
@@ -52,7 +72,6 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   const portrait = byId("fitting-portrait");
   const fittingCanvas = byId("fitting-canvas");
   const fittingPhoto = byId("fitting-photo");
-  const figure = byId("full-figure");
   const stage = byId("fitting-stage");
   const zoom = byId("wardrobe-zoom");
   const retryFigure = byId("retry-figure");
@@ -351,7 +370,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     const before = route;
     const [beforeKind, beforeId] = before.split("/");
     const [kind, id] = next.split("/");
-    if (figure.open && kind !== "postac") setFullFigure(false);
+    if (stage.classList.contains("zoomed") && kind !== "postac") zoomInPlace(false);
     cameraFlight?.cancel();
     finishIntro(false);
     const doorFlight = kind === "warsztat" && before && !options.skipFilm;
@@ -399,8 +418,8 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     byId("fitting").hidden = !inFitting;
     byId("replay").hidden = kind !== "salon";
     const back = byId("back-button");
-    back.disabled = kind === "salon";
-    embedded?.update();
+    back.disabled = Boolean(embedded) && kind === "salon";
+    embedded?.update(kind);
     const backLabel = kind === "postac" && fittingReturn.startsWith("kolekcja/") ? "Wróć do kolekcji" : "Wstecz";
     back.title = backLabel;
     back.setAttribute("aria-label", backLabel);
@@ -426,7 +445,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
     if (kind === "salon") runCourier();
     else stopCourier();
-    if (figure.open) fittingPhoto.focus({ preventScroll: true });
+    if (stage.classList.contains("zoomed")) fittingPhoto.focus({ preventScroll: true });
     else if (before) {
       byId("room-title").focus({ preventScroll: true });
       focusStage();
@@ -434,6 +453,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   }
 
   function goBack() {
+    if (route === "salon" && !embedded) { location.assign("../"); return; }
     if (detailsOpen) {
       closeDetails();
       return;
@@ -619,22 +639,6 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
   }
 
-  function wardrobeSlot(product) {
-    return product.preview === "footwear" ? "foot" : product.preview === "trousers" ? "leg" : "top";
-  }
-
-  function wardrobeProduct(product) {
-    const categories = { footwear: "Footwear", trousers: "Trousers", polo: "Polo shirts", hoodie: "Hoodies", zip: "Hoodies", long: "Long sleeves" };
-    const key = wardrobeSlot(product) === "foot" ? "shoe:" + product.id :
-      product.id === "UC101" ? "sku:UC101" : product.kitKey;
-    return {
-      key, name: product.name, cat: categories[product.preview] || "T-shirts",
-      img: product.image ? new URL(productThumbnail(product), document.baseURI).href : "",
-      contour: product.id === "TRJ334" || product.id === "6241",
-      tone: product.tone || "black"
-    };
-  }
-
   function drawWardrobe() {
     const id = route.split("/")[1];
     const model = models[id];
@@ -654,12 +658,14 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     const modelRevision = ++portraitRevision;
     const look = window.nosmoFitting.outfit(Object.values(choices.worn).map(item => wardrobeProduct(productById.get(item))));
     const outfit = Object.values(look).map(item => item.name);
-    fittingCanvas.setAttribute("aria-label", [model.name, "cała sylwetka", ...outfit].join(" · "));
+    fittingPhoto.setAttribute("aria-busy", "true");
     window.nosmoFitting.render(fittingCanvas, look, model.portraitIndex, choices.angle).then(() => {
       if (portraitRevision !== modelRevision) return;
+      fittingPhoto.setAttribute("aria-busy", "false");
       const failed = fittingCanvas.dataset.view === "Image unavailable";
       retryFigure.hidden = !failed;
       if (!failed) {
+        fittingCanvas.setAttribute("aria-label", [model.name, "cała sylwetka", ...outfit].join(" · "));
         fittingCanvas.hidden = false;
         portrait.hidden = true;
       }
@@ -667,27 +673,12 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     });
   }
 
-  // Enlarge the stage, never crop the 440 × 845 portrait to an item.
-  function setFullFigure(open) {
-    if (open) {
-      figure.append(stage);
-      embedded?.expand(true);
-      figure.showModal();
-      fittingPhoto.focus({ preventScroll: true });
-    } else {
-      if (figure.open) figure.close();
-      fitting.prepend(stage);
-      embedded?.expand(false);
-      zoom.focus({ preventScroll: true });
-    }
-    zoom.textContent = open ? "Wróć do listy" : "Zbliż";
+  function zoomInPlace(open) {
+    stage.classList.toggle("zoomed", open);
+    zoom.textContent = open ? "Oddal" : "Zbliż";
     zoom.setAttribute("aria-pressed", String(open));
   }
-  figure.addEventListener("close", () => {
-    if (!figure.open && stage.parentNode === figure) setFullFigure(false);
-  });
   retryFigure.addEventListener("click", drawWardrobe);
-  window.addEventListener("pagehide", () => { if (figure.open) setFullFigure(false); });
 
   // Crew uses six photographic views. Keep the remainder when a fast drag crosses
   // several views between pointer events. No pointer handler owns vertical scrolling.
@@ -718,10 +709,6 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     fittingPhoto.addEventListener(type, event => {
       if (drag?.id === event.pointerId) drag = null;
     });
-  }
-
-  function productThumbnail(product) {
-    return product.image.replace(/\.webp$/, "-photo.webp");
   }
 
   function productPlaceholder() {
@@ -1522,6 +1509,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   function updateCart() {
     const count = [...items, ...kitLines(products)].reduce((total, item) => total + item.qty, 0);
     byId("cart-count").textContent = count;
+    byId("cart-count").hidden = !count;
     embedded?.update();
     byId("cart-button").setAttribute("aria-label", "Koszyk, liczba pozycji " + count);
     if (cart.open) renderCart();
@@ -1597,6 +1585,51 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
   }
 
+  const menuButton = byId("menu-button");
+  const menu = byId("room-menu");
+  function toggleMenu(open) {
+    menu.hidden = !open;
+    menuButton.setAttribute("aria-expanded", String(open));
+  }
+  menuButton.addEventListener("click", () => toggleMenu(menu.hidden));
+  document.addEventListener("click", event => {
+    if (!menu.hidden && !menuButton.contains(event.target)) toggleMenu(false);
+  });
+  const search = byId("room-search");
+  const query = byId("room-query");
+  const results = byId("room-results");
+  function searchSalon() {
+    const terms = query.value.toLowerCase().trim().split(/\s+/);
+    results.replaceChildren();
+    for (const product of products) {
+      const meta = [product.name, product.brand, product.category, product.id,
+        product.collection, productData(product).code].join(" ").toLowerCase();
+      if (!terms.every(term => meta.includes(term))) continue;
+      const row = button(undefined, "room-result");
+      row.append(productImage(product), el("span", "", product.name));
+      row.addEventListener("click", () => {
+        search.close();
+        if (route.startsWith("postac/")) {
+          const choices = preference();
+          choices.filter = "Wszystkie";
+          choices.quick = detailsOpen = false;
+          setProduct(choices, product, route.split("/")[1]);
+          renderFitting();
+          byId("product-list").querySelector(".selected")?.scrollIntoView({block:"nearest"});
+        } else tryOn(product);
+      });
+      results.append(row);
+    }
+    if (!results.childElementCount) results.append(el("p", "", "Brak wyników w salonie. Sprawdź pełny katalog."));
+  }
+  byId("search-button").addEventListener("click", () => {
+    searchSalon();
+    search.showModal();
+    query.select();
+  });
+  query.addEventListener("input", searchSalon);
+  search.addEventListener("click", event => { if (event.target === search) search.close(); });
+
   function dismissSizes() {
     if (fitting.hidden || detailsOpen || selection.hidden || !preference().quick) return false;
     preference().quick = false;
@@ -1633,7 +1666,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     } else if (control.dataset.action?.startsWith("rotate-") && window.nosmoFitting) {
       rotateBy(control.dataset.action === "rotate-left" ? -1 : 1);
     } else if (control.dataset.action === "wardrobe-zoom") {
-      setFullFigure(!figure.open);
+      zoomInPlace(!stage.classList.contains("zoomed"));
     } else if (control.dataset.close) byId(control.dataset.close).close();
     else {
       const choices = preference();
@@ -1655,18 +1688,23 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
   });
   document.addEventListener("keydown", event => {
-    if (cart.open || custom.open || productPreview.open) return;
+    if (cart.open || custom.open || productPreview.open || search.open || document.querySelector(".trait-dialog[open]")) return;
+    if (event.key === "Escape" && !menu.hidden) {
+      toggleMenu(false);
+      menuButton.focus();
+      return;
+    }
     if (event.key === "Escape" && !deliveryOrder) {
-      if (figure.open) {
-        event.preventDefault();
-        setFullFigure(false);
-        return;
-      }
       if (dismissSizes()) {
         event.preventDefault();
         const trigger = byId("catalog-actions").hidden ?
           byId("product-list").querySelector(".selected .tile-add") : byId("choose-size");
         trigger?.focus({ preventScroll: true });
+        return;
+      }
+      if (!detailsOpen && stage.classList.contains("zoomed")) {
+        event.preventDefault();
+        zoomInPlace(false);
         return;
       }
     }
@@ -1684,7 +1722,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     const direction = event.key === "ArrowLeft" ? -1 : 1;
     if (route.startsWith("postac/")) {
       event.preventDefault();
-      if (event.target === fittingPhoto || figure.open) rotateBy(direction);
+      if (event.target === fittingPhoto || (!detailsOpen && stage.classList.contains("zoomed"))) rotateBy(direction);
       else if (!detailsOpen) cycleModel(direction);
     }
     if (route === "warsztat" && byId("workshop-entry").hidden) { event.preventDefault(); cycleStation(direction); }

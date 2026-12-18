@@ -157,6 +157,32 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
 </style>
 <link rel="stylesheet" href="./item-traits.css">
 <style id="shop-showroom-css">
+#selection .shop-nav{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:8px}
+.shop-nav>.shop-nav-group:last-child{justify-self:end}
+.shop-nav .work-label{border-left:1px solid #adb0a4;margin-left:5px;padding-left:11px;color:var(--lime);font:800 10px/1.3 "Segoe UI",sans-serif;letter-spacing:.13em}
+.shop-rooms{display:flex;align-self:stretch;gap:24px}
+.shop-rooms a{display:grid;place-items:center;position:relative;padding-inline:3px;color:#eee;font:650 14px "Segoe UI",sans-serif;text-shadow:0 1px 4px #191c17;text-decoration:none}
+.shop-rooms a:hover,.shop-rooms a[aria-current]{color:white}
+#selection:has(#shop-home:not([hidden])) .shop-rooms a[aria-current]::after{content:"";position:absolute;bottom:-7px;left:0;right:0;height:2px;background:var(--lime)}
+#selection{--tile-control:clamp(20px,3vw,26px)}
+#selection .cut-figure{background:transparent;border:0;outline:0;top:5px;left:3px;width:30px;height:30px}
+#selection .cut-figure svg{width:100%;height:100%;stroke-width:.7;filter:drop-shadow(0 0 1px white)}
+#selection .tile-price{display:flex;align-items:center;height:var(--tile-control);padding-block:0;border-radius:0}
+#selection .tile-magnifier{width:var(--tile-control);height:var(--tile-control);border-radius:0;right:calc(22px - var(--tile-control)/2);bottom:calc(22px - var(--tile-control)/2)}
+#selection .tile-magnifier svg{width:70%;height:70%}
+#selection .crewAdd20{font-size:calc(var(--tile-control) - 3px)}
+#selection .crewAdd20::before{inset:calc(22px - var(--tile-control)/2);border-radius:0}
+@media(max-width:600px){
+ #selection .shop-nav{grid-template-columns:auto 1fr auto;padding-inline:4px;gap:3px;min-height:52px}
+ .shop-rooms{justify-content:center;gap:clamp(4px,2vw,10px)}
+ .shop-rooms a{font-size:clamp(11px,3vw,13px);padding-inline:1px}
+ .shop-nav .shop-nav-group{gap:3px}
+ .shop-nav .work-label{padding-left:4px;margin-left:1px;font-size:8px;letter-spacing:.025em}
+ #selection .shop-icon{width:clamp(27px,9.2vw,40px);height:clamp(27px,9.2vw,40px)}
+ #selection .shop-icon img{width:80%;height:auto}
+ #selection .shop-icon svg{width:60%;height:60%}
+}
+
 #browse-menu #shop-personalised {display:flex!important}
 #nosmo-showroom {display:block;width:100%;border:0;background:#121411;overflow-anchor:none}
 #nosmo-showroom:not([height]) {aspect-ratio:16/9;height:auto}
@@ -185,7 +211,12 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
     <a id="shop-home-link" class="shop-icon" href="./" aria-label="Shop home" title="Shop home">
       <img src="./brand/nosmo-emblem.svg" alt="" width="36" height="17">
     </a>
+    <span class="work-label">WORK<br>APPAREL</span>
   </div>
+  <nav class="shop-rooms" aria-label="Work Apparel">
+    <a data-room="salon" href="./showroom/#salon">Salon</a>
+    <a data-room="warsztat" href="./showroom/#warsztat">Warsztat</a>
+  </nav>
   <div class="shop-nav-group">
     <a id="shop-back" class="shop-icon" href="/" aria-label="Back to NOSMO Technology" title="Back">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
@@ -1255,6 +1286,7 @@ mountShopSearch({
    return publishedCatalogue.searchItems();
  }
 });
+if (location.hash === '#shop-search') $('shop-search-button').click();
 function step(id,heading){for(const s of ['selection','details','complete'])$(s).hidden=s!==id;$(heading).focus();window.scrollTo(0,0)}
 $('back').onclick=()=>{if(!busy)step('selection','choose')};
 const quoteForm = $('request');

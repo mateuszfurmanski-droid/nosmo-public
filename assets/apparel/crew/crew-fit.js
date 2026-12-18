@@ -1,6 +1,6 @@
 // Snap radians from saved four-view plans to their original physical angles.
 const angles=[0,1,2,4,6,7].map(n=>n*Math.PI/4)
-function poseIndex(a){
+export function poseIndex(a){
  return angles.reduce((best,v,k)=>Math.cos(v-a)>Math.cos(angles[best]-a)?k:best,0)
 }
 export function stepPose(g,d){
@@ -151,11 +151,12 @@ function material(p){
  catalog.set(n,x)
  return x
 }
-async function sampleProduct(p){
+async function sampleProduct(p,media){
  if(!p.photo||pattern.has(p.n))return
  if(loads.has(p.n))return loads.get(p.n)
  const task=(async()=>{
- const src=p.key==='shop:nosmo-mandatory-09-carbon-flow-tee'?new URL('./photos/mandatory-09-carbon-flow/5.webp',import.meta.url).href:p.img
+ const src=media?p.img:p.key==='shop:nosmo-mandatory-09-carbon-flow-tee'?new URL('./photos/mandatory-09-carbon-flow/5.webp',import.meta.url).href:p.img
+ if(media?.contours[p.key])return fromContour(p,src,media.contours[p.key])
  if(!src.startsWith('data:')&&new URL(src,location.href).origin!==location.origin){
  const measurements=(await import('./crew-contours.js')).default
  if(measurements[p.key])return fromContour(p,src,measurements[p.key])
@@ -187,8 +188,13 @@ async function sampleProduct(p){
  return task
 }
 const frameJobs=new Map()
-function frame(n){
- if(!frameJobs.has(n))frameJobs.set(n,loadImage(new URL('./fitting/'+['front','quarter','side','back'][n%5]+(n>=5?'-layers':'')+'.webp',import.meta.url).href).then(im=>frames[n]=im).catch(e=>{frameJobs.delete(n);throw e}))
+function frame(n,media){
+ if(!frameJobs.has(n)){
+  const name=['front','quarter','side','back'][n%5]+(n>=5?'-layers':'')
+  const url=new URL('./fitting/'+name+'.webp',import.meta.url).href
+  const job=media?media.loadFrame(name,url):loadImage(url)
+  frameJobs.set(n,job.then(im=>frames[n]=im).catch(e=>{frameJobs.delete(n);throw e}))
+ }
  return frameJobs.get(n)
 }
 function toneOf(x){
@@ -207,7 +213,7 @@ export function outfit(items){
  }
  return result
 }
-export async function render(canvas,look,index,angle,zoom=false){
+export async function render(canvas,look,index,angle,zoom=false,media=null){
  const token={};pending.set(canvas,token)
  const i=index%5,side=poseIndex(angle),j=[0,1,2,3,2,1][side]
  const selected=Object.fromEntries(Object.entries(look).map(([k,v])=>[k,material(v)]))
@@ -215,15 +221,21 @@ export async function render(canvas,look,index,angle,zoom=false){
  const ids=[+(!!top&&(knit(top)||longSleeve(top))),+(leg?.cat==='Shorts'),+(/boot|ankle|hiker/i.test(foot?.name))]
  const preview=[top,leg,selected.vest].filter(Boolean)
  try{
- await Promise.all([frame(j),frame(0),ids.some(Boolean)&&frame(5+j),...preview.map(p=>sampleProduct(p).catch(()=>{}))])
+ const needsLayer=ids.some(Boolean)
+ const [,,layer,shoes,rear]=await Promise.all([
+  frame(j,media),frame(0,media),needsLayer?frame(5+j,media):null,
+  j===3?null:shoePhoto(foot),j===3&&top?.key===carbonKey?(media?media.rear():carbonView(2)):null,
+  ...preview.map(p=>media?sampleProduct(p,media):sampleProduct(p).catch(()=>{}))
+ ])
  if(pending.get(canvas)!==token)return
- const shoes=j===3?null:await shoePhoto(foot)
- const rearImage=j===3&&top?.key===carbonKey?await carbonView(2):null
- if(pending.get(canvas)!==token)return
+ if(media&&foot&&j!==3&&!shoes)throw Error('Missing footwear photo')
+ if(media&&!j)for(const n of [1,2,3]){
+  frame(n,media).catch(()=>{})
+  if(needsLayer)frame(n+5,media).catch(()=>{})
+ }
  chosen[i]=Object.fromEntries(Object.entries(selected).map(([k,v])=>[k,v.n]))
  outfits[i]=[top,leg,foot].map((p,k)=>[ids[k],toneOf(p)])
- const rear=rearImage
- const body=combine(i,j,frames[j],frames[5+j],ids)
+ const body=combine(i,j,frames[j],layer,ids)
  if(!j)trousers(body,i,leg,top)
  if(!j){
   if(top?.part==='tee'&&!ids[0]&&pattern.has(top.n)&&top.cat!=='Polo shirts')teeFit(body,i,top)
@@ -259,8 +271,12 @@ export async function render(canvas,look,index,angle,zoom=false){
    Math.min(h*.05+10,70)-offset*scale
  g.translate(w/2,y);g.scale(side>3?-scale:scale,scale);g.translate(-body.width/2,0)
  if(shoes){
-  const cut=j===2?740:739
-  g.drawImage(body,0,0,body.width,cut,0,0,body.width,cut)
+  // In the oblique view the far foot is higher, with the toes pointing right.
+  // Clip the two original shoes separately, retaining each trouser cuff.
+  const split=j===1?half[j][i]:body.width
+  const cut=j===2?726:735
+  g.drawImage(body,0,0,split,cut,0,0,split,cut)
+  if(j===1)g.drawImage(body,split,0,split,714,split,0,split,714)
  }else g.drawImage(body,0,0)
  equip(g,i,j,half[j][i]);footwear(g,foot,shoes,i,j,body);g.restore()
  canvas.dataset.shoes=shoes?foot.key:''
@@ -269,7 +285,7 @@ export async function render(canvas,look,index,angle,zoom=false){
  canvas.dataset.pose=String(side+1)
  canvas.dataset.fitted=preview.filter(x=>!j&&x.part!=="vest"&&flat(x)&&outline(x)).map(x=>x.key).join(' ')
  return canvas.dataset.fitted
- }catch(e){console.warn('Crew preview unavailable',e);if(pending.get(canvas)===token)canvas.dataset.view='Image unavailable'}
+ }catch(e){if(media)throw e;console.warn('Crew preview unavailable',e);if(pending.get(canvas)===token)canvas.dataset.view='Image unavailable'}
 }
 // Flat product shots are fitted only in the matching, straight-on pose.
 const nonFlat=new Set([189,192,199,"tr-trj334-black","tr-trj500-black","tr-6241-grey-black"])
@@ -799,10 +815,9 @@ function footwear(g,foot,im,i,j,body){
  const points=atob(encoded)
  if(r-l<45||b-t<15)return
  const side=j===2
- const width=side?139:81
  const height=clamp(134*(b-t)*160/(120*(r-l)*aspect/100),62,165)
- const mid=body.width/2,heel=side?778:777
- const draw=(x,direction)=>{
+ const mid=body.width/2
+ const draw=(x,direction,width,heel)=>{
   g.save()
   g.translate(x,heel)
   g.scale(direction*sign*width/(r-l),height/(b-t));g.translate(-(l+r)/2,-b)
@@ -812,10 +827,13 @@ function footwear(g,foot,im,i,j,body){
   g.closePath();g.clip();g.drawImage(im,0,0,160,120)
   g.restore()
  }
- if(side)draw(mid+14,1)
- else{
-  const spread=[70,67,72,67,69][i]
-  draw(mid-spread,-1);draw(mid+spread,1)
+ if(side)draw(mid+[9,6,10,18,12][i],1,139,778)
+ else if(j===1){
+  draw(mid+[55,55,70,57,70][i],1,121,759)
+  draw(mid-[64,57,63,58,46][i],1,101,779)
+ }else{
+  draw(mid-[72,76,84,70,76][i],-1,81,777)
+  draw(mid+[68,70,66,72,79][i],1,81,777)
  }
 }
 
