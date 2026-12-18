@@ -1,4 +1,6 @@
-import { attachToShop } from "./embed.js?v=7";
+import "./crew-fit.js?v=4";
+import { mountMascot, mascotRack } from "./crew-plans.js?v=1";
+import { attachToShop } from "./embed.js?v=9";
 import { productData } from "./product-data.js";
 import { markItem } from "../item-traits.js";
 import "./catalog.js";
@@ -7,7 +9,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
 (() => {
   "use strict";
 
-  const { models, collections, salonDoor, salonCounter, salonGarments, workshop, products } = window.nosmoCatalog;
+  const { models, collections, salonDoor, salonCounter, workshop, products } = window.nosmoCatalog;
   const byId = id => document.getElementById(id);
   const embedded = attachToShop();
   const scrollHost = embedded?.host || window;
@@ -45,16 +47,15 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   const scenePicture = byId("salon-world");
   const workshopPicture = byId("workshop-world");
   const salonPoints = byId("salon-points");
-  const salonWardrobe = byId("salon-wardrobe");
-  const salonOutfits = new Map();
-  const clothPatch = document.createElement("canvas");
-  const materialSample = document.createElement("canvas");
-  materialSample.width = materialSample.height = 48;
   const delivery = byId("courier-delivery");
   const courierTransfer = byId("courier-transfer");
   const portrait = byId("fitting-portrait");
   const fittingCanvas = byId("fitting-canvas");
   const fittingPhoto = byId("fitting-photo");
+  const figure = byId("full-figure");
+  const stage = byId("fitting-stage");
+  const zoom = byId("wardrobe-zoom");
+  const retryFigure = byId("retry-figure");
   const rackPhoto = byId("rack-preview");
   const custom = byId("customize");
   const customProduct = byId("custom-product");
@@ -76,8 +77,9 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   const actors = {
     dziadek: { sprite: "grandpa", scale: 1.25 },
     mono: { sprite: "mono", scale: .7 },
-    "salon-courier": { sprite: "courier", scale: 1.35 }
+    "salon-courier": { sprite: "courier", scale: 1.89 }
   };
+  const courierDepth = y => Math.max(.56, .31 + (y - .43) * 1.3);
   const courierHome = [.241, .912];
   const courierPatrol = [[.335, .855], [.464, .765], [.494, .627], [.45, .535], [.415, .639], [.389, .759], [.295, .889], courierHome];
   const preloaded = new Set();
@@ -170,6 +172,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
       const path = svgEl("path");
       path.id = room + "-contour-" + index;
       path.setAttribute("d", zone.outline);
+      path.setAttribute("fill", "none");
       path.setAttribute("pathLength", "100");
       path.setAttribute("vector-effect", "non-scaling-stroke");
       defs.append(path);
@@ -288,6 +291,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
       ...Object.entries(collections).map(([key, rack]) => [{ route: "kolekcja/" + key }, rack]),
       [{ route: "warsztat" }, salonDoor],
       [{ action: "cart" }, salonCounter],
+      [{ route: "mascot" }, mascotRack],
       ...Object.entries(models).map(([key, model]) => [{ route: "postac/" + key }, model])
     ];
     salonPoints.append(sceneMap("salon", "0 0 1280 720", salonZones));
@@ -304,6 +308,9 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
       card.dataset.route = "kolekcja/" + key;
       byId("rack-shortcuts").append(card);
     }
+    const packsLink = button(mascotRack.name);
+    packsLink.dataset.route = "mascot";
+    byId("rack-shortcuts").append(packsLink);
     const workshopLink = choice("Warsztat", "Personalizacja", "", "door");
     workshopLink.classList.add("workshop-link");
     workshopLink.dataset.route = "warsztat";
@@ -323,7 +330,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     const [kind, id] = clean.split("/");
     if (kind === "postac" && Object.hasOwn(models, id)) return "postac/" + id;
     if (kind === "kolekcja" && Object.hasOwn(collections, id)) return "kolekcja/" + id;
-    return kind === "warsztat" ? "warsztat" : "salon";
+    return ["warsztat", "mascot"].includes(kind) ? kind : "salon";
   }
 
   function cameraPose(point, scale = 3.15) {
@@ -344,10 +351,11 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     const before = route;
     const [beforeKind, beforeId] = before.split("/");
     const [kind, id] = next.split("/");
+    if (figure.open && kind !== "postac") setFullFigure(false);
     cameraFlight?.cancel();
     finishIntro(false);
     const doorFlight = kind === "warsztat" && before && !options.skipFilm;
-    const focus = doorFlight ? salonDoor : sceneModel(id) || collections[id];
+    const focus = doorFlight ? salonDoor : kind === "mascot" ? mascotRack : sceneModel(id) || collections[id];
     if (motionAllowed() && !options.instant && focus && (before === "salon" || doorFlight)) {
       let target = scenePicture;
       let overlay;
@@ -384,6 +392,9 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
     const inFitting = kind === "postac" || kind === "kolekcja";
     byId("salon").hidden = kind !== "salon";
+    const packs = byId("mascot");
+    packs.hidden = kind !== "mascot";
+    if (!packs.hidden && !packs.firstElementChild) mountMascot(packs);
     byId("warsztat").hidden = kind !== "warsztat";
     byId("fitting").hidden = !inFitting;
     byId("replay").hidden = kind !== "salon";
@@ -394,7 +405,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     back.title = backLabel;
     back.setAttribute("aria-label", backLabel);
     byId("room-title").textContent = inFitting ? kind === "postac" ? "Przymierzalnia" : collections[id].name :
-      kind === "warsztat" ? "Warsztat personalizacji" : "Salon sprzedaży";
+      kind === "warsztat" ? "Warsztat personalizacji" : kind === "mascot" ? "Oferta MASCOT" : "Salon sprzedaży";
     byId("room-icon").querySelector("use").setAttribute("href", kind === "warsztat" ? "#spark" : "#shirt");
     document.querySelectorAll(".room-nav a").forEach(anchor => {
       if (anchor.dataset.route === (kind === "warsztat" ? "warsztat" : "salon")) anchor.setAttribute("aria-current", "page");
@@ -415,7 +426,8 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
     if (kind === "salon") runCourier();
     else stopCourier();
-    if (before) {
+    if (figure.open) fittingPhoto.focus({ preventScroll: true });
+    else if (before) {
       byId("room-title").focus({ preventScroll: true });
       focusStage();
     }
@@ -506,7 +518,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   function preference(view = route) {
     if (!fittings.has(view)) {
       const worn = view.startsWith("postac/") ? rememberedLooks[view.split("/")[1]] : {};
-      fittings.set(view, { filter: "Domyślny wybór", item: "", size: "", worn, angle: 0, zoom: false });
+      fittings.set(view, { filter: "Domyślny wybór", item: "", size: "", worn, angle: 0 });
     }
     return fittings.get(view);
   }
@@ -628,9 +640,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     const model = models[id];
     if (!model) return;
     const choices = preference();
-    const zoom = byId("wardrobe-zoom");
-    zoom.textContent = choices.zoom ? "Cała postać" : "Zbliż";
-    zoom.setAttribute("aria-pressed", String(choices.zoom));
+    retryFigure.hidden = true;
     if (fittingCanvas.dataset.model !== id) {
       fittingCanvas.dataset.model = id;
       fittingCanvas.hidden = true;
@@ -643,17 +653,41 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
 
     const modelRevision = ++portraitRevision;
     const look = window.nosmoFitting.outfit(Object.values(choices.worn).map(item => wardrobeProduct(productById.get(item))));
-    const selected = productById.get(choices.item);
-    const focus = choices.zoom && (selected ? wardrobeSlot(selected) : "top");
     const outfit = Object.values(look).map(item => item.name);
-    fittingCanvas.setAttribute("aria-label", [model.name, choices.zoom ? "zbliżenie" : "cała sylwetka", ...outfit].join(" · "));
-    window.nosmoFitting.render(fittingCanvas, look, model.portraitIndex, choices.angle, focus).then(() => {
+    fittingCanvas.setAttribute("aria-label", [model.name, "cała sylwetka", ...outfit].join(" · "));
+    window.nosmoFitting.render(fittingCanvas, look, model.portraitIndex, choices.angle).then(() => {
       if (portraitRevision !== modelRevision) return;
-      fittingCanvas.hidden = fittingCanvas.dataset.view === "Image unavailable";
-      portrait.hidden = !fittingCanvas.hidden;
-      byId("pose-count").textContent = fittingCanvas.hidden ? "–" : fittingCanvas.dataset.pose + " / 6";
+      const failed = fittingCanvas.dataset.view === "Image unavailable";
+      retryFigure.hidden = !failed;
+      if (!failed) {
+        fittingCanvas.hidden = false;
+        portrait.hidden = true;
+      }
+      byId("pose-count").textContent = failed ? "Brak ujęcia" : fittingCanvas.dataset.pose + " / 6";
     });
   }
+
+  // Enlarge the stage, never crop the 440 × 845 portrait to an item.
+  function setFullFigure(open) {
+    if (open) {
+      figure.append(stage);
+      embedded?.expand(true);
+      figure.showModal();
+      fittingPhoto.focus({ preventScroll: true });
+    } else {
+      if (figure.open) figure.close();
+      fitting.prepend(stage);
+      embedded?.expand(false);
+      zoom.focus({ preventScroll: true });
+    }
+    zoom.textContent = open ? "Wróć do listy" : "Zbliż";
+    zoom.setAttribute("aria-pressed", String(open));
+  }
+  figure.addEventListener("close", () => {
+    if (!figure.open && stage.parentNode === figure) setFullFigure(false);
+  });
+  retryFigure.addEventListener("click", drawWardrobe);
+  window.addEventListener("pagehide", () => { if (figure.open) setFullFigure(false); });
 
   // Crew uses six photographic views. Keep the remainder when a fast drag crosses
   // several views between pointer events. No pointer handler owns vertical scrolling.
@@ -665,10 +699,10 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   }
 
   fittingPhoto.addEventListener("pointerdown", event => {
-    if (event.button !== 0 || !event.isPrimary || deliveryOrder || fittingPhoto.hidden) return;
+    if (event.target === retryFigure || event.button !== 0 || !event.isPrimary || deliveryOrder || fittingPhoto.hidden) return;
     drag = { id:event.pointerId, x:event.clientX, y:event.clientY, started:false,
       step: Math.min(48, Math.max(24, fittingPhoto.clientWidth / 9 || 38)) };
-    fittingPhoto.setPointerCapture(event.pointerId);
+    try { fittingPhoto.setPointerCapture(event.pointerId); } catch { /* The pointer already left. */ }
   });
   fittingPhoto.addEventListener("pointermove", event => {
     if (!drag || drag.id !== event.pointerId) return;
@@ -683,134 +717,6 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
     fittingPhoto.addEventListener(type, event => {
       if (drag?.id === event.pointerId) drag = null;
-    });
-  }
-
-  const materialBounds = {
-    top: [148, 153, 145, 197],
-    leg: [133, 433, 174, 263],
-    foot: [104, 769, 90, 61]
-  };
-
-  function isFabric(pixel, index, slot) {
-    if (pixel[index + 3] < 138) return false;
-    if (slot === "foot") return true;
-    const [r, g, b] = [pixel[index], pixel[index + 1], pixel[index + 2]];
-    const skin = r > 85 && r > g * 1.18 + 4 && g > b * 1.11 + 4;
-    const highVis = g > 119 && r > g * .72 && b < g * .64;
-    return !skin && !highVis;
-  }
-
-  function sampleMaterial(body, slot, product) {
-    let base = slot === "top" ? [31, 32, 31] : slot === "leg" ? [45, 46, 47] : [39, 39, 42];
-    if (product.id === "77441") base = [34, 43, 58];
-    if (product.id === "dewalt-phoenix") base = [157, 111, 70];
-    if (!body) return { base, texture: null };
-    const { width, height } = materialSample;
-    materialSample.width = width;
-    const g = materialSample.getContext("2d", { willReadFrequently: true });
-    g.drawImage(body, ...materialBounds[slot], 0, 0, width, height);
-    let texture;
-    try { texture = g.getImageData(0, 0, width, height).data; }
-    catch { return { base, texture: null }; }
-    const sorted = [[], [], []];
-    for (let i = 0; i < texture.length; i += 4) {
-      if (isFabric(texture, i, slot)) {
-        for (let channel = 0; channel < 3; channel++) sorted[channel].push(texture[i + channel]);
-      }
-    }
-    if (sorted[0].length > 80) {
-      base = sorted.map(channel => channel.sort((a, b) => a - b)[Math.floor(channel.length * .43)]);
-    }
-    return { base, texture };
-  }
-
-  function shadeCloth(region, source, material, slot, textureStrength) {
-    const [x, y, width, height, outline] = region;
-    clothPatch.width = width;
-    clothPatch.height = height;
-    const context = clothPatch.getContext("2d", { willReadFrequently: true });
-    const scaleX = source.naturalWidth / salonWardrobe.width;
-    const scaleY = source.naturalHeight / salonWardrobe.height;
-    context.drawImage(source, x * scaleX, y * scaleY, width * scaleX, height * scaleY, 0, 0, width, height);
-    let pixels;
-    try { pixels = context.getImageData(0, 0, width, height); }
-    catch {
-      context.clearRect(0, 0, width, height);
-      context.fillStyle = `rgb(${material.base.join(",")})`;
-      context.fillRect(0, 0, width, height);
-    }
-    if (pixels) {
-      const result = pixels.data;
-      const { base, texture } = material;
-      const lightness = index => (result[index] + 2 * result[index + 1] + result[index + 2]) / 4;
-      const reference = lightness(4 * (Math.floor(height / 2) * width + Math.floor(width / 2)));
-      for (let row = 0; row < height; row++) {
-        for (let column = 0; column < width; column++) {
-          const index = (row * width + column) * 4;
-          const sample = (Math.floor(row * 48 / height) * 48 + Math.floor(column * 48 / width)) * 4;
-          const strength = texture && isFabric(texture, sample, slot) ? textureStrength : 0;
-          const illumination = Math.max(.74, Math.min(1.24, 1 + (lightness(index) - reference) * .0028));
-          for (let channel = 0; channel < 3; channel++) {
-            const pigment = strength ? base[channel] * (1 - strength) + texture[sample + channel] * strength : base[channel];
-            result[index + channel] = pigment * illumination;
-          }
-          result[index + 3] = 255;
-        }
-      }
-      context.putImageData(pixels, 0, 0);
-    }
-    const resultContext = salonWardrobe.getContext("2d");
-    resultContext.save();
-    resultContext.clip(new Path2D(outline));
-    resultContext.drawImage(clothPatch, x, y);
-    resultContext.restore();
-  }
-
-  function paintSalonWardrobe() {
-    const context = salonWardrobe.getContext("2d");
-    context.clearRect(0, 0, salonWardrobe.width, salonWardrobe.height);
-    salonWardrobe.hidden = !salonOutfits.size;
-    for (const [id, outfit] of salonOutfits) {
-      const seated = id === "manager" && managerSeated;
-      const source = byId(seated ? "salon-manager-rest" : "salon-background");
-      if (!source.naturalWidth) continue;
-      const areas = salonGarments[seated ? "managerSeated" : id];
-      const strength = id === "manager" && seated ? .24 : .58;
-      for (const slot of ["leg", "foot", "top"]) {
-        const item = outfit[slot];
-        if (!item || !areas[slot]) continue;
-        shadeCloth(areas[slot], source, item.material, slot, slot === "foot" ? .78 : strength);
-        if (slot === "top" && areas.sleeves && ["long", "hoodie", "zip"].includes(item.product.preview)) {
-          shadeCloth(areas.sleeves, source, item.material, slot, .14);
-        }
-      }
-    }
-  }
-
-  function refreshSalonOutfit(id) {
-    const worn = rememberedLooks[id];
-    const outfit = Object.fromEntries(Object.entries(worn).map(([slot, item]) => {
-      const product = productById.get(item);
-      const prior = salonOutfits.get(id)?.[slot];
-      return [slot, { product, material: prior?.product === product ? prior.material : sampleMaterial(null, slot, product) }];
-    }));
-    if (!Object.keys(outfit).length) return;
-    salonOutfits.set(id, outfit);
-    const person = models[id];
-    const outfitName = Object.values(outfit).map(({ product }) => product.name).join(" · ");
-    salonPoints.querySelector(`[data-route="postac/${id}"]`).setAttribute("aria-description", outfitName);
-    paintSalonWardrobe();
-    if (!window.nosmoFitting) return;
-
-    const body = document.createElement("canvas");
-    body.width = 440;
-    body.height = 845;
-    const look = window.nosmoFitting.outfit(Object.values(outfit).map(({ product }) => wardrobeProduct(product)));
-    window.nosmoFitting.render(body, look, person.portraitIndex, 0).then(() => {
-      if (salonOutfits.get(id) !== outfit || body.dataset.view === "Image unavailable") return;
-      for (const [slot, item] of Object.entries(outfit)) item.material = sampleMaterial(body, slot, item.product);
-      paintSalonWardrobe();
     });
   }
 
@@ -949,7 +855,6 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     if (modelId && choices.worn[part] !== product.id) {
       choices.worn[part] = product.id;
       writeStorage("sessionStorage", wardrobeKey, rememberedLooks);
-      refreshSalonOutfit(modelId);
     }
     if (choices.item === product.id) return;
     choices.item = product.id;
@@ -1289,7 +1194,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     courierPosition = point;
     const loaded = leg.kind === "return" || (leg.kind === "pickup" && leg.elapsed > 290) ||
       (leg.kind === "counter" && leg.elapsed < 320);
-    const depth = .31 + (point[1] - .43) * 1.3;
+    const depth = courierDepth(point[1]);
     placeActor("salon-courier", point, depth, heading, { loaded });
     if (deliveryOrder) {
       frameDelivery(leg, point);
@@ -1325,7 +1230,6 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
       managerSeated = !managerSeated;
       scenePicture.classList.toggle("manager-seated", managerSeated);
       managerContour.setAttribute("d", sceneModel("manager").outline);
-      paintSalonWardrobe();
       scheduleManagerPose();
     }, managerSeated ? 14000 : 12000);
   }
@@ -1345,8 +1249,8 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   function frameDelivery(leg, point) {
     const model = sceneModel(leg.order.model);
     const [pickupX] = model.pickup;
-    const customerOffset = [model.point[0] * .005 - pickupX * .5, -.12];
-    const counterOffset = [-.023, -.146];
+    const customerOffset = [model.point[0] * .005 - pickupX * .5, -.15];
+    const counterOffset = [-.023, -.19];
     const progress = leg.elapsed / leg.duration;
     const t = leg.kind === "return" ? progress : ["counter", "camera-return"].includes(leg.kind) ? 1 : 0;
     const ease = progress * progress * (3 - 2 * progress);
@@ -1377,7 +1281,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     courierPosition = [pickup[0] + (.435 - pickup[0]) * .37, pickup[1] + .049];
     const heading = headingTo(courierPosition, pickup);
     courierLeg = courierLegFor("customer", deliveryOrder, [courierPosition, pickup], 780);
-    placeActor("salon-courier", courierPosition, .31 + (courierPosition[1] - .43) * 1.3, heading);
+    placeActor("salon-courier", courierPosition, courierDepth(courierPosition[1]), heading);
     scenePicture.classList.remove("camera-rise");
     frameDelivery(courierLeg, courierPosition);
     setCourierStatus(courierLeg);
@@ -1693,6 +1597,20 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
   }
 
+  function dismissSizes() {
+    if (fitting.hidden || detailsOpen || selection.hidden || !preference().quick) return false;
+    preference().quick = false;
+    selection.hidden = true;
+    byId("choose-size").setAttribute("aria-expanded", "false");
+    return true;
+  }
+
+  // Capture before a different tile changes the selection. A touch scroll is not a click.
+  document.addEventListener("click", event => {
+    if (!event.target.closest("#selection, #choose-size, .tile-add")) dismissSizes();
+  }, true);
+  embedded?.host.addEventListener("click", dismissSizes, true);
+
   document.addEventListener("click", event => {
     const control = event.target.closest("[data-route], [data-technique], [data-action], [data-close], [data-filter], [data-size]");
     if (!control) return;
@@ -1715,9 +1633,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     } else if (control.dataset.action?.startsWith("rotate-") && window.nosmoFitting) {
       rotateBy(control.dataset.action === "rotate-left" ? -1 : 1);
     } else if (control.dataset.action === "wardrobe-zoom") {
-      const choices = preference();
-      choices.zoom = !choices.zoom;
-      drawWardrobe();
+      setFullFigure(!figure.open);
     } else if (control.dataset.close) byId(control.dataset.close).close();
     else {
       const choices = preference();
@@ -1739,7 +1655,22 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
   });
   document.addEventListener("keydown", event => {
-    if (cart.open || custom.open || productPreview.open || ["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) return;
+    if (cart.open || custom.open || productPreview.open) return;
+    if (event.key === "Escape" && !deliveryOrder) {
+      if (figure.open) {
+        event.preventDefault();
+        setFullFigure(false);
+        return;
+      }
+      if (dismissSizes()) {
+        event.preventDefault();
+        const trigger = byId("catalog-actions").hidden ?
+          byId("product-list").querySelector(".selected .tile-add") : byId("choose-size");
+        trigger?.focus({ preventScroll: true });
+        return;
+      }
+    }
+    if (["INPUT", "SELECT", "TEXTAREA"].includes(event.target.tagName)) return;
     if (deliveryOrder) {
       if (event.key === "Escape") finishDelivery();
       return;
@@ -1753,7 +1684,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     const direction = event.key === "ArrowLeft" ? -1 : 1;
     if (route.startsWith("postac/")) {
       event.preventDefault();
-      if (event.target === fittingPhoto) rotateBy(direction);
+      if (event.target === fittingPhoto || figure.open) rotateBy(direction);
       else if (!detailsOpen) cycleModel(direction);
     }
     if (route === "warsztat" && byId("workshop-entry").hidden) { event.preventDefault(); cycleStation(direction); }
@@ -1842,8 +1773,6 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   salonStill.addEventListener("load", setShowroomBackdrop);
   if (salonStill.complete && salonStill.naturalWidth) setShowroomBackdrop();
   for (const room of embeddedScenes.keys()) loadRoomPhoto(room);
-  for (const id of modelIds) refreshSalonOutfit(id);
-  for (const id of ["salon-background", "salon-manager-rest"]) byId(id).addEventListener("load", paintSalonWardrobe);
   renderMotionControl();
   const requestedCart = new URLSearchParams(location.search).get("cart") === "1";
   const firstVisit = !requestedCart && !location.hash && !readStorage("sessionStorage", filmKey, false);

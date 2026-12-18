@@ -144,13 +144,15 @@ const frames=[],pattern=new Map(),chosen=[],outfits=[],catalog=new Map(),picture
 const entry=n=>catalog.get(n),photo=n=>pictures.get(n)
 const getTop=i=>entry(chosen[i].top)
 const pending=new WeakMap(),loads=new Map()
-function loadImage(url){
+function loadImage(url,timeout=6500){
  const im=new Image()
  if(new URL(url,document.baseURI).origin!==location.origin)im.crossOrigin='anonymous'
  im.referrerPolicy='no-referrer'
  return new Promise((resolve,reject)=>{
-  im.onload=()=>resolve(im)
-  im.onerror=()=>reject(new Error('Unable to load image: '+url))
+  const fail=()=>{clearTimeout(timer);reject(new Error('Unable to load image: '+url))}
+  const timer=setTimeout(fail,timeout)
+  im.onload=()=>{clearTimeout(timer);resolve(im)}
+  im.onerror=fail
   im.src=url
  })
 }
@@ -216,12 +218,12 @@ const frameJobs=new Map()
 const compactFrames=matchMedia('(max-width: 920px), (pointer: coarse)')
 async function loadFrame(n){
  const name='./assets/fitting-'+['front','quarter','side','back'][n%5]+(n>=5?'-layers':'')
- const original=()=>loadImage(name+'.webp')
+ const original=()=>loadImage(name+'.webp',compactFrames.matches?6500:3500)
  const compact=()=>loadCompactAtlas(name)
  return compactFrames.matches?compact().catch(original):original().catch(compact)
 }
 async function loadCompactAtlas(name){
- const sections=await Promise.all([0,1,2].map(part=>loadImage(name+'-view-'+part+'.webp')))
+ const sections=await Promise.all([0,1,2].map(part=>loadImage(name+'-view-'+part+'.webp',compactFrames.matches?3500:6500)))
  // The garment and pose masks are measured on the original atlas grid.
  const atlas=document.createElement('canvas')
  atlas.width=1983;atlas.height=793
@@ -249,23 +251,45 @@ function outfit(items){
  }
  return result
 }
-async function render(canvas,look,index,angle,zoom=false){
+// Keep only the six views of the current outfit. Reversing a drag should
+// show the previous photo immediately, even on a low-power device.
+const rendered=new WeakMap()
+async function render(canvas,look,index,angle){
  const token={};pending.set(canvas,token)
  const i=index%5,side=poseIndex(angle),j=[0,1,2,3,2,1][side]
+ const key=JSON.stringify([i,look])
+ if(rendered.get(canvas)?.key!==key)rendered.set(canvas,{key,views:[]})
+ const views=rendered.get(canvas).views
+ function present({image,meta}){
+  const g=canvas.getContext('2d')
+  g.clearRect(0,0,canvas.width,canvas.height)
+  g.drawImage(image,0,0)
+  Object.assign(canvas.dataset,meta)
+  return meta.fitted
+ }
+ if(views[side])return present(views[side])
  const selected=Object.fromEntries(Object.entries(look).map(([k,v])=>[k,material(v)]))
  const {top,leg,foot}=selected
  const ids=[+(!!top&&(knit(top)||longSleeve(top))),+(leg?.cat==='Shorts'),+(/boot|ankle|hiker/i.test(foot?.name))]
  const preview=[top,leg,selected.vest].filter(Boolean)
  try{
- await Promise.all([frame(j),frame(0),ids.some(Boolean)&&frame(5+j),...preview.map(p=>sampleProduct(p).catch(()=>{}))])
+ const needsLayer=ids.some(Boolean)
+ const [,,layer,shoes,rearImage]=await Promise.all([
+  frame(j),frame(0),needsLayer?frame(5+j):null,
+  j===3?null:shoePhoto(foot),j===3&&top?.key===carbonKey?carbonView(2):null,
+  ...preview.map(p=>sampleProduct(p).catch(()=>{}))
+ ])
  if(pending.get(canvas)!==token)return
- const shoes=j===3?null:await shoePhoto(foot)
- const rearImage=j===3&&top?.key===carbonKey?await carbonView(2):null
- if(pending.get(canvas)!==token)return
+ // Load neighbouring views before the next pointer event. A failed
+ // speculative request is retried when the user actually turns.
+ if(!j)for(const n of [1,2,3]){
+  frame(n).catch(()=>{})
+  if(needsLayer)frame(n+5).catch(()=>{})
+ }
  chosen[i]=Object.fromEntries(Object.entries(selected).map(([k,v])=>[k,v.n]))
  outfits[i]=[top,leg,foot].map((p,k)=>[ids[k],toneOf(p)])
  const rear=rearImage
- const body=combine(i,j,frames[j],frames[5+j],ids)
+ const body=combine(i,j,frames[j],layer,ids)
  if(!j)trousers(body,i,leg,top)
  if(!j){
   if(top?.part==='tee'&&!ids[0]&&pattern.has(top.n)&&top.cat!=='Polo shirts')teeFit(body,i,top)
@@ -286,19 +310,14 @@ async function render(canvas,look,index,angle,zoom=false){
    project(body);body.getContext('2d').drawImage(overlay,0,0)
   }
  }else addVest(body,i,j,ids[0])
- const w=canvas.width
- if(canvas.closest('.view')&&canvas.clientWidth){
-  const height=clamp(Math.round(w*canvas.clientHeight/canvas.clientWidth),845,1540)
-  if(canvas.height!==height)canvas.height=height
- }
- const g=canvas.getContext('2d'),h=canvas.height
- g.clearRect(0,0,w,h);g.save()
- const focus=typeof zoom==='string'?zoom:'top'
- const [factor,offset]=!zoom?[1,0]:({foot:j===2?[2.12,417]:[1.58,297],sock:[1.65,313],leg:[1.52,254],knee:[1.8,295],belt:[1.6,144],hand:[1.4,125],helmet:[2.3,-8],eyes:[2.4,-8],cap:[2.3,-8],mask:[2.3,-8],ears:[2.3,-8],lamp:[2.3,-8]})[focus]||[1.55,3]
- const scale=!zoom?Math.min(w/(body.width+2),h/845):Math.max(factor,Math.min(1.64,h/804))
- const y=!zoom?(h-781*scale)*.55:
-   ['foot','leg','sock','knee'].includes(focus)?Math.min(h-782*scale-20,h*.06-offset*scale+h-845):
-   Math.min(h*.05+10,70)-offset*scale
+ // Composite offscreen and swap atomically. Full screen scales the finished
+ // portrait with CSS, keeping the head and both shoes inside the canvas.
+ const image=document.createElement('canvas')
+ const w=image.width=canvas.width, h=image.height=canvas.height
+ const g=image.getContext('2d')
+ const scale=Math.min(w/(body.width+2),h/845)
+ const y=(h-781*scale)*.55
+ g.save()
  g.translate(w/2,y);g.scale(side>3?-scale:scale,scale);g.translate(-body.width/2,0)
  if(shoes){
   // In the oblique view the far foot is higher, with the toes pointing right.
@@ -309,12 +328,15 @@ async function render(canvas,look,index,angle,zoom=false){
   if(j===1)g.drawImage(body,split,0,split,714,split,0,split,714)
  }else g.drawImage(body,0,0)
  equip(g,i,j,half[j][i]);footwear(g,foot,shoes,i,j,body);g.restore()
- canvas.dataset.shoes=shoes?foot.key:''
- canvas.dataset.reference=rear?carbonKey:''
- canvas.dataset.view=['Front','Right ¾','Right side','Back','Left side','Left ¾'][side]
- canvas.dataset.pose=String(side+1)
- canvas.dataset.fitted=preview.filter(x=>!j&&x.part!=="vest"&&flat(x)&&outline(x)).map(x=>x.key).join(' ')
- return canvas.dataset.fitted
+ const meta={
+  shoes:shoes?foot.key:'',reference:rear?carbonKey:'',
+  view:['Front','Right ¾','Right side','Back','Left side','Left ¾'][side],
+  pose:String(side+1),
+  fitted:preview.filter(x=>!j&&x.part!=='vest'&&flat(x)&&outline(x)).map(x=>x.key).join(' ')
+ }
+ const result={image,meta}
+ if(preview.every(p=>pattern.has(p.n))&&(!foot||j===3||shoes))views[side]=result
+ return present(result)
  }catch(e){console.warn('Crew preview unavailable',e);if(pending.get(canvas)===token)canvas.dataset.view='Image unavailable'}
 }
 // Flat product shots are fitted only in the matching, straight-on pose.
@@ -711,8 +733,7 @@ async function fromContour(p,src,shape){
    }
   }
  })
- const im=new Image();im.referrerPolicy='no-referrer';im.src=src
- try{await im.decode();let source=im
+ try{const im=await loadImage(src);let source=im
  if([41,60,155,195].includes(p.n)){
  const bounds=({41:[20,94],60:[21,94],155:[22,83],195:[24,84]})[p.n]
  source=document.createElement('canvas');source.width=source.height=256
@@ -834,8 +855,7 @@ async function shoePhoto(item){
  const k=item.img
  if(!shoeCache.has(k)){
   if(shoeCache.size>10)shoeCache.delete(shoeCache.keys().next().value)
-  const img=new Image();img.referrerPolicy='no-referrer';img.src=k
-  shoeCache.set(k,img.decode().then(()=>img).catch(()=>{shoeCache.delete(k);return null}))
+  shoeCache.set(k,loadImage(k).catch(()=>{shoeCache.delete(k);return null}))
  }
  return shoeCache.get(k)
 }

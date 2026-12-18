@@ -48,7 +48,28 @@ export function attachToShop() {
   }
   // Keep the close button accessible when opening a drawer from below the fold.
   new MutationObserver(records => {
-    if (records.some(record => record.target.open)) focusStage();
+    if (records.some(record => record.target.open && record.target.id !== "full-figure")) focusStage();
   }).observe(document.body, {subtree:true, attributes:true, attributeFilter:['open']});
-  return {host, focusStage, update: () => frame.dispatchEvent(new Event('showroom-change'))};
+  // Fixed positioning in a child document stops at the frame border.
+  // Leave a spacer to preserve both the catalogue and the outer scroll offset.
+  let spacer, savedStyle, overflow;
+  const page = frame.ownerDocument.documentElement;
+  function expand(open) {
+    if (open && !spacer) {
+      savedStyle = frame.style.cssText;
+      overflow = page.style.overflow;
+      spacer = frame.ownerDocument.createElement('div');
+      spacer.style.height = frame.getBoundingClientRect().height + 'px';
+      frame.before(spacer);
+      Object.assign(frame.style, {position:'fixed', inset:'0', width:'100%', height:'100%', zIndex:'2147483647'});
+      page.style.overflow = 'hidden';
+    } else if (!open && spacer) {
+      frame.style.cssText = savedStyle;
+      page.style.overflow = overflow;
+      spacer.remove();
+      spacer = null;
+      resize();
+    }
+  }
+  return {host, focusStage, expand, update: () => frame.dispatchEvent(new Event('showroom-change'))};
 }
