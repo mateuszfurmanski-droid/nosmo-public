@@ -68,7 +68,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   const actors = {
     dziadek: { sprite: "grandpa", scale: 1.25 },
     mono: { sprite: "mono", scale: .7 },
-    "salon-courier": { sprite: "courier", scale: 1 }
+    "salon-courier": { sprite: "courier", scale: 1.35 }
   };
   const courierHome = [.241, .912];
   const courierPatrol = [[.335, .855], [.464, .765], [.494, .627], [.45, .535], [.415, .639], [.389, .759], [.295, .889], courierHome];
@@ -1083,8 +1083,8 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     courierPosition = point;
     const loaded = leg.kind === "return" || (leg.kind === "pickup" && leg.elapsed > 290) ||
       (leg.kind === "counter" && leg.elapsed < 320);
-    const scale = .31 + (point[1] - .43) * 1.3;
-    placeActor("salon-courier", point, scale, heading, { loaded });
+    const depth = .31 + (point[1] - .43) * 1.3;
+    placeActor("salon-courier", point, depth, heading, { loaded });
     if (deliveryOrder) {
       frameDelivery(leg, point);
       courierTransfer.hidden = leg.kind !== "pickup" || leg.elapsed < 70 || loaded;
@@ -1092,9 +1092,13 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
         const phase = (leg.elapsed - 70) / 220;
         const t = phase * phase * (3 - 2 * phase);
         const [x, y] = sceneModel(leg.order.model).point.map(value => value / 100);
-        courierTransfer.style.left = (x + (point[0] - x) * t) * 100 + "%";
-        courierTransfer.style.top = (y + (point[1] - .086 * scale - y) * t - .013 * Math.sin(Math.PI * t)) * 100 + "%";
-        courierTransfer.style.width = (7.4 - t * 2) * scale + "%";
+        // The tray sits in front of the wheels. Match the loaded sprite at handoff.
+        const scale = depth * actors["salon-courier"].scale;
+        const side = Math.sign(x - point[0]);
+        const trayX = point[0] + side * (heading.length === 1 ? .014 : .024) * scale;
+        courierTransfer.style.left = (x + (trayX - x) * t) * 100 + "%";
+        courierTransfer.style.top = (y + (point[1] - .095 * scale - y) * t - .013 * Math.sin(Math.PI * t)) * 100 + "%";
+        courierTransfer.style.width = (7.4 * depth * (1 - t) + 2.8 * scale * t) + "%";
       }
     }
     courierFrame = requestAnimationFrame(courierTick);
