@@ -65,7 +65,11 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
   const startDziadek = [.265, .966];
   const startMono = [.507, .941];
   const headings = ["s", "se", "e", "ne", "n", "nw", "w", "sw"];
-  const actorNames = { dziadek: "grandpa", mono: "mono", "salon-courier": "courier" };
+  const actors = {
+    dziadek: { sprite: "grandpa", scale: 1.25 },
+    mono: { sprite: "mono", scale: .7 },
+    "salon-courier": { sprite: "courier", scale: 1 }
+  };
   const courierHome = [.241, .912];
   const courierPatrol = [[.335, .855], [.464, .765], [.494, .627], [.45, .535], [.415, .639], [.389, .759], [.295, .889], courierHome];
   const preloaded = new Set();
@@ -984,10 +988,11 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
   }
 
-  function placeActor(id, position, scale, heading, pose = {}) {
+  function placeActor(id, position, depth, heading, pose = {}) {
     const actor = byId(id);
     const image = actor.firstElementChild;
-    const prefix = actorNames[id] + (pose.loaded ? "-load" : pose.step ? "-step" : "");
+    const { sprite, scale } = actors[id];
+    const prefix = sprite + (pose.loaded ? "-load" : pose.step ? "-step" : "");
     const url = spritePath(prefix, heading);
     if (actor.dataset.sprite !== url) {
       actor.dataset.sprite = url;
@@ -1001,7 +1006,7 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     }
     actor.style.left = (position[0] * 100) + "%";
     actor.style.top = (position[1] * 100) + "%";
-    actor.style.transform = `translate(-50%, -100%) scale(${scale}) rotate(${pose.tilt || 0}deg)`;
+    actor.style.transform = `translate(-50%, -100%) scale(${depth * scale}) rotate(${pose.tilt || 0}deg)`;
     actor.style.zIndex = position[1] < .75 ? 1 : 2;
   }
 
@@ -1211,6 +1216,8 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
     const [grandpaStop, monoStop] = machine.arrive;
     const grandpaRoute = track([startDziadek, [.297, .79], [.305, .676], grandpaStop]);
     const pickupStop = [.655, .637];
+    // Centre the stack on Mono's hands in the loaded south-east frame.
+    const hands = [pickupStop[0] + .009 * actors.mono.scale, pickupStop[1] - .145 * actors.mono.scale];
     const pickupRoute = track([startMono, [.518, .828], [.534, .749], [.579, .679], pickupStop]);
     const deliveryRoute = track([pickupStop, [.602, .624], [.585, .569], monoStop]);
     const started = performance.now();
@@ -1232,9 +1239,10 @@ import { addToKit, kitLines, removeFromKit } from "./kit.js";
       stack.hidden = time < collectStart || time >= collectEnd;
       if (!stack.hidden) {
         const hand = (time - collectStart) / (collectEnd - collectStart);
-        stack.style.left = (79 - 18 * hand) + "%";
-        stack.style.top = (75 - 23 * hand) + "%";
-        stack.style.transform = `scale(${1 - .58 * hand}) rotate(${-9 * hand}deg)`;
+        stack.style.left = (88 + (100 * hands[0] - 88) * hand) + "%";
+        stack.style.top = (81.4 + (100 * hands[1] - 81.4) * hand) + "%";
+        const size = 1 + (.26 * actors.mono.scale - 1) * hand;
+        stack.style.transform = `translate(-50%, -50%) scale(${size}) rotate(${-9 * hand}deg)`;
       }
       if (time < 1) animationFrame = requestAnimationFrame(move);
       else {
