@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOSMO Studio — Web design</title>
+<link rel=stylesheet href=faces.css><link rel=stylesheet href=brand.css><link rel=stylesheet href=workshop.css>
+<link rel=stylesheet href=rail.css?v=44><body>
+<div id=front>
+<header><div class=mark><i></i><span>Studio</span></div><button class=black onclick="location.href='mailto:hello@nosmo.tech'">Get in touch ↗</button></header>
+<main><div id=intro><h1>One studio.<br><em>Eleven categories.</em></h1><div><p>Choose a section of the train.<br>Swipe to explore the designs.</p><button class=line onclick="location.href='mailto:hello@nosmo.tech'">Websites from £150 ↗</button></div></div>
+<div class=track><div id=train role=group aria-label="Website categories"></div></div>
+<div class=caption><button onclick="location.href='https://nosmo.tech/'">← NOSMO</button> <a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></div></main></div>
+<style>
+.caption{display:flex;justify-content:space-between;align-items:center}.caption a{font:16px F2;color:inherit}
+#viewer:not([hidden]){position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;background:#111;color:white;z-index:10}
+#viewer iframe{height:100%;width:100%;min-height:0;border:none;background:white}
+#bar{display:flex;align-items:center;gap:4px;padding:0 3vw env(safe-area-inset-bottom);font:14px Arial}#bar button{color:white;min-width:44px;min-height:50px;font:16px Arial}#bar span{flex:1;text-align:center}
+</style>
+<div id=viewer hidden><iframe title="Website preview"></iframe><div id=bar><button onclick="closePage()">← Back</button><span id=caption></span><button aria-label=Previous onclick="step(-1)">←</button><button aria-label=Next onclick="step(1)">→</button></div></div>
+<script src=designs.js></script><script>
+let pos=0,offset=0,opened=false
+for(const g of groups){
+ let b=document.createElement('button'),start=offset
+ b.title=g.title;b.setAttribute('aria-label',g.title)
+ b.onclick=()=>{opened=true;history.pushState(null,'','#'+pages[start].key);render()}
+ train.append(b);offset+=g.names.filter(n=>pages.some(p=>p.name===n)).length
+}
+function closePage(){if(opened){opened=false;history.back()}else{history.replaceState(null,'',location.pathname);render()}}
+function step(n){history.replaceState(null,'','#'+pages[(pos+n+pages.length)%pages.length].key);render()}
+function keys(e){if(viewer.hidden)return;if(e.key==='Escape')closePage();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
+function render(){
+ pos=pages.findIndex(p=>p.key===location.hash.slice(1));viewer.hidden=pos<0;document.body.style.overflow=pos<0?'':'hidden';if(pos<0)return
+ let f=document.createElement('iframe'),page=pages[pos];f.title=caption.textContent=page.name
+ f.onload=()=>{let w=f.contentWindow,s;w.onkeydown=keys;w.ontouchstart=e=>s=e.touches[0];w.ontouchend=e=>{if(!s)return;let a=e.changedTouches[0],x=s.clientX-a.clientX;if(Math.abs(x)>Math.max(55,1.6*Math.abs(s.clientY-a.clientY)))step(Math.sign(x))}}
+ f.src=page.key+'.html';viewer.firstElementChild.replaceWith(f)
+}
+onkeydown=keys;onpopstate=render;render()
+</script>
