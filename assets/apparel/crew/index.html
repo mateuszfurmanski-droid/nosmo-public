@@ -214,8 +214,8 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
     <span class="work-label">WORK<br>APPAREL</span>
   </div>
   <nav class="shop-rooms" aria-label="Work Apparel">
-    <a data-room="salon" href="./showroom/#salon">Showroom</a>
-    <a data-room="warsztat" href="./showroom/#warsztat">Workshop</a>
+    <a data-room="salon" href="./showroom/?v=en2#salon">Showroom</a>
+    <a data-room="warsztat" href="./showroom/?v=en2#warsztat">Workshop</a>
   </nav>
   <div class="shop-nav-group">
     <a id="shop-back" class="shop-icon" href="/" aria-label="Back to NOSMO Technology" title="Back">
@@ -234,7 +234,7 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
       </summary>
       <div class="shop-menu-panel">
         <nav class="shop-menu-list" aria-label="Browse shop">
-          <a class="shop-menu-row" href="./showroom/">Showroom &amp; workshop</a>
+          <a class="shop-menu-row" href="./showroom/?v=en2">Showroom &amp; workshop</a>
           <a class="shop-menu-row" href="?crew=1" data-plan-crew>Build &amp; price your crew</a>
           <a class="shop-menu-row" href="?crew=1&amp;tpu=1" data-plan-crew data-open-tpu>TPU Lab</a>
           <div id="shop-cut-picker" role="group" aria-label="Filter by fit">
@@ -308,7 +308,7 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
   </div>
 </header>
 <section id="shop-home" hidden aria-label="Interactive showroom">
- <a class="cta" href="./showroom/" hidden>Open showroom &amp; workshop</a>
+ <a class="cta" href="./showroom/?v=en2" hidden>Open showroom &amp; workshop</a>
 </section>
 <nav class="nosmo-series" id="shop-ready" aria-label="NOSMO collections" hidden>
  <button type="button" data-range="Mandatory" aria-pressed="false" aria-label="Mandatory" aria-describedby="line-mandatory-desc"><span>Mandatory</span><small id="line-mandatory-desc">Standard fabrics, everyday build</small></button>
@@ -397,7 +397,7 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
  <div class="shop-cart-options">
   <p>Items added with + go into your NOSMO kit for a quote.</p>
   <a class="cta" href="./?crew=1&amp;kit=1" data-plan-crew data-open-kit>Review NOSMO kit</a>
-  <a class="ghost" id="shop-showroom-cart" href="./showroom/?cart=1#salon">Showroom cart &amp; workshop quotes</a>
+  <a class="ghost" id="shop-showroom-cart" href="./showroom/?v=en2&cart=1#salon">Showroom cart &amp; workshop quotes</a>
   <button class="ghost" id="shop-cart-stock" type="button" hidden>Review stock quote</button>
   <p class="shop-cart-partner">For items added on Fourthwall, <a href="https://nosmo-technology-limited-shop.fourthwall.com/en-gbp/cart">open the Fourthwall cart</a>.</p>
  </div>
@@ -862,7 +862,7 @@ $('supplier-product').addEventListener('close', () => {
  if (returnFromFootwear) history.replaceState(history.state,'',returnFromFootwear);
  returnFromFootwear = null;
 });
-import {mountShowroom} from './showroom-host.js?v=en1';
+import {mountShowroom} from './showroom-host.js?v=en2';
 const showroom = mountShowroom($('shop-home'), $('shop-back'), $('shop-showroom-cart'));
 $('shop-cut-picker').addEventListener('click', event => {
  if (!event.target.closest('[data-cut-choice]')) return;

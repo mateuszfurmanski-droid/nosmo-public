@@ -4,7 +4,7 @@ export function mountShowroom(host, back, cartLink) {
   frame.id = 'nosmo-showroom';
   frame.title = 'NOSMO Work Apparel — Showroom, fitting room and workshop';
   frame.allow = 'autoplay';
-  frame.src = './showroom/';
+  frame.src = './showroom/?v=en2';
   const fallback = host.querySelector('a');
   const count = document.getElementById('shop-cart-count');
   const child = () => !host.hidden && frame.contentDocument?.documentElement.hasAttribute('data-embedded')
