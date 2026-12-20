@@ -6,38 +6,38 @@ import { styles, trouserById } from "../trousers.js";
   const storefront = "../";
   const collections = {
     mandatory: {
-      name: "Mandatory", description: "Odzież do codziennej pracy", point: [91, 22],
+      name: "Mandatory", description: "Everyday workwear", point: [91, 22],
       outline: "M1043 181 L1277 169 V716 L1125 711 L1038 664 L1023 613 L1032 479 Q1041 449 1068 439 Q1089 430 1084 416 L1066 393 L1037 391 L1035 346 L1043 306 L1037 267 Z"
     },
     professional: {
-      name: "Professional", description: "Odzież do pracy w terenie i warsztacie", point: [67, 22],
+      name: "Professional", description: "Workwear for site and workshop", point: [67, 22],
       outline: "M800 189 L922 181 L929 251 L937 279 L932 542 L936 572 L833 532 L826 501 L832 403 L852 373 L859 352 L842 337 L817 339 L817 300 L801 266 L785 264 L787 245 Z"
     },
     quantum: {
-      name: "Quantum", description: "Techniczna odzież robocza", point: [55.8, 29],
+      name: "Quantum", description: "Technical workwear", point: [55.8, 29],
       outline: "M677 195 L738 188 L745 237 L762 251 L757 288 L748 414 L710 405 L702 345 L722 322 L721 309 L700 305 L701 274 L695 251 L675 249 Z"
     }
   };
 
   const models = {
     slim: {
-      name: "Slim", hint: "Smukła sylwetka", portraitIndex: 3, point: [53.3, 40], pickup: [.516, .592], sizes: ["S", "M"], fits: ["slim", "regular"],
+      name: "Slim", hint: "Slim build", portraitIndex: 3, point: [53.3, 40], pickup: [.516, .592], sizes: ["S", "M"], fits: ["slim", "regular"],
       outline: "M682 255 Q695 252 702 265 L702 281 L720 280 L731 274 Q738 271 743 276 Q742 282 735 286 L714 297 L700 298 L697 328 L700 349 L697 390 L700 408 L709 414 L710 424 Q697 430 670 423 L670 408 L671 374 L667 346 L665 319 L669 289 L676 278 Q671 264 682 255 Z"
     },
     fit: {
-      name: "Fit", hint: "Sportowa sylwetka", portraitIndex: 2, point: [61.6, 53], pickup: [.574, .751], sizes: ["M", "L"], fits: ["regular", "slim"],
+      name: "Fit", hint: "Athletic build", portraitIndex: 2, point: [61.6, 53], pickup: [.574, .751], sizes: ["M", "L"], fits: ["regular", "slim"],
       outline: "M792 272 Q808 271 816 284 L814 302 L805 312 L811 329 L828 342 L843 344 Q852 343 854 349 Q856 356 843 360 L820 360 L806 357 L805 391 L801 423 L807 451 L802 487 L805 524 L813 534 L826 541 Q836 550 820 556 L777 556 L771 542 L752 545 L750 534 L752 497 L750 464 L750 434 L747 405 L746 372 L745 340 Q745 311 775 300 L779 283 Z"
     },
     daddy: {
-      name: "Daddy", hint: "Szersza sylwetka", portraitIndex: 0, point: [77.4, 60], pickup: [.709, .881], sizes: ["XL", "2XL", "3XL"], fits: ["relaxed", "regular"],
+      name: "Daddy", hint: "Broader build", portraitIndex: 0, point: [77.4, 60], pickup: [.709, .881], sizes: ["XL", "2XL", "3XL"], fits: ["relaxed", "regular"],
       outline: "M960 280 Q984 276 996 292 L1007 304 L1000 315 L1010 333 L1004 347 L998 350 L1014 378 L1024 425 L1028 455 L1037 484 Q1045 508 1033 516 L1026 514 L1018 492 L1019 524 L1015 546 L1018 577 L1010 614 L1005 646 L1026 655 Q1040 668 1026 676 L985 676 L986 688 Q993 704 970 706 L937 701 Q918 697 921 685 L927 659 L930 615 L932 570 L937 532 L939 497 L934 466 L932 436 L929 402 Q927 369 953 345 L949 322 Q938 312 944 299 Z"
     },
     woman: {
-      name: "Kobieta", hint: "Damski krój", portraitIndex: 1, point: [26.1, 59], pickup: [.305, .78], sizes: ["XS", "S", "M"], fits: ["women", "regular"],
+      name: "Woman", hint: "Women’s fit", portraitIndex: 1, point: [26.1, 59], pickup: [.305, .78], sizes: ["XS", "S", "M"], fits: ["women", "regular"],
       outline: "M336 308 Q342 303 347 304 Q352 296 359 303 Q367 310 363 317 L364 335 L360 350 L367 363 L371 401 L362 435 L362 468 L366 487 L366 526 L370 554 L367 570 L350 572 L326 575 Q312 574 312 566 Q311 558 330 552 L331 534 L326 509 L328 482 L325 448 L318 417 L318 383 L311 367 L298 348 L285 334 Q281 330 286 323 Q290 319 297 327 L314 338 L324 351 L328 340 L326 330 L329 318 Z"
     },
     manager: {
-      name: "Manager", hint: "Klasyczny krój", portraitIndex: 4, point: [33.5, 43], pickup: [.369, .535], sizes: ["M", "L", "XL"], fits: ["regular"],
+      name: "Manager", hint: "Classic fit", portraitIndex: 4, point: [33.5, 43], pickup: [.369, .535], sizes: ["M", "L", "XL"], fits: ["regular"],
       outline: "M423 245 Q435 242 441 253 L441 267 L437 274 L448 288 L451 312 L447 332 L448 349 L447 366 L453 373 Q456 380 445 382 L434 380 Q426 387 414 382 L411 373 L414 354 L413 338 L407 322 L408 301 Q407 285 418 274 L415 259 Q416 248 423 245 Z",
       seated: {
         point: [32.8, 40.2], pickup: [.369, .498],
@@ -47,11 +47,11 @@ import { styles, trouserById } from "../trousers.js";
   };
 
   const salonDoor = {
-    name: "Wejście do warsztatu", point: [13.4, 45],
+    name: "Workshop entrance", point: [13.4, 45],
     outline: "M70 157 L268 158 L275 217 L267 228 L280 504 L260 507 L249 431 L209 420 L127 413 L104 374 L92 280 L86 222 L73 216 Z"
   };
   const salonCounter = {
-    name: "Lada · koszyk",
+    name: "Counter · cart",
     outline: "M 3 549 L 30 516 L 68 493 L 101 471 L 128 445 L 152 423 L 203 413 L 246 425 L 252 551 L 237 643 L 213 716 H 3 Z"
   };
 
@@ -93,34 +93,34 @@ import { styles, trouserById } from "../trousers.js";
 
   const workshop = {
     embroidery: {
-      name: "Haft", sign: "Embroidery", color: "#d4ec61", point: [6, 24],
+      name: "Embroidery", sign: "Embroidery", color: "#d4ec61", point: [6, 24],
       outline: "M 7 590 L 7 299 L 24 293 Q 7 270 8 220 L 15 179 L 40 159 Q 53 120 93 117 Q 134 111 155 147 L 180 163 L 195 192 L 197 267 L 185 300 L 210 319 L 249 335 L 277 379 L 291 425 L 286 485 L 262 520 L 229 529 L 213 565 L 161 592 Z",
-      detail: "Logo wyszyte nicią na odzieży.",
-      placements: ["Lewa pierś", "Rękaw", "Lewe udo", "Prawe udo"], arrive: [[.195,.655],[.273,.66]]
+      detail: "Your logo stitched into the garment.",
+      placements: ["Left chest", "Sleeve", "Left thigh", "Right thigh"], arrive: [[.195,.655],[.273,.66]]
     },
     dtg: {
-      name: "DTG", sign: "Druk bezpośredni", color: "#ff855d", point: [31, 23],
+      name: "DTG", sign: "Direct-to-garment printing", color: "#ff855d", point: [31, 23],
       outline: "M 405 399 L 407 310 L 438 293 L 477 290 L 477 272 L 458 260 L 451 219 L 464 188 L 494 169 Q 528 155 553 175 L 574 200 L 570 241 L 558 274 L 554 291 L 593 292 L 614 304 L 632 341 L 651 371 L 651 419 L 572 433 L 447 432 L 419 418 Z",
-      detail: "Nadruk bezpośredni na tkaninie.",
-      placements: ["Przód", "Plecy"], arrive: [[.345,.545],[.417,.552]]
+      detail: "Print directly onto the fabric.",
+      placements: ["Front", "Back"], arrive: [[.345,.545],[.417,.552]]
     },
     allover: {
-      name: "All-over print", sign: "Wzór na całej odzieży", color: "#65dcef", point: [59, 25],
+      name: "All-over print", sign: "Full garment print", color: "#65dcef", point: [59, 25],
       outline: "M 843 429 L 843 324 L 864 302 L 946 291 L 929 275 L 914 246 Q 911 223 929 208 Q 950 194 977 194 L 1013 193 L 1037 207 L 1047 221 Q 1068 222 1073 249 L 1066 277 L 1048 290 L 1083 294 L 1111 315 L 1110 423 L 1096 447 L 877 450 Z",
-      detail: "Wzór na całej powierzchni materiału.",
-      placements: ["Cała powierzchnia"], arrive: [[.55,.49],[.624,.492]]
+      detail: "A design covering the entire fabric surface.",
+      placements: ["All over"], arrive: [[.55,.49],[.624,.492]]
     },
     cut: {
-      name: "Cut & Sew", sign: "Krojenie i szycie", color: "#ffb675", point: [78, 23],
+      name: "Cut & Sew", sign: "Cut & sew", color: "#ffb675", point: [78, 23],
       outline: "M 1120 361 L 1192 350 L 1213 324 L 1243 311 L 1251 270 L 1225 256 L 1217 214 L 1232 189 L 1261 174 L 1290 177 L 1314 199 L 1344 184 L 1371 196 L 1388 212 L 1389 241 L 1372 271 L 1338 277 L 1332 315 L 1356 333 L 1360 363 L 1344 386 L 1207 391 L 1132 382 Z",
-      detail: "Odzież krojona i szyta według projektu.",
-      placements: ["Cała powierzchnia"], arrive: [[.682,.535],[.749,.543]]
+      detail: "Garments cut and sewn to your design.",
+      placements: ["All over"], arrive: [[.682,.535],[.749,.543]]
     },
     dtf: {
-      name: "DTF", sign: "Transfer na tkaninę", color: "#ccef5d", point: [90, 28],
+      name: "DTF", sign: "Heat transfer", color: "#ccef5d", point: [90, 28],
       outline: "M 1361 502 L 1383 471 L 1411 463 L 1400 419 L 1411 399 L 1457 397 L 1480 372 L 1483 322 L 1456 322 L 1435 309 L 1431 269 L 1455 232 L 1483 220 L 1481 204 L 1518 193 L 1530 202 L 1528 221 L 1544 234 L 1561 258 L 1570 298 L 1552 326 L 1526 334 L 1543 353 L 1561 390 L 1580 414 L 1592 455 L 1627 469 L 1655 498 L 1652 546 L 1627 563 L 1434 553 L 1372 530 Z",
-      detail: "Transfer projektu na odzież za pomocą prasy.", still: true,
-      placements: ["Lewa pierś", "Przód", "Plecy", "Rękaw"], arrive: [[.795,.595],[.865,.609]]
+      detail: "A heat press transfers the design onto the garment.", still: true,
+      placements: ["Left chest", "Front", "Back", "Sleeve"], arrive: [[.795,.595],[.865,.609]]
     }
   };
 
@@ -129,8 +129,8 @@ import { styles, trouserById } from "../trousers.js";
     if (!model || !Number.isInteger(estimatedUKPence(id))) return null;
     return {
       id, name, brand, collection, image: `assets/${image}.webp`, preview, pence: estimatedUKPence(id),
-      fit, category: preview === "hoodie" ? "Bluzy" : "Koszulki",
-      sizes: model.sizes, sizeSystem: "Literowy", kitKey: "shop:" + id,
+      fit, category: preview === "hoodie" ? "Sweatshirts & hoodies" : "T-shirts",
+      sizes: model.sizes, sizeSystem: "Letter sizes", kitKey: "shop:" + id,
       seller: "Fourthwall", order: "retail", url: partnerProductURL(id), decorations: {}
     };
   }
@@ -142,9 +142,9 @@ import { styles, trouserById } from "../trousers.js";
     if (!style || variant?.styleKey !== id || ["draft", "hidden", "under-verification"].includes(style.status)) return null;
     return {
       id, name: style.name + (id === "TRJ334" ? " TRJ334" : ""), brand: style.brand, seller,
-      collection, category: "Spodnie", fit, preview: "trousers", sizes: [],
+      collection, category: "Trousers", fit, preview: "trousers", sizes: [],
       image: "assets/trousers-" + image + ".webp", sizeExample: style.example,
-      sizeSystem: id === "TRJ334" ? "UK + długość nogawki" : "Numeracja " + style.brand,
+      sizeSystem: id === "TRJ334" ? "UK size + inside leg" : "Sizing by " + style.brand,
       pence: variant.price, kitKey: variant.id, tone: variant.tone, url: style.url,
       brandingUrl: style.brandingSource, order: "supplier", decorations
     };
@@ -152,8 +152,8 @@ import { styles, trouserById } from "../trousers.js";
 
   function footwear(id, name, brand, collection, url, fit = "regular") {
     return {
-      id, name, brand, collection, url, fit, category: "Buty", preview: "footwear",
-      image: `assets/${id}.webp`, sizeSystem: "Rozmiar producenta", sizes: [],
+      id, name, brand, collection, url, fit, category: "Footwear", preview: "footwear",
+      image: `assets/${id}.webp`, sizeSystem: "Manufacturer size", sizes: [],
       pence: null, seller: brand, order: "supplier", decorations: {}
     };
   }
@@ -167,19 +167,19 @@ import { styles, trouserById } from "../trousers.js";
     listed("nosmo-zip-hoodie-black", "NOSMO Zip Hoodie", "Gildan", "mandatory", "zip", "zip"),
     crewProducts.polo.code === "UC101" && {
       id: "UC101", name: crewProducts.polo.title, brand: "Uneek", seller: "NOSMO Crew Packs",
-      collection: "mandatory", category: "Koszulki", fit: "regular", image: "assets/polo.webp", preview: "polo",
-      sizeSystem: "Literowy", sizes: crewSizes, pence: null, measurements: crewProducts.polo.measurements,
+      collection: "mandatory", category: "T-shirts", fit: "regular", image: "assets/polo.webp", preview: "polo",
+      sizeSystem: "Letter sizes", sizes: crewSizes, pence: null, measurements: crewProducts.polo.measurements,
       url: storefront + "crew-packs.html?garment=polo", order: "pack", kitKey: "printed:polo",
-      decorations: { supplierPrint: ["Lewa pierś", "Lewa pierś i plecy"] }
+      decorations: { supplierPrint: ["Left chest", "Left chest and back"] }
     },
     trousers("TRJ334", "tr-trj334-black", "regatta", "mandatory", "women", "Regatta Professional"),
     trousers("6241", "tr-6241-black", "snickers", "quantum", "slim", "Kingston Branding",
-      { embroidery: ["Miejsce do uzgodnienia"] }),
+      { embroidery: ["Placement to be agreed"] }),
     trousers("6251", "tr-6251-black-black", "loose", "quantum", "relaxed", "Kingston Branding"),
     trousers("17179-311", "tr-17179-311-black", "mascot", "quantum", "regular", "MI Supplies",
-      { embroidery: ["Lewa nogawka", "Prawa nogawka"], supplierPrint: ["Lewa nogawka", "Prawa nogawka"] }),
+      { embroidery: ["Left leg", "Right leg"], supplierPrint: ["Left leg", "Right leg"] }),
     trousers("77441", "tr-77441-navy", "hh", "professional", "regular", "MI Supplies",
-      { embroidery: ["Lewa nogawka", "Prawa nogawka"], supplierPrint: ["Lewa nogawka", "Prawa nogawka"] }),
+      { embroidery: ["Left leg", "Right leg"], supplierPrint: ["Left leg", "Right leg"] }),
     footwear("dewalt-phoenix", "DEWALT Phoenix", "DEWALT", "mandatory", null),
     footwear("puma-iconic-low", "Puma Iconic Low", "Puma Safety", "professional",
       "https://puma-safety.com/en/products/puma-safety-iconic-low-safety-shoes-s1pl-esd-1"),

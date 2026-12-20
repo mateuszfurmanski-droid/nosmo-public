@@ -1,10 +1,10 @@
 import "./crew-fit.js?v=10";
-import { mountMascot, mascotRack } from "./crew-plans.js?v=1";
+import { mountMascot, mascotRack } from "./crew-plans.js?v=2";
 import { attachToShop } from "./embed.js?v=10";
-import { productData } from "./product-data.js";
+import { productData } from "./product-data.js?v=en1";
 import { markItem } from "../item-traits.js";
-import "./catalog.js";
-import { addToKit, kitLines, removeFromKit } from "./kit.js";
+import "./catalog.js?v=en1";
+import { addToKit, kitLines, removeFromKit } from "./kit.js?v=en1";
 
 function wardrobeSlot(product) {
   return product.preview === "footwear" ? "foot" : product.preview === "trousers" ? "leg" : "top";
@@ -39,7 +39,7 @@ function productThumbnail(product) {
   const modelIds = Object.keys(models);
   const stationIds = Object.keys(workshop);
   const productById = new Map(products.map(product => [product.id, product]));
-  const money = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "GBP" });
+  const money = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
   const tileMoney = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
   // Studio bases and the original chest-artwork crops from the NOSMO catalogue.
   const studioPrints = {
@@ -133,6 +133,11 @@ function productThumbnail(product) {
   function readLocalItems() {
     const saved = readStorage("localStorage", orderKey, []);
     if (!Array.isArray(saved)) return [];
+    // Translate preset placements from existing carts, leaving customer notes intact.
+    const legacyPlacements = new Map([["Wstecz","Back"],["Lewa pierś","Left chest"],["Rękaw","Sleeve"],["Lewe udo","Left thigh"],["Prawe udo","Right thigh"],["Przód","Front"],["Plecy","Back"],["Cała powierzchnia","All over"],["Lewa pierś i plecy","Left chest and back"],["Miejsce do uzgodnienia","Placement to be agreed"],["Lewa nogawka","Left leg"],["Prawa nogawka","Right leg"]]);
+    for (const item of saved) {
+      if (legacyPlacements.has(item?.placement)) item.placement = legacyPlacements.get(item.placement);
+    }
     return saved.filter(item => item && (item.product === "own" || productById.has(item.product)) &&
       Number.isInteger(item.qty) && item.qty > 0 && typeof item.size === "string" &&
       (!item.technique || Object.hasOwn(workshop, item.technique)));
@@ -152,7 +157,7 @@ function productThumbnail(product) {
 
   function renderMotionControl() {
     const control = byId("toggle-motion");
-    const text = motionAllowed() ? "Ogranicz animacje" : "Włącz animacje";
+    const text = motionAllowed() ? "Reduce motion" : "Enable animations";
     control.querySelector("span").textContent = text;
     control.setAttribute("aria-label", text);
     control.title = text;
@@ -328,7 +333,7 @@ function productThumbnail(product) {
     const packsLink = button(mascotRack.name);
     packsLink.dataset.route = "mascot";
     byId("rack-shortcuts").append(packsLink);
-    const workshopLink = choice("Warsztat", "Personalizacja", "", "door");
+    const workshopLink = choice("Workshop", "Personalisation", "", "door");
     workshopLink.classList.add("workshop-link");
     workshopLink.dataset.route = "warsztat";
     roster.append(workshopLink);
@@ -417,11 +422,11 @@ function productThumbnail(product) {
     const back = byId("back-button");
     back.disabled = Boolean(embedded) && kind === "salon";
     embedded?.update(kind);
-    const backLabel = kind === "postac" && fittingReturn.startsWith("kolekcja/") ? "Wróć do kolekcji" : "Wstecz";
+    const backLabel = kind === "postac" && fittingReturn.startsWith("kolekcja/") ? "Back to collection" : "Back";
     back.title = backLabel;
     back.setAttribute("aria-label", backLabel);
-    byId("room-title").textContent = inFitting ? kind === "postac" ? "Przymierzalnia" : collections[id].name :
-      kind === "warsztat" ? "Warsztat personalizacji" : kind === "mascot" ? "Oferta MASCOT" : "Salon sprzedaży";
+    byId("room-title").textContent = inFitting ? kind === "postac" ? "Fitting room" : collections[id].name :
+      kind === "warsztat" ? "Personalisation workshop" : kind === "mascot" ? "MASCOT range" : "Showroom";
     byId("room-icon").querySelector("use").setAttribute("href", kind === "warsztat" ? "#spark" : "#shirt");
     document.querySelectorAll(".room-nav a").forEach(anchor => {
       if (anchor.dataset.route === (kind === "warsztat" ? "warsztat" : "salon")) anchor.setAttribute("aria-current", "page");
@@ -487,7 +492,7 @@ function productThumbnail(product) {
 
   function toggleFilmControls() {
     const play = byId("film-play");
-    play.setAttribute("aria-label", entry.paused ? "Odtwórz film" : "Wstrzymaj film");
+    play.setAttribute("aria-label", entry.paused ? "Play video" : "Pause video");
     play.querySelector("use").setAttribute("href", entry.paused ? "#play" : "#pause");
   }
 
@@ -534,12 +539,12 @@ function productThumbnail(product) {
   function preference(view = route) {
     if (!fittings.has(view)) {
       const worn = view.startsWith("postac/") ? rememberedLooks[view.split("/")[1]] : {};
-      fittings.set(view, { filter: "Domyślny wybór", item: "", size: "", worn, angle: 0 });
+      fittings.set(view, { filter: "Default selection", item: "", size: "", worn, angle: 0 });
     }
     return fittings.get(view);
   }
 
-  const fitNames = { slim: "Slim", regular: "Regular", relaxed: "Relaxed", women: "Damski" };
+  const fitNames = { slim: "Slim", regular: "Regular", relaxed: "Relaxed", women: "Women’s" };
 
   function renderFitting() {
     const [kind, id] = route.split("/");
@@ -548,14 +553,14 @@ function productThumbnail(product) {
     const view = model || collection;
     const choices = preference();
     const inventory = collection ? products.filter(product => product.collection === id) : products;
-    const filters = model ? ["Dla tej sylwetki", "Wszystkie", "Koszulki", "Bluzy", "Spodnie", "Buty"] :
-      ["Wszystkie", ...new Set(inventory.map(product => product.category))];
+    const filters = model ? ["For this model", "All", "T-shirts", "Sweatshirts & hoodies", "Trousers", "Footwear"] :
+      ["All", ...new Set(inventory.map(product => product.category))];
     if (!filters.includes(choices.filter)) choices.filter = filters[0];
     const results = inventory.filter(product => {
-      if (choices.filter === "Dla tej sylwetki") return product.preview === "footwear" || model.fits.includes(product.fit);
-      return choices.filter === "Wszystkie" || choices.filter === product.category;
+      if (choices.filter === "For this model") return product.preview === "footwear" || model.fits.includes(product.fit);
+      return choices.filter === "All" || choices.filter === product.category;
     });
-    if (choices.filter === "Dla tej sylwetki") {
+    if (choices.filter === "For this model") {
       // Footwear is available to every model, in catalogue order.
       const rank = item => item.preview === "footwear" ? model.fits.length : model.fits.indexOf(item.fit);
       results.sort((a, b) => rank(a) - rank(b));
@@ -575,7 +580,7 @@ function productThumbnail(product) {
     const list = byId("product-list");
     list.replaceChildren(...results.map(item => productCard(item, Boolean(model))));
     updateCatalogSelection(product, model, choices);
-    if (!results.length) list.append(el("p", "empty-list", "Brak produktów w tej kategorii."));
+    if (!results.length) list.append(el("p", "empty-list", "No products in this category."));
     byId("model-name").textContent = view.name;
     if (!model) byId("model-description").textContent = product?.brand || view.description;
     fitting.classList.toggle("full-product", detailsOpen);
@@ -600,7 +605,7 @@ function productThumbnail(product) {
     renderSizing(product, model, choices);
     if (detailsOpen) {
       const toggle = byId("detail-toggle");
-      toggle.textContent = model ? "Na postaci" : "Przymierz";
+      toggle.textContent = model ? "Wearing" : "Try on";
       toggle.onclick = model ? closeDetails : () => tryOn(product, choices.size);
       renderGallery(product);
     }
@@ -608,12 +613,12 @@ function productThumbnail(product) {
 
   function updateCatalogSelection(product, model, choices) {
     const selected = model && product;
-    byId("catalog-title").textContent = selected ? product.name : "Katalog";
+    byId("catalog-title").textContent = selected ? product.name : "Catalogue";
     byId("catalog-actions").hidden = !selected;
     byId("choose-size").setAttribute("aria-expanded", String(Boolean(choices.quick)));
     if (model) {
       byId("model-description").textContent = model.hint +
-        (Object.keys(choices.worn).length ? " · wizualizacja kroju" : "");
+        (Object.keys(choices.worn).length ? " · fit preview" : "");
     }
     const outfit = Object.values(choices.worn);
     for (const card of byId("product-list").children) {
@@ -652,7 +657,7 @@ function productThumbnail(product) {
       portrait.hidden = false;
       portrait.dataset.fallback = "./assets/crew-full-" + id + ".webp";
       portrait.src = portrait.dataset.fallback;
-      portrait.alt = model.name + " — cała sylwetka";
+      portrait.alt = model.name + " — full body";
     }
     if (!window.nosmoFitting) return;
 
@@ -666,11 +671,11 @@ function productThumbnail(product) {
       const failed = fittingCanvas.dataset.view === "Image unavailable";
       retryFigure.hidden = !failed;
       if (!failed) {
-        fittingCanvas.setAttribute("aria-label", [model.name, "cała sylwetka", ...outfit].join(" · "));
+        fittingCanvas.setAttribute("aria-label", [model.name, "full body", ...outfit].join(" · "));
         fittingCanvas.hidden = false;
         portrait.hidden = true;
       }
-      byId("pose-count").textContent = failed ? "Brak ujęcia" : fittingCanvas.dataset.pose + " / 6";
+      byId("pose-count").textContent = failed ? "View unavailable" : fittingCanvas.dataset.pose + " / 6";
     });
   }
 
@@ -725,7 +730,7 @@ function productThumbnail(product) {
     card.dataset.productId = product.id;
     card.setAttribute("aria-label", product.name);
     card.dataset.collection = product.collection;
-    const media = button(undefined, "product-card-media", (onModel ? "Załóż " : "Zobacz produkt ") + product.name);
+    const media = button(undefined, "product-card-media", (onModel ? "Try on " : "View product ") + product.name);
     media.addEventListener("click", () => onModel ? wearFromList(product) : openDetails(product));
     const face = el("span", "tile-face");
     face.append(studioTile(product) || productImage(product));
@@ -735,13 +740,13 @@ function productThumbnail(product) {
       if (code !== product.id) label.append(el("small", "", code));
     }
     media.append(face, label);
-    const amount = product.pence === null ? product.order === "pack" ? "Pakiet" : "Wycena" :
+    const amount = product.pence === null ? product.order === "pack" ? "Pack" : "Quote" :
       (product.order === "retail" ? "≈ " : "") + tileMoney.format(product.pence / 100);
     const base = product.brand === "Bella+Canvas" ?
       product.preview === "long" ? "Bella+Canvas 3501" : "Bella+Canvas 3001" : product.brand;
     if (product.order === "retail" && baseReviews[base]) {
       const review = el("span", "tile-review", "Base ★ " + baseReviews[base]);
-      review.title = "Ocena bazowego modelu w oryginalnym katalogu";
+      review.title = "Rating for the original model in the source catalogue";
       card.append(review);
     }
 
@@ -749,13 +754,13 @@ function productThumbnail(product) {
     card.append(el("span", "tile-price", amount));
     if (product.preview !== "footwear") {
       const profile = preferredModel(product);
-      const tryButton = tileAction("profile-" + profile, "Przymierz " + product.name, "tile-profile");
+      const tryButton = tileAction("profile-" + profile, "Try on " + product.name, "tile-profile");
       if (!onModel) tryButton.title += " · " + models[profile].name;
       tryButton.addEventListener("click", () => tryOn(product));
       card.append(tryButton);
     }
-    const add = tileAction("plus", "Dodaj " + product.name + " do koszyka", "tile-add");
-    const preview = tileAction("magnifier", "Zobacz zdjęcie " + product.name, "tile-magnifier");
+    const add = tileAction("plus", "Add " + product.name + " to cart", "tile-add");
+    const preview = tileAction("magnifier", "View photo " + product.name, "tile-magnifier");
     add.addEventListener("click", () => addFromTile(product));
     preview.addEventListener("click", () => showPhoto(product));
     card.append(add, preview);
@@ -771,7 +776,7 @@ function productThumbnail(product) {
   }
 
   function renderGallery(product) {
-    const stage = button(undefined, "gallery-photo", "Powiększ zdjęcie " + product.name);
+    const stage = button(undefined, "gallery-photo", "Zoom in on photo " + product.name);
     const rail = el("div", "gallery-rail");
     const caption = el("span", "gallery-caption");
     const views = productData(product).views;
@@ -816,7 +821,7 @@ function productThumbnail(product) {
     if (!spec) return null;
     const [name, x, y, width, height, left, top, scale, angle] = spec;
     const tile = el("span", "studio-tile");
-    tile.title = "Wizualizacja produktu. Lupa otwiera oryginalne zdjęcie.";
+    tile.title = "Product preview. Use the magnifier to open the original photo.";
     const studioImage = photo("assets/studio-" + name + ".webp", product.name, undefined,
       () => tile.replaceWith(productImage(product)));
     const mark = el("span", "studio-mark");
@@ -874,7 +879,7 @@ function productThumbnail(product) {
     const choices = preference(destination);
     setProduct(choices, product, model);
     if (size) choices.size = size;
-    choices.filter = "Wszystkie";
+    choices.filter = "All";
     choices.quick = Boolean(size);
     navigate(destination);
   }
@@ -897,7 +902,7 @@ function productThumbnail(product) {
   }
 
   function price(product) {
-    return product.pence === null ? "Wycena lub pakiet" : money.format(product.pence / 100);
+    return product.pence === null ? "Quote or pack" : money.format(product.pence / 100);
   }
 
   function renderSizing(product, model, choices) {
@@ -915,36 +920,36 @@ function productThumbnail(product) {
     const summary = el("div", "item-summary");
     const copy = el("div", "item-copy");
     copy.append(el("p", "item-meta", meta.join(" · ")), el("h3", "", product.name),
-      el("strong", "item-amount", product.order === "pack" ? "Pakiet 5 lub 10 szt." :
-        product.pence === null ? "Wycena" : "≈ " + tileMoney.format(product.pence / 100)));
+      el("strong", "item-amount", product.order === "pack" ? "Pack of 5 or 10" :
+        product.pence === null ? "Quote" : "≈ " + tileMoney.format(product.pence / 100)));
     summary.append(copy);
     info.append(summary);
     if (detailsOpen) {
       info.append(el("p", "item-code", [data.colour, (product.order === "retail" ? "ID " : "Model ") + data.code].filter(Boolean).join(" · ")),
         el("p", "item-description", data.description));
     } else if (!model) {
-      const more = button("Pełna karta produktu", "more-info");
+      const more = button("Full product details", "more-info");
       more.addEventListener("click", () => openDetails(product));
       info.append(more);
     }
     const sizeInfo = el("p", "", product.sizeSystem + " · ");
     if (product.url) {
       const guide = link(product.order === "pack" ? "Crew Packs" :
-        data.guide ? "Karta producenta" : "Rozmiary u dostawcy", product.url);
+        data.guide ? "Manufacturer details" : "Supplier sizes", product.url);
       if (product.order !== "pack") {
         guide.target = "_blank";
         guide.rel = "noopener noreferrer";
       }
       sizeInfo.append(guide);
     }
-    else sizeInfo.append("Rozmiar i dostępność potwierdzimy przy wycenie.");
+    else sizeInfo.append("We will confirm size and availability when quoting.");
     info.append(sizeInfo);
     if (detailsOpen && data.sources.length > 1) {
       const sources = el("details", "item-links");
-      sources.append(el("summary", "", "Zdjęcia producenta"));
+      sources.append(el("summary", "", "Manufacturer photos"));
       data.sources.forEach((src, i) => {
-        const label = data.guide ? ["Profil", "Podeszwa", "Drugi bok", "Z góry", "Tył"][i] : "";
-        const view = link(label || "Zdjęcie " + (i + 1), src);
+        const label = data.guide ? ["Profile", "Sole", "Other side", "Top view", "Back"][i] : "";
+        const view = link(label || "Photo " + (i + 1), src);
         view.target = "_blank";
         view.rel = "noopener noreferrer";
         sources.append(view);
@@ -953,7 +958,7 @@ function productThumbnail(product) {
     }
     if (data.guide) {
       const details = el("details", "shoe-guide");
-      details.append(el("summary", "", "Tabela rozmiarów EU / UK"));
+      details.append(el("summary", "", "EU / UK size guide"));
       const table = el("table");
       for (const [i, row] of [["EU","UK","Stopa (cm)"], ...data.guide].entries()) {
         const tr = el("tr");
@@ -965,10 +970,10 @@ function productThumbnail(product) {
     }
     if (product.measurements) {
       const details = el("details");
-      details.append(el("summary", "", "Wymiary odzieży w cm"));
+      details.append(el("summary", "", "Garment measurements in cm"));
       const table = el("table");
       const header = el("tr");
-      for (const heading of ["Rozmiar", "Szerokość na płasko", "Długość"]) header.append(el("th", "", heading));
+      for (const heading of ["Size", "Width laid flat", "Length"]) header.append(el("th", "", heading));
       table.append(header);
       product.measurements.forEach((row, i) => {
         const line = el("tr");
@@ -986,14 +991,14 @@ function productThumbnail(product) {
         if (model?.sizes.includes(sizeDisplay(size))) option.classList.add("suggested-size");
         sizes.append(option);
       }
-      if (model) sizes.append(el("p", "size-help", "Podkreślenie oznacza zakres przymiarki postaci. Przed zakupem sprawdź tabelę marki."));
+      if (model) sizes.append(el("p", "size-help", "Underlined sizes indicate the model’s fitting range. Check the brand’s size guide before ordering."));
       add.disabled = !choices.size;
     } else {
-      const label = el("label", "vendor-size", data.guide ? "Rozmiar do wyceny" : "Rozmiar dostawcy");
+      const label = el("label", "vendor-size", data.guide ? "Size for quote" : "Supplier size");
       const input = el("input");
       input.id = "vendor-size";
       input.maxLength = 25;
-      input.placeholder = product.sizeExample || "Przepisz oznaczenie z tabeli";
+      input.placeholder = product.sizeExample || "Enter the size shown in the chart";
       input.value = choices.size;
       const sync = () => {
         choices.size = input.value.trim();
@@ -1003,7 +1008,7 @@ function productThumbnail(product) {
         }
       };
       if (data.guide) {
-        sizes.append(el("p", "size-help", "Numeracja EU do wyceny. Dostępność wybranego rozmiaru wymaga potwierdzenia."));
+        sizes.append(el("p", "size-help", "EU size for quote. We will confirm availability."));
         for (const [eu, uk] of data.guide) {
           const option = button(eu, "", "EU " + eu + " · UK " + uk);
           option.dataset.eu = "EU " + eu;
@@ -1021,10 +1026,10 @@ function productThumbnail(product) {
       add.disabled = !choices.size;
     }
     byId("customize-garment").hidden = !Object.keys(product.decorations).some(key => Object.hasOwn(workshop, key));
-    if (product.order === "pack") info.append(link("Personalizacja pakietu NOSMO", product.url));
+    if (product.order === "pack") info.append(link("Customise your NOSMO pack", product.url));
     else if (product.decorations.supplierPrint) {
-      const placement = el("p", "", "Nadruk u dostawcy · " + product.decorations.supplierPrint.join(" / ") + " · ");
-      placement.append(link("Opcje u dostawcy", product.url));
+      const placement = el("p", "", "Supplier printing · " + product.decorations.supplierPrint.join(" / ") + " · ");
+      placement.append(link("Supplier options", product.url));
       info.append(placement);
     }
   }
@@ -1046,7 +1051,7 @@ function productThumbnail(product) {
     detail.querySelector("video")?.pause();
     detail.replaceChildren();
     workshopPicture.inert = false;
-    byId("workshop-status").textContent = "Wybierz neon lub maszynę";
+    byId("workshop-status").textContent = "Choose a sign or machine";
     workshopResetActors();
     highlightStation();
   }
@@ -1160,7 +1165,7 @@ function productThumbnail(product) {
     const product = leg.order && productById.get(leg.order.product);
     status.hidden = !product || leg.kind === "camera-return";
     if (status.hidden) return;
-    const action = { customer: "Robot jedzie po ubranie", pickup: "Robot odbiera ubranie", return: "Robot wiezie ubranie do lady", counter: "Ubranie dotarło do lady" };
+    const action = { customer: "Mono is on the way to collect your garment", pickup: "Mono is collecting your garment", return: "Mono is taking your garment to the counter", counter: "Your garment is at the counter" };
     status.textContent = action[leg.kind] + " · " + product.name;
   }
 
@@ -1346,12 +1351,12 @@ function productThumbnail(product) {
       if (time < 1) animationFrame = requestAnimationFrame(move);
       else {
         animationFrame = 0;
-        byId("workshop-status").textContent = "Dziadek i Mono dotarli · " + machine.name;
+        byId("workshop-status").textContent = "Grandad and Mono have arrived · " + machine.name;
         arrivalTimer = setTimeout(() => revealMachine(key, false), 390);
       }
     }
 
-    byId("workshop-status").textContent = "Dziadek idzie do maszyny, Mono odbiera ubrania";
+    byId("workshop-status").textContent = "Grandad is heading to the machine while Mono collects the garments";
     animationFrame = requestAnimationFrame(move);
   }
 
@@ -1395,7 +1400,7 @@ function productThumbnail(product) {
     const detail = byId("technique-detail");
     const mediaPath = "./assets/station-" + key;
     const visual = el("div", "machine-visual");
-    const still = photo(mediaPath + "-view.webp", "Praca na stanowisku " + machine.name, mediaPath + ".webp");
+    const still = photo(mediaPath + "-view.webp", "Working at station " + machine.name, mediaPath + ".webp");
     still.className = "machine-media";
     visual.append(still);
     if (machine.still) still.classList.add("machine-still");
@@ -1412,18 +1417,18 @@ function productThumbnail(product) {
     }
     const text = el("div", "machine-copy");
     text.append(el("p", "machine-label", machine.sign), el("h2", "", machine.name), el("p", "", machine.detail));
-    const decorate = button("Wybierz personalizację", "primary-button");
+    const decorate = button("Choose a technique", "primary-button");
     decorate.prepend(icon("spark"));
     decorate.addEventListener("click", openCustomization);
     text.append(decorate);
     const controls = el("div", "machine-controls");
-    for (const [direction, glyph, label] of [[-1, "arrow-left", "Poprzednia maszyna"], [1, "arrow-right", "Następna maszyna"]]) {
+    for (const [direction, glyph, label] of [[-1, "arrow-left", "Previous machine"], [1, "arrow-right", "Next machine"]]) {
       const control = button(undefined, "icon-button", label);
       control.append(icon(glyph));
       control.addEventListener("click", () => cycleStation(direction));
       controls.append(control);
     }
-    const back = button("Widok warsztatu", "text-button");
+    const back = button("Workshop view", "text-button");
     back.prepend(icon("door"));
     back.addEventListener("click", () => {
       resetWorkshop();
@@ -1454,7 +1459,7 @@ function productThumbnail(product) {
     const allowed = products.filter(product => product.decorations[technique]);
     byId("custom-title").textContent = machine.name + " — personalizacja";
     byId("custom-technique").textContent = machine.detail;
-    customProduct.replaceChildren(new Option("Własna odzież lub materiał", "own"),
+    customProduct.replaceChildren(new Option("Your own garment or fabric", "own"),
       ...allowed.map(product => new Option(product.name + " · " + product.seller, product.id)));
     if (allowed.some(product => product.id === workshopHint?.item)) customProduct.value = workshopHint.item;
     byId("custom-note").value = "";
@@ -1467,16 +1472,16 @@ function productThumbnail(product) {
     const placements = product ? product.decorations[technique] : workshop[technique].placements;
     customPlacement.replaceChildren(...placements.map(value => new Option(value, value)));
     customSize.replaceChildren(...(product?.sizes.length ?
-      [new Option("Wybierz rozmiar", ""), ...product.sizes.map(value => new Option(sizeDisplay(value), value))] :
-      [new Option(product ? product.sizeSystem : "Do uzgodnienia przy wycenie", "—")]));
+      [new Option("Choose a size", ""), ...product.sizes.map(value => new Option(sizeDisplay(value), value))] :
+      [new Option(product ? product.sizeSystem : "To be agreed when quoting", "—")]));
     if (product?.sizes.includes(workshopHint?.size)) customSize.value = workshopHint.size;
     const vendorSize = Boolean(product && !product.sizes.length);
     byId("custom-vendor-size-label").hidden = !vendorSize;
     customVendorSize.required = vendorSize;
     customVendorSize.value = vendorSize && workshopHint?.item === product.id ? workshopHint.size : "";
     const supplier = byId("custom-supplier");
-    supplier.replaceChildren(product ? "Dostawca: " + product.seller + ". " : "Wykonanie i cena wymagają potwierdzenia przez warsztat.");
-    if (product) supplier.append(link("Tabela rozmiarów i szczegóły", product.brandingUrl || product.url));
+    supplier.replaceChildren(product ? "Supplier: " + product.seller + ". " : "The workshop will confirm feasibility and price.");
+    if (product) supplier.append(link("Size guide and details", product.brandingUrl || product.url));
   }
 
   function putInCart(line) {
@@ -1495,7 +1500,7 @@ function productThumbnail(product) {
 
   function showCartToast(line) {
     const toast = byId("toast");
-    toast.textContent = line.technique ? "Personalizacja zapisana w koszyku" : "Dodano do koszyka";
+    toast.textContent = line.technique ? "Personalisation saved to cart" : "Added to cart";
     toast.hidden = false;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
@@ -1511,7 +1516,7 @@ function productThumbnail(product) {
     byId("cart-count").textContent = count;
     byId("cart-count").hidden = !count;
     embedded?.update();
-    byId("cart-button").setAttribute("aria-label", "Koszyk, liczba pozycji " + count);
+    byId("cart-button").setAttribute("aria-label", "Items in cart: " + count);
     if (cart.open) renderCart();
   }
 
@@ -1522,10 +1527,10 @@ function productThumbnail(product) {
     summary.replaceChildren();
     const shared = kitLines(products);
     const all = [...items, ...shared];
-    const review = link("Zobacz zestaw i wycenę NOSMO", "../?crew=1&kit=1", "primary-button");
+    const review = link("View NOSMO kit and quote", "../?crew=1&kit=1", "primary-button");
     if (!all.length) {
       summary.append(review);
-      list.append(el("p", "muted", "Koszyk jest pusty."));
+      list.append(el("p", "muted", "Your cart is empty."));
       return;
     }
     let estimated = 0;
@@ -1533,32 +1538,32 @@ function productThumbnail(product) {
     for (const [index, item] of all.entries()) {
       const product = productById.get(item.product);
       const station = workshop[item.technique];
-      const name = product?.name || "Własna odzież lub materiał";
+      const name = product?.name || "Your own garment or fabric";
       const line = el("article", "cart-line");
-      const remove = button(undefined, "icon-button", "Usuń " + name);
+      const remove = button(undefined, "icon-button", "Remove " + name);
       remove.append(icon("close"));
       remove.addEventListener("click", () => {
         if (item.kitIndex !== undefined) {
           const removed = removeFromKit(product, item);
           updateCart();
-          if (!removed) summary.prepend(el("p", "", "Sprawdź pozycję w zestawie NOSMO. Nie udało się jej usunąć."));
+          if (!removed) summary.prepend(el("p", "", "Check your NOSMO kit. We could not remove this item."));
           return;
         }
         items.splice(index, 1);
         persistCart();
       });
-      line.append(el("h3", "", item.qty + " × " + name), remove, el("p", "", "Rozmiar " + item.size));
+      line.append(el("h3", "", item.qty + " × " + name), remove, el("p", "", "Size " + item.size));
       if (station) {
         line.append(el("p", "", [station.name, item.placement, item.note].filter(Boolean).join(" · ")));
-        quoteLines.push([name, product?.seller, item.qty + " szt.", item.size, station.name, item.placement, item.note].filter(Boolean).join(" · "));
+        quoteLines.push([name, product?.seller, item.qty + " pcs", item.size, station.name, item.placement, item.note].filter(Boolean).join(" · "));
       } else if (product) {
         if (product.pence) estimated += item.qty * product.pence;
         if (product.kitKey) line.append(el("p", "", item.kitIndex !== undefined ?
-          "W zestawie NOSMO do wyceny" : "Tylko w koszyku salonu. Sprawdź zestaw lub skorzystaj z linku poniżej."));
+          "In your NOSMO kit for a quote" : "Only in the showroom cart. Check your kit or use the link below."));
         let href = product.url;
-        let label = product.order === "retail" ? "Przejdź do produktu na Fourthwall" : "Przejdź do dostawcy";
+        let label = product.order === "retail" ? "View on Fourthwall" : "Visit supplier";
         if (product.order === "pack") {
-          label = "Skonfiguruj pakiet NOSMO";
+          label = "Build your NOSMO pack";
           const url = new URL(href, document.baseURI);
           if (item.qty <= 10 && product.sizes.includes(item.size)) {
             url.searchParams.set("pack", item.qty <= 5 ? "5" : "10");
@@ -1567,21 +1572,21 @@ function productThumbnail(product) {
           }
           href = url.href;
         } else if (!href) {
-          label = "Zapytaj o rozmiar i wycenę";
-          href = "mailto:hello@nosmo.tech?subject=" + encodeURIComponent("Wycena " + name) +
-            "&body=" + encodeURIComponent([name, item.qty + " szt.", item.size].join(" · "));
+          label = "Ask about sizing and pricing";
+          href = "mailto:hello@nosmo.tech?subject=" + encodeURIComponent("Quote " + name) +
+            "&body=" + encodeURIComponent([name, item.qty + " pcs", item.size].join(" · "));
         }
         line.append(el("p", "", product.seller + " · " + price(product)), link(label, href));
       }
       list.append(line);
     }
-    if (estimated) summary.append(el("p", "", "Orientacyjna suma odzieży " + money.format(estimated / 100)));
-    if (all.some(item => !item.technique)) summary.append(el("p", "", "Potwierdź rozmiary, ilości i ceny na stronach sprzedawców."));
+    if (estimated) summary.append(el("p", "", "Estimated clothing total " + money.format(estimated / 100)));
+    if (all.some(item => !item.technique)) summary.append(el("p", "", "Confirm sizes, quantities and prices on the sellers’ websites."));
     if (shared.length) summary.append(review);
     if (quoteLines.length) {
-      const email = "mailto:hello@nosmo.tech?subject=" + encodeURIComponent("Wycena personalizacji NOSMO") +
+      const email = "mailto:hello@nosmo.tech?subject=" + encodeURIComponent("NOSMO personalisation quote") +
         "&body=" + encodeURIComponent(quoteLines.join("\n"));
-      summary.append(link("Poproś o wycenę personalizacji", email, "primary-button"));
+      summary.append(link("Request a personalisation quote", email, "primary-button"));
     }
   }
 
@@ -1611,7 +1616,7 @@ function productThumbnail(product) {
         search.close();
         if (route.startsWith("postac/")) {
           const choices = preference();
-          choices.filter = "Wszystkie";
+          choices.filter = "All";
           choices.quick = detailsOpen = false;
           setProduct(choices, product, route.split("/")[1]);
           renderFitting();
@@ -1620,7 +1625,7 @@ function productThumbnail(product) {
       });
       results.append(row);
     }
-    if (!results.childElementCount) results.append(el("p", "", "Brak wyników w salonie. Sprawdź pełny katalog."));
+    if (!results.childElementCount) results.append(el("p", "", "No showroom results. Try the full catalogue."));
   }
   byId("search-button").addEventListener("click", () => {
     searchSalon();
@@ -1757,7 +1762,7 @@ function productThumbnail(product) {
   byId("film-sound").addEventListener("click", () => {
     entry.muted = !entry.muted;
     const control = byId("film-sound");
-    control.setAttribute("aria-label", entry.muted ? "Włącz dźwięk" : "Wycisz film");
+    control.setAttribute("aria-label", entry.muted ? "Enable sound" : "Mute video");
     control.querySelector("use").setAttribute("href", entry.muted ? "#mute" : "#volume");
   });
   for (const event of ["play", "pause"]) entry.addEventListener(event, toggleFilmControls);

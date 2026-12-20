@@ -4,29 +4,29 @@ import { trouserById } from "../trousers.js";
 import { footwearMedia, trouserMedia } from "../supplier-media.js";
 
 const garments = {
-  carbon: "Koszulka z grafiką Carbon Flow z przodu, numerem 09 na plecach i nadrukiem wewnątrz kołnierza.",
-  tee: "Czarna koszulka z krótkim rękawem, okrągłym dekoltem i znakiem NOSMO na piersi.",
-  heavy: "Czarna koszulka WorkSuit z krótkim rękawem i luźniejszym krojem.",
-  long: "Czarna koszulka NOSMO z długim rękawem i okrągłym dekoltem.",
-  hoodie: "Czarna bluza NOSMO z kapturem, wkładana przez głowę.",
-  zip: "Czarna bluza NOSMO z kapturem i zamkiem na całej długości.",
-  polo: "Dzianina piqué 220 g/m² z mieszanki bawełny i poliestru. Dzianinowy kołnierzyk i zapięcie na trzy guziki. Pakiety po 5 lub 10 sztuk."
+  carbon: "Carbon Flow T-shirt with a front graphic, 09 on the back and an inside neck print.",
+  tee: "Black short-sleeved crew neck T-shirt with a NOSMO chest logo.",
+  heavy: "Black short-sleeved WorkSuit T-shirt with a relaxed fit.",
+  long: "Black long-sleeved NOSMO crew neck T-shirt.",
+  hoodie: "Black NOSMO pullover hoodie.",
+  zip: "Black NOSMO full-zip hoodie.",
+  polo: "220 g/m² cotton and polyester piqué with a knitted collar and three-button placket. Packs of 5 or 10."
 };
 
 // Polish descriptions of the variants in trousers.js.
 const trousers = {
-  TRJ334: "Lekkie damskie spodnie z mieszanki bawełny i poliestru. Częściowo elastyczny pas i kieszenie na zamki.",
-  "6241": "Dopasowane spodnie z elastycznej tkaniny, z kieszeniami narzędziowymi i wzmocnieniami na kolanach.",
-  "6251": "Luźne spodnie z elastycznej tkaniny. Kieszenie kaburowe na narzędzia i drobne elementy montażowe.",
-  "17179-311": "Lekkie, elastyczne spodnie z wentylacją kolan i regulowanymi kieszeniami na nakolanniki z tkaniny CORDURA.",
-  "77441": "Spodnie z wiszącymi kieszeniami na narzędzia, wzmocnioną kieszenią na miarkę i regulowanymi kieszeniami na nakolanniki."
+  TRJ334: "Lightweight women’s polycotton trousers with a part-elasticated waist and zipped pockets.",
+  "6241": "Fitted stretch trousers with tool pockets and reinforced knees.",
+  "6251": "Relaxed stretch trousers with holster pockets for tools and fixings.",
+  "17179-311": "Lightweight stretch trousers with knee ventilation and adjustable CORDURA knee pad pockets.",
+  "77441": "Trousers with hanging tool pockets, a reinforced ruler pocket and adjustable knee pad pockets."
 };
 
 // Black model references from the source photography. These are not size-specific SKUs.
 // Official model pages in catalog.js, Size chart > Men's & Unisex, 18 Dec 2026.
 const puma = {
-  "puma-iconic-low": { code:"640010", description:"Niskie wiązane buty z linii Heritage. Skórzana cholewka, wyściółka BreathActive i wkładka Evercushion RELIEF." },
-  "puma-airtwist-low": { code:"644650", description:"Niskie wiązane buty z linii Urban Effect. Skórzana cholewka, wzmocnienie pięty z TPU i wkładka Evercushion CUSTOM FIT." }
+  "puma-iconic-low": { code:"640010", description:"Heritage low lace-ups with a leather upper, BreathActive lining and Evercushion RELIEF footbed." },
+  "puma-airtwist-low": { code:"644650", description:"Urban Effect low lace-ups with a leather upper, TPU heel support and Evercushion CUSTOM FIT footbed." }
 };
 
 // Conversion guide for an enquiry, never a list of orderable sizes.
@@ -39,10 +39,10 @@ export const pumaGuide = [
 ];
 
 const labels = {
-  Front:"Przód", Back:"Tył", "Front flat lay":"Przód na płasko", "Back flat lay":"Tył na płasko",
-  "Side view":"Bok", "Opposite side":"Drugi bok", "Sleeve finish":"Rękaw", "Cuff":"Mankiet",
-  "Hood & drawcords":"Kaptur", "Ribbed cuff":"Ściągacz", "Kangaroo pocket":"Kieszeń", "Front zip":"Zamek", "Pocket & hem":"Kieszeń i dół",
-  "Chest print":"Nadruk", Chest:"Pierś", Neckline:"Dekolt", Finish:"Wykończenie", Hem:"Dół"
+  Front:"Front", Back:"Back", "Front flat lay":"Front flat lay", "Back flat lay":"Back flat lay",
+  "Side view":"Side", "Opposite side":"Other side", "Sleeve finish":"Sleeve", "Cuff":"Cuff",
+  "Hood & drawcords":"Hood", "Ribbed cuff":"Ribbed cuff", "Kangaroo pocket":"Pocket", "Front zip":"Zip", "Pocket & hem":"Pocket and hem",
+  "Chest print":"Print", Chest:"Chest", Neckline:"Neckline", Finish:"Finish", Hem:"Hem"
 };
 
 export function productData(product) {
@@ -55,10 +55,10 @@ export function productData(product) {
   const colour = variant?.detail || (shoe || garments[product.preview] ? "Black" : "");
   return {
     code: shoe?.code || product.id,
-    colour: ({Black:"Czarny", Navy:"Granatowy", "Black / Black":"Czarny"})[colour] || colour,
+    colour: ({Black:"Black", Navy:"Navy", "Black / Black":"Black"})[colour] || colour,
     description: shoe?.description || trousers[variant?.styleKey] || garments[product.preview] ||
-      (product.fit === "women" ? "Damski model obuwia roboczego. Wariant i numerację potwierdzimy przy wycenie." :
-        "Obuwie robocze. Wariant i numerację potwierdzimy przy wycenie."),
+      (product.fit === "women" ? "Women’s work footwear. We will confirm the variant and sizing when quoting." :
+        "Work footwear. We will confirm the variant and sizing when quoting."),
     guide: shoe ? pumaGuide : null,
     views,
     // Supplier photos without publication clearance must stay as outbound links.

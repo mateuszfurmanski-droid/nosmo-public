@@ -3,25 +3,25 @@ export const mascotRack={
   outline:'M578 204 L652 197 L656 354 L612 342 L578 334 Z'
 };
 const labels={
-  chemical:['Rozpryski chemiczne','#35dac1','M9 2h6m-5 0v7l-6 11h16L14 9V2M7 14h10'],
-  flame:['Ogień i gorąco','#ff883c','M12 2c6 8 8 10 7 14S8 25 5 16q-1-6 4-10l1 5q3-4 2-9Z'],
-  arc:['Łuk elektryczny','#6bb6ff','M13 2 4 14h7l-1 8L20 9h-8Z'],
-  static:['Antystatyczność','#ce9aff','M12 3v11M3 14h18M6 17h12M9 20h6M3 5h6M6 2v6m10-3h5'],
-  weld:['Spawanie','#ffb981','M3 21 12 12m-7 1 6 6M14 2v5m7-4-4 5m0 3h5m-6 3 4 4M5 4l5 4'],
+  chemical:['Chemical splashes','#35dac1','M9 2h6m-5 0v7l-6 11h16L14 9V2M7 14h10'],
+  flame:['Heat and flame','#ff883c','M12 2c6 8 8 10 7 14S8 25 5 16q-1-6 4-10l1 5q3-4 2-9Z'],
+  arc:['Electric arc','#6bb6ff','M13 2 4 14h7l-1 8L20 9h-8Z'],
+  static:['Antistatic','#ce9aff','M12 3v11M3 14h18M6 17h12M9 20h6M3 5h6M6 2v6m10-3h5'],
+  weld:['Welding','#ffb981','M3 21 12 12m-7 1 6 6M14 2v5m7-4-4 5m0 3h5m-6 3 4 4M5 4l5 4'],
   visibility:['Hi-vis','#e1fa4d','M2 12Q12 0 22 12 12 24 2 12Zm7 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0'],
-  rain:['Deszcz','#66d8ff','M2 12a10 10 0 0 1 20 0H2Zm10 0v8a2 2 0 0 0 4 0M12 2V1'],
-  cold:['Zimno','#bce9ff','M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3']
+  rain:['Rain','#66d8ff','M2 12a10 10 0 0 1 20 0H2Zm10 0v8a2 2 0 0 0 4 0M12 2V1'],
+  cold:['Cold','#bce9ff','M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3']
 };
 export const colours={
-  navy:['Granat','#374e70'], black:['Czerń','#222529'], stone:['Biel / szary','#edece4'],
-  graphite:['Antracyt','#62686f'], green:['Zieleń / granat','#347356'],
+  navy:['Navy','#374e70'], black:['Black','#222529'], stone:['Biel / szary','#edece4'],
+  graphite:['Anthracite','#62686f'], green:['Green / navy','#347356'],
   orange:['Hi-vis orange','#ff7319'], yellow:['Hi-vis yellow','#e4fc37']
 };
 const names={
-  trousers:'Spodnie',holster:'Spodnie z kieszeniami monterskimi',shorts:'Krótkie spodnie', bib:'Ogrodniczki',
-  hood:'Bluza z kapturem',sweat:'Bluza',tee:'Koszulka',polo:'Polo',shirt:'Koszula',
-  vest:'Kamizelka',fleece:'Polar',shell:'Softshell',jacket:'Kurtka',winter:'Kurtka zimowa',
-  rain:'Kurtka przeciwdeszczowa',thermal:'Spodnie zimowe',suit:'Kombinezon zimowy',base:'Warstwa bazowa'
+  trousers:'Trousers',holster:'Holster pocket trousers',shorts:'Shorts', bib:'Bib and brace',
+  hood:'Hoodie',sweat:'Sweatshirt',tee:'T-shirt',polo:'Polo',shirt:'Shirt',
+  vest:'Gilet',fleece:'Fleece',shell:'Softshell',jacket:'Jacket',winter:'Winter jacket',
+  rain:'Rain jacket',thermal:'Winter trousers',suit:'Winter coverall',base:'Base layer'
 };
 export const fits=['Slim','Fit','Daddy'];
 export const lower=kind=>['trousers','holster','shorts','bib','thermal'].includes(kind);
@@ -29,36 +29,36 @@ export const sizesFor=kind=>lower(kind)?['W28','W30','W32','W34','W36','W38','W4
 // These are request templates. Product availability, model numbers and
 // protective specifications have to be checked for the actual team.
 const templates=[
-  ['Site Core', 'Budowa', 'UNIQUE', 'navy', 5, 'trousers hood tee shell'],
-  ['Site Black', 'Budowa', 'UNIQUE', 'black', 5, 'trousers hood tee shell'],
-  ['Carpenter', 'Stolarz', 'ADVANCED', 'black', 4, 'holster hood tee'],
-  ['Electrician', 'Elektryk', 'ACCELERATE', 'navy', 5, 'trousers sweat tee'],
-  ['Plumber / HVAC', 'Hydraulik', 'ACCELERATE', 'graphite', 5, 'trousers hood tee'],
-  ['Painter & Decorator', 'Malarz', 'CUSTOMIZED', 'stone', 5, 'trousers sweat tee'],
-  ['Warehouse', 'Magazyn', 'ACCELERATE', 'navy', 5, 'trousers sweat tee'],
+  ['Site Core', 'Construction', 'UNIQUE', 'navy', 5, 'trousers hood tee shell'],
+  ['Site Black', 'Construction', 'UNIQUE', 'black', 5, 'trousers hood tee shell'],
+  ['Carpenter', 'Joiner', 'ADVANCED', 'black', 4, 'holster hood tee'],
+  ['Electrician', 'Electrician', 'ACCELERATE', 'navy', 5, 'trousers sweat tee'],
+  ['Plumber / HVAC', 'Plumber', 'ACCELERATE', 'graphite', 5, 'trousers hood tee'],
+  ['Painter & Decorator', 'Painter', 'CUSTOMIZED', 'stone', 5, 'trousers sweat tee'],
+  ['Warehouse', 'Warehouse', 'ACCELERATE', 'navy', 5, 'trousers sweat tee'],
   ['Hi-Vis Site Orange', 'Hi-vis', 'ACCELERATE SAFE', 'orange', 4, 'trousers sweat tee'],
   ['Hi-Vis Site Yellow', 'Hi-vis', 'ACCELERATE SAFE', 'yellow', 4, 'trousers sweat tee'],
-  ['Winter Layer', 'Zima', 'ACCELERATE', 'navy', 4, 'trousers fleece tee vest'],
-  ['Winter Jacket', 'Zima', 'CUSTOMIZED', 'black', 3, 'trousers sweat tee winter'],
-  ['Summer', 'Lato', 'ADVANCED', 'navy', 6, 'shorts tee hood'],
-  ['Foreman', 'Brygadzista', 'CUSTOMIZED', 'navy', 4, 'trousers polo shell'],
-  ['Ladies Crew', 'Damskie', 'ACCELERATE', 'navy', 5, 'trousers sweat tee'],
-  ['Ladies Hi-Vis Yellow', 'Damskie', 'ACCELERATE SAFE', 'yellow', 4, 'trousers sweat tee'],
-  ['Modern Crew', 'Budowa', 'CUSTOMIZED', 'green', 4, 'trousers hood tee'],
-  ['Heavy Site', 'Budowa', 'HARDWEAR', 'black', 4, 'trousers hood tee'],
-  ['Rotation Pro', 'Budowa', 'ADVANCED', 'black', 3, 'trousers trousers tee tee hood'],
-  ['Arc Yellow','Specjalistyczne','MULTISAFE','yellow',2,'jacket trousers','arc'],
-  ['Arc Yellow Premium','Specjalistyczne','ACCELERATE MULTISAFE','yellow',2,'jacket trousers','arc flame'],
-  ['Weld / Arc Navy','Specjalistyczne','MULTISAFE','navy',5,'jacket trousers shirt','weld arc'],
-  ['Acid / Chem Yellow','Specjalistyczne','MULTISAFE','yellow',2,'jacket bib','chemical static'],
-  ['Safe Orange Site','Specjalistyczne','ACCELERATE SAFE','orange',4,'jacket trousers tee','visibility'],
-  ['Safe Yellow Site','Specjalistyczne','ACCELERATE SAFE','yellow',4,'jacket trousers tee','visibility'],
-  ['Safe Orange Winter','Specjalistyczne','ACCELERATE SAFE','orange',3,'winter trousers tee','cold visibility'],
-  ['Safe Yellow Winter','Specjalistyczne','ACCELERATE SAFE','yellow',3,'winter trousers tee','cold visibility'],
-  ['Rain Orange','Specjalistyczne','ACCELERATE SAFE','orange',3,'rain trousers shell','rain visibility'],
-  ['Cold Orange','Specjalistyczne','ACCELERATE SAFE','orange',2,'winter thermal shell','cold visibility'],
-  ['Ladies Arc Yellow','Specjalistyczne','ACCELERATE MULTISAFE','yellow',2,'jacket trousers','arc'],
-  ['Multisafe Winter Yellow','Specjalistyczne','MULTISAFE','yellow',2,'winter trousers','flame cold']
+  ['Winter Layer', 'Winter', 'ACCELERATE', 'navy', 4, 'trousers fleece tee vest'],
+  ['Winter Jacket', 'Winter', 'CUSTOMIZED', 'black', 3, 'trousers sweat tee winter'],
+  ['Summer', 'Summer', 'ADVANCED', 'navy', 6, 'shorts tee hood'],
+  ['Foreman', 'Foreman', 'CUSTOMIZED', 'navy', 4, 'trousers polo shell'],
+  ['Ladies Crew', 'Women’s', 'ACCELERATE', 'navy', 5, 'trousers sweat tee'],
+  ['Ladies Hi-Vis Yellow', 'Women’s', 'ACCELERATE SAFE', 'yellow', 4, 'trousers sweat tee'],
+  ['Modern Crew', 'Construction', 'CUSTOMIZED', 'green', 4, 'trousers hood tee'],
+  ['Heavy Site', 'Construction', 'HARDWEAR', 'black', 4, 'trousers hood tee'],
+  ['Rotation Pro', 'Construction', 'ADVANCED', 'black', 3, 'trousers trousers tee tee hood'],
+  ['Arc Yellow','Specialist','MULTISAFE','yellow',2,'jacket trousers','arc'],
+  ['Arc Yellow Premium','Specialist','ACCELERATE MULTISAFE','yellow',2,'jacket trousers','arc flame'],
+  ['Weld / Arc Navy','Specialist','MULTISAFE','navy',5,'jacket trousers shirt','weld arc'],
+  ['Acid / Chem Yellow','Specialist','MULTISAFE','yellow',2,'jacket bib','chemical static'],
+  ['Safe Orange Site','Specialist','ACCELERATE SAFE','orange',4,'jacket trousers tee','visibility'],
+  ['Safe Yellow Site','Specialist','ACCELERATE SAFE','yellow',4,'jacket trousers tee','visibility'],
+  ['Safe Orange Winter','Specialist','ACCELERATE SAFE','orange',3,'winter trousers tee','cold visibility'],
+  ['Safe Yellow Winter','Specialist','ACCELERATE SAFE','yellow',3,'winter trousers tee','cold visibility'],
+  ['Rain Orange','Specialist','ACCELERATE SAFE','orange',3,'rain trousers shell','rain visibility'],
+  ['Cold Orange','Specialist','ACCELERATE SAFE','orange',2,'winter thermal shell','cold visibility'],
+  ['Ladies Arc Yellow','Specialist','ACCELERATE MULTISAFE','yellow',2,'jacket trousers','arc'],
+  ['Multisafe Winter Yellow','Specialist','MULTISAFE','yellow',2,'winter trousers','flame cold']
 ];
 const items=new Map();
 const pads=n=>String(n).padStart(2,'0');
@@ -79,12 +79,12 @@ export const teamFrom=pack=>Array.from({length:pack.people},()=>member(pack.ids)
 export const flatten=team=>team.flatMap(m=>m.pieces);
 export function hiVis(pieces) {
   const tones=new Set(pieces.map(p=>items.get(p.id).tone).filter(c=>c==='yellow'||c==='orange'));
-  if(tones.size>1) throw new RangeError('Wybierz jeden kolor hi-vis dla całej ekipy.');
+  if(tones.size>1) throw new RangeError('Choose one hi-vis colour for the whole crew.');
   return [...tones][0]||'';
 }
 export function updatePiece(team,person,id,slot){
   const row=team[person].pieces;
-  if (!items.has(id)|| (slot!==undefined&&!row[slot])) throw new RangeError('Wybierz pozycję.');
+  if (!items.has(id)|| (slot!==undefined&&!row[slot])) throw new RangeError('Choose an item.');
   const next=makePiece(id);
   hiVis(flatten(team).filter(p=>p!==row[slot]).concat(next));
   if(slot===undefined) row.push(next);
@@ -115,33 +115,33 @@ const formatIndex=i=>String(i+1).padStart(2,'0');
 export function mountMascot(root){
   let team=[], active=0, mode='packs', source='', filter=initialFilter(), swap, pending='', warning='';
   const catalogue=[...items.values()];
-  root.innerHTML=`<div class="mc-intro"><div class="mc-text"><span class="mc-kicker">PROFESSIONAL &nbsp; / &nbsp; TYLKO ZESTAWY</span>
+  root.innerHTML=`<div class="mc-intro"><div class="mc-text"><span class="mc-kicker">PROFESSIONAL &nbsp; / &nbsp; PACKS ONLY</span>
     <h2>MASCOT <em>CREW PACK</em></h2>
-    <p>Dobierz ubrania i rozmiary dla każdej osoby w ekipie.</p>
-    <div class="mc-actions">${btn('packs','Wybierz zestaw <b>30</b>','primary')}${btn('custom','Złóż od zera ↗')}</div></div>
+    <p>Choose garments and sizes for each crew member.</p>
+    <div class="mc-actions">${btn('packs','Choose a pack <b>30</b>','primary')}${btn('custom','Build your own ↗')}</div></div>
     <div class="mc-scene" aria-hidden="true"><img class="mc-grandpa" src="./assets/actor-grandpa-e.webp" alt="">
     ${['manager','slim','fit','daddy','woman'].map((k,i)=>'<img class="mc-guest g'+i+'" src="./assets/crew-full-'+k+'.webp" alt="">').join('')}</div></div>
-    <div class="mc-disclaimer">Plan do wyceny. Modele, rozmiary, ceny i dostępność potwierdzimy po sprawdzeniu zapytania.</div>
+    <div class="mc-disclaimer">Request a quote. We will confirm models, sizes, prices and availability after reviewing your request.</div>
     <div id="mc-work"></div>`;
   const work=root.querySelector('#mc-work');
   function meter(q){
-    return '<div class="mc-meter"><strong>'+team.length+' os. · '+q.count+' szt.</strong> &nbsp; Rozmiary do wpisania · '+q.missing+'</div>';
+    return '<div class="mc-meter"><strong>'+team.length+' people · '+q.count+' pcs</strong> &nbsp; Sizes needed · '+q.missing+'</div>';
   }
   function filters(){
     const cat=mode==='catalog';
-    const choices=(key,title,values)=>field(key,title,[['','Wszystkie'],...values],filter[key]);
+    const choices=(key,title,values)=>field(key,title,[['','All'],...values],filter[key]);
     const base=cat?catalogue:packs;
     const risks=cat?'':Object.entries(labels).map(([k,v])=>btn('risk',glyph(k)+v[0],'','data-code="'+k+'" aria-pressed="'+(filter.risk===k)+'"')).join('');
-    return `<div class="mc-tools">${cat?'':choices('group','Zestawy',[['normal','Standardowe (18)'],['ppe','Specjalistyczne (12)']])}
-      ${choices('trade','Zastosowanie',unique(packs.map(p=>p.trade)))}
-      ${choices('tone','Kolor',Object.entries(colours).map(([k,c])=>[k,c[0]]))}
-      ${choices('line','Linia',unique(base.map(p=>p.line)))}
-      ${cat?choices('kind','Odzież',unique(catalogue.map(p=>p.kind)).map(k=>[k,catalogue.find(p=>p.kind===k).name]))+
-        choices('size','Szukany rozmiar',unique(catalogue.flatMap(p=>sizesFor(p.kind))))+choices('fit','Preferowany krój',fits):''}
-      ${btn('reset','Wyczyść filtry')}</div>
-      <div class="mc-risks" aria-label="Kolor hi-vis">${['orange','yellow'].map(c=>btn('hivis',c.toUpperCase(),'','data-code="'+c+'" aria-pressed="'+(filter.tone===c)+'"')).join('')}</div>
+    return `<div class="mc-tools">${cat?'':choices('group','Packs',[['normal','Standard (18)'],['ppe','Specialist (12)']])}
+      ${choices('trade','Trade',unique(packs.map(p=>p.trade)))}
+      ${choices('tone','Colour',Object.entries(colours).map(([k,c])=>[k,c[0]]))}
+      ${choices('line','Range',unique(base.map(p=>p.line)))}
+      ${cat?choices('kind','Clothing',unique(catalogue.map(p=>p.kind)).map(k=>[k,catalogue.find(p=>p.kind===k).name]))+
+        choices('size','Size',unique(catalogue.flatMap(p=>sizesFor(p.kind))))+choices('fit','Preferred fit',fits):''}
+      ${btn('reset','Clear filters')}</div>
+      <div class="mc-risks" aria-label="Colour hi-vis">${['orange','yellow'].map(c=>btn('hivis',c.toUpperCase(),'','data-code="'+c+'" aria-pressed="'+(filter.tone===c)+'"')).join('')}</div>
       <div class="mc-risks">${risks}</div>
-      <p class="mc-fine">Ikony wskazują wymagania do sprawdzenia przy wycenie. Dobór środków ochrony i normy konkretnego wariantu wymagają osobnej weryfikacji.</p>`;
+      <p class="mc-fine">Icons show requirements to check when quoting. Verify PPE suitability and applicable standards separately for each variant.</p>`;
   }
   function matches(row){
     if(['line','tone','kind'].some(k=>filter[k] && row[k]!==filter[k]))return false;
@@ -153,70 +153,70 @@ export function mountMascot(root){
   }
   function packCard(pack){
     const list=pack.ids.map(id=>items.get(id));
-    return btn('select',`<span class="mc-cardhead"><b>${pack.code}</b><span>${pack.people} os. · ${pack.people*list.length} szt.</span></span>
+    return btn('select',`<span class="mc-cardhead"><b>${pack.code}</b><span>${pack.people} people · ${pack.people*list.length} pcs</span></span>
       <span class="mc-kit">${list.map(p=>symbol(p.kind,p.tone)).join('')}</span>
       <span class="mc-cat">${pack.line}</span><strong>${pack.name}</strong>
       <span class="mc-tone"><i style="background:${colours[pack.tone][1]}"></i>${colours[pack.tone][0]}</span>
       ${featureRow(pack.needs)}
-      <span class="mc-foot"><span>Do wyceny</span><span>Dobierz ↗</span></span>`,
+      <span class="mc-foot"><span>Quote required</span><span>Select ↗</span></span>`,
       'mc-card'+(pack.needs.length>1?' gold':''),'data-code="'+pack.code+'"');
   }
   function itemCard(p,locked){
     const bad=locked&&['orange','yellow'].includes(p.tone)&&p.tone!==locked;
     return `<div class="mc-card"><div class="mc-kit">${symbol(p.kind,p.tone)}</div>
       <span class="mc-cat">${p.line}</span><strong>${p.name}</strong><span class="mc-tone">${colours[p.tone][0]}</span>
-      ${btn('add',bad?'Inny hi-vis':swap===undefined?'+ Dodaj':'Zamień','add','data-code="'+p.id+'" '+(bad?'disabled':''))}</div>`;
+      ${btn('add',bad?'Different hi-vis':swap===undefined?'+ Add':'Swap','add','data-code="'+p.id+'" '+(bad?'disabled':''))}</div>`;
   }
   function renderBrowser(){
     const cat=mode==='catalog', results=(cat?catalogue:packs).filter(matches);
     const editing=team[active]?.pieces[swap];
     const lock=hiVis(flatten(team).filter(p=>p!==editing));
-    const next=cat?('Osoba '+formatIndex(active)+(editing?' · Zmień '+items.get(editing.id).name.toLowerCase():' · Katalog')):'Sugerowane zestawy';
-    return `<div class="mc-section"><h3>${next} <sup>${results.length}</sup></h3>${team.length?btn('edit','← Ekipa'):''}</div>
-      ${cat?'<p class="mc-fine">Rozmiar i krój to preferencje do wyceny. Wybór przeniesie się na dodaną sztukę. '+(lock?'Kolor hi-vis ekipy · '+lock.toUpperCase():'')+'</p>':''}
-      ${filters()}<p class="mc-fine">Rysunki oznaczają rodzaj ubrania. Wybierz zestaw i dopasuj jego skład.</p>
-      <div class="mc-grid">${results.map(p=>cat?itemCard(p,lock):packCard(p)).join('')||'<p>Brak pasujących pozycji. Zmień filtry.</p>'}</div>`;
+    const next=cat?('Person '+formatIndex(active)+(editing?' · Change '+items.get(editing.id).name.toLowerCase():' · Catalogue')):'Suggested packs';
+    return `<div class="mc-section"><h3>${next} <sup>${results.length}</sup></h3>${team.length?btn('edit','← Crew'):''}</div>
+      ${cat?'<p class="mc-fine">Your preferred size and fit will apply to the item you add for a quote. '+(lock?'Crew hi-vis colour · '+lock.toUpperCase():'')+'</p>':''}
+      ${filters()}<p class="mc-fine">Icons show garment types. Choose a pack and adjust its contents.</p>
+      <div class="mc-grid">${results.map(p=>cat?itemCard(p,lock):packCard(p)).join('')||'<p>No matches. Try different filters.</p>'}</div>`;
   }
   function editor(q){
     const mine=team[active];
-    const tabs=team.map((m,i)=>btn('person','Os. '+formatIndex(i)+' · '+m.pieces.length+' szt.','',at(i)+' aria-pressed="'+(active===i)+'"')).join('');
+    const tabs=team.map((m,i)=>btn('person','Person '+formatIndex(i)+' · '+m.pieces.length+' pcs','',at(i)+' aria-pressed="'+(active===i)+'"')).join('');
     const rows=mine.pieces.map((piece,i)=>{
       const p=items.get(piece.id), bottom=lower(p.kind);
-      const choose=(key,title,values,val)=>field(key,title,[['','Wybierz'],...values],val,at(i));
+      const choose=(key,title,values,val)=>field(key,title,[['','Choose'],...values],val,at(i));
       return `<section class="mc-row"><div class="mc-item">${symbol(p.kind,p.tone)}<div>
         <strong>${description(p)}</strong><small>${colours[p.tone][0]}</small>
         </div></div>
-        <div class="mc-edit">${choose('pieceSize',bottom?'Pas':'Rozmiar',sizesFor(p.kind),piece.size)}
-        ${bottom?choose('pieceLength','Nogawka',['L28','L30','L32','L34','L36'],piece.length):choose('pieceFit','Krój',fits,piece.fit)}</div>
-        <div class="mc-edit">${btn('swap','Zamień','',at(i))}${btn('delete','Usuń','',at(i))}</div></section>`;
+        <div class="mc-edit">${choose('pieceSize',bottom?'Waist':'Size',sizesFor(p.kind),piece.size)}
+        ${bottom?choose('pieceLength','Inside leg',['L28','L30','L32','L34','L36'],piece.length):choose('pieceFit','Fit',fits,piece.fit)}</div>
+        <div class="mc-edit">${btn('swap','Swap','',at(i))}${btn('delete','Remove','',at(i))}</div></section>`;
     }).join('');
-    return `<div class="mc-section"><h3>${source||'Własna ekipa'}</h3>${btn('packs','Inny zestaw')}</div>
-      <div class="mc-risks">${tabs}${btn('clone','+ Kopiuj osobę')}${btn('new','+ Osoba')}</div>
-      <div class="mc-section"><h3>Osoba ${formatIndex(active)}</h3><div class="mc-edit">${team.length>1?btn('drop','Usuń osobę'):''}${btn('catalog','+ Dodaj ubranie','primary')}</div></div>
-      <p class="mc-fine">Rozmiary i krój sprawdzimy z tabelą producenta. Wybrane wartości to preferencje do wyceny.</p>
-      ${rows||'<p>Wybierz spodnie, bluzę i koszulkę lub zacznij od zestawu.</p>'}
-      <div class="mc-section"><span>${q.missing?'Uzupełnij rozmiary · '+q.missing:'Rozmiary wpisane · '+q.count}</span>
-      ${btn('summary','Podsumowanie →','primary',q.count?'':'disabled')}</div>`;
+    return `<div class="mc-section"><h3>${source||'Custom crew'}</h3>${btn('packs','Change pack')}</div>
+      <div class="mc-risks">${tabs}${btn('clone','+ Copy person')}${btn('new','+ Person')}</div>
+      <div class="mc-section"><h3>Person ${formatIndex(active)}</h3><div class="mc-edit">${team.length>1?btn('drop','Remove person'):''}${btn('catalog','+ Add garment','primary')}</div></div>
+      <p class="mc-fine">We will check your preferred sizes and fits against the manufacturer’s chart when quoting.</p>
+      ${rows||'<p>Choose trousers, a sweatshirt and a T-shirt or start with a pack.</p>'}
+      <div class="mc-section"><span>${q.missing?'Missing sizes · '+q.missing:'Sizes entered · '+q.count}</span>
+      ${btn('summary','Summary →','primary',q.count?'':'disabled')}</div>`;
   }
   function summary(q){
     const complete=team.every(m=>m.pieces.length)&&q.count>=2&&!q.missing;
-    const lines=['Proszę o wycenę zestawu MASCOT · '+(source||'Własna ekipa')];
+    const lines=['Please quote for this MASCOT pack · '+(source||'Custom crew')];
     const rows=team.map((m,i)=>{
-      const title='Osoba '+formatIndex(i);
+      const title='Person '+formatIndex(i);
       lines.push('',title);
       return '<article class="mc-review"><h4>'+title+'</h4>'+m.pieces.map(piece=>{
         const p=items.get(piece.id);
-        const text=[description(p),colours[p.tone][0],piece.size||'Brak rozmiaru',piece.length,piece.fit].filter(Boolean).join(' · ');
+        const text=[description(p),colours[p.tone][0],piece.size||'Size missing',piece.length,piece.fit].filter(Boolean).join(' · ');
         lines.push(text);
         return '<div>'+text+'</div>';
       }).join('')+'</article>';
     }).join('');
     const url='mailto:hello@nosmo.tech?subject=MASCOT%20Crew%20Pack&body='+encodeURIComponent(lines.join('\n'));
-    const contact=url.length<1900?'<a href="'+url+'">Przygotuj e-mail do wyceny ↗</a>':'Zapisz plan jako PDF i dołącz go do wiadomości na hello@nosmo.tech.';
-    return `<div class="mc-section"><h3>Plan ekipy · ${source||'Własny zestaw'}</h3>${btn('edit','← Edytuj')}</div>
-      ${rows}<p class="mc-fine">Plan do wyceny. Potwierdzimy modele, rozmiary, właściwości i dostawę.</p>
-      <div class="mc-actions">${btn('print','Drukuj plan / PDF','primary')}
-      ${complete?contact:'Wybierz minimum dwie sztuki, dodaj ubranie dla każdej osoby i uzupełnij rozmiary.'}</div>`;
+    const contact=url.length<1900?'<a href="'+url+'">Prepare quote email ↗</a>':'Save the plan as a PDF and email it to hello@nosmo.tech.';
+    return `<div class="mc-section"><h3>Crew plan · ${source||'Custom pack'}</h3>${btn('edit','← Edit')}</div>
+      ${rows}<p class="mc-fine">Quote request. We will confirm models, sizes, features and delivery.</p>
+      <div class="mc-actions">${btn('print','Print plan / PDF','primary')}
+      ${complete?contact:'Choose at least two items, add a garment for each person and fill in all sizes.'}</div>`;
   }
   function render(focus=false){
     const pieces=flatten(team);
@@ -224,7 +224,7 @@ export function mountMascot(root){
     const body=mode==='edit'?editor(q):mode==='summary'?summary(q):renderBrowser();
     work.innerHTML=(team.length?meter(q):'')+
       (warning?'<div role="alert" class="mc-note">'+warning+'</div>':'')+
-      (pending?'<div class="mc-note" role="alert">Zastąpić bieżącą ekipę? '+btn('confirm','Tak, zastąp','primary')+btn('cancel','Anuluj')+'</div>':'')+
+      (pending?'<div class="mc-note" role="alert">Replace the current crew? '+btn('confirm','Yes, replace','primary')+btn('cancel','Cancel')+'</div>':'')+
       body;
     if (focus) work.scrollIntoView({block:'start'});
   }

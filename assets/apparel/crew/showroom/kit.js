@@ -24,7 +24,7 @@ export function addToKit(product, size, portrait) {
     let group = showroomGroup(plan);
     if (!group) {
       if (plan.groups.length >= 9) return false;
-      group = { name: "Salon NOSMO", showroom: true, n: 1, angle: 0, portrait, items: [] };
+      group = { name: "NOSMO showroom", showroom: true, n: 1, angle: 0, portrait, items: [] };
       plan.groups.push(group);
     }
     const existing = group.items.find(item => simple(item) && item.key === product.kitKey && item.variant === size);

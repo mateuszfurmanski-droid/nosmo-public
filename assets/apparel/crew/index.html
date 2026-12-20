@@ -214,8 +214,8 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
     <span class="work-label">WORK<br>APPAREL</span>
   </div>
   <nav class="shop-rooms" aria-label="Work Apparel">
-    <a data-room="salon" href="./showroom/#salon">Salon</a>
-    <a data-room="warsztat" href="./showroom/#warsztat">Warsztat</a>
+    <a data-room="salon" href="./showroom/#salon">Showroom</a>
+    <a data-room="warsztat" href="./showroom/#warsztat">Workshop</a>
   </nav>
   <div class="shop-nav-group">
     <a id="shop-back" class="shop-icon" href="/" aria-label="Back to NOSMO Technology" title="Back">
@@ -862,7 +862,7 @@ $('supplier-product').addEventListener('close', () => {
  if (returnFromFootwear) history.replaceState(history.state,'',returnFromFootwear);
  returnFromFootwear = null;
 });
-import {mountShowroom} from './showroom-host.js';
+import {mountShowroom} from './showroom-host.js?v=en1';
 const showroom = mountShowroom($('shop-home'), $('shop-back'), $('shop-showroom-cart'));
 $('shop-cut-picker').addEventListener('click', event => {
  if (!event.target.closest('[data-cut-choice]')) return;

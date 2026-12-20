@@ -2,7 +2,7 @@
 export function mountShowroom(host, back, cartLink) {
   const frame = document.createElement('iframe');
   frame.id = 'nosmo-showroom';
-  frame.title = 'NOSMO Work Apparel — Salon, przymierzalnia i warsztat';
+  frame.title = 'NOSMO Work Apparel — Showroom, fitting room and workshop';
   frame.allow = 'autoplay';
   frame.src = './showroom/';
   const fallback = host.querySelector('a');
