@@ -52,7 +52,7 @@ data.forEach(([key,title,desc,tint],index)=>{
  const b=document.createElement('button')
  b.innerHTML='<span class="frame" style="--t:'+tint+'"><img loading="lazy" alt="" src="/previews/'+key+'.webp?v=55"></span><b>'+title+'</b><small>'+desc+'</small>'
  b.onclick=()=>{opened=true;history.pushState(null,'',prefix+key);show()}
- el('apps').append(b)
+ ;(el('appGrid') || el('apps')).append(b)
 })
 function show(){
  i=data.findIndex(row=>prefix+row[0]===location.hash)
