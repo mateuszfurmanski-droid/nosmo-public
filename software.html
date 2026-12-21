@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Software not only for construction | NOSMO</title>
+<title>Apps | NOSMO</title>
 <meta name="description" content="Preview NOSMO apps for travel, translation, job hunting, recruitment, safety and site work.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#090b0e;color:#f7f9fb;font:16px Arial,sans-serif}body:has(dialog[open]){overflow:hidden}
@@ -29,63 +29,22 @@ dialog img{display:block;min-height:0;max-width:100%;flex:1;object-fit:contain;t
 .studio-tools small{display:block;color:#dde4ef;line-height:1.45;max-width:34em}
 .studio-tools a:hover{border-color:#83edff}
 @media(max-width:640px){.studio-tools{grid-template-columns:1fr;gap:10px}.studio-tools a{padding:14px}.studio-tools b{font-size:20px;margin:6px 0}}
+h2{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em;margin:32px 0 6px}
+.demoNote{color:#bbcad6;line-height:1.45;margin:0 0 22px;max-width:66ch}
+#example{width:min(550px,100%);background:#131c25;border:1px solid #ffffff26;padding:14px;flex:none}
+#example strong{font-size:14px}#choices{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}#choices button{border:1px solid #ffffff45;min-height:42px;font-size:14px;padding:7px 12px}
+#choices button[aria-pressed=true]{color:#101720;background:#a5deff;border-color:#a5deff}
+#outcome{display:block;color:#b9e6ff;line-height:1.4;font-size:15px}
+@media(max-height:550px) and (min-width:580px){dialog[open]{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto}.controls{grid-column:1/-1;justify-self:center}dialog img{height:100%;justify-self:center}#example{max-height:100%;overflow:auto}}
 </style></head>
 <body><header><a href="/"><img src="/assets/apparel/crew/brand/nosmo-emblem.svg" alt="NOSMO home"></a><nav><a href="/">Home</a><a href="/studio/">Studio</a><a href="/assets/apparel/crew/">Shop</a><a href="mailto:hello@nosmo.tech">Contact</a></nav></header>
-<main><h1>Software <span>not only for construction</span></h1>
-<section class="studio-tools" id="studio-ai" aria-label="NOSMO Studio AI previews">
-<a id="marketing-ai" href="https://nosmo-nexus-cloud-staging.vercel.app/marketing"><span>STUDIO UK · OPEN BETA</span><b>NOSMO Marketing AI</b><small>Plan campaigns and prepare ad scripts. Copy a brief for free. Generate ad drafts without signing in. The beta shares 30 requests a day.</small></a>
-<a id="photo-ai" href="https://nosmo-nexus-cloud-staging.vercel.app/photo-ai.html"><span>STUDIO UK · PREVIEW</span><b>NOSMO Photo AI</b><small>Try the photo editor with a sample image. AI edits require a private test pass.</small></a>
-</section>
-<div id="apps"></div>
+<main><h1>Apps <span>Try them here.</span></h1>
+<div id="appLinks"></div>
+<h2>Interactive previews</h2><p class="demoNote">Choose an app, then use the controls below its screenshot. These demos use sample data and reset when you close them.</p><div id="apps"></div>
 <details><summary>WorkSuit pilot &amp; Android testing</summary>
 <p>10 UK construction recruitment agencies can get 12 months free in exchange for testing WorkSuit and sharing feedback.</p><a href="mailto:hello@nosmo.tech?subject=PILOT">Request an invitation</a><a href="https://www.instagram.com/nosmo.technology/">Message us on Instagram</a>
 <p>Already invited? Use the Google account on your invitation.</p>
 <a href="https://play.google.com/apps/internaltest/4701193697058301380">Agency on Google Play</a><a href="https://play.google.com/apps/internaltest/4701159203656055009">Worker on Google Play</a></details></main>
 <footer><a href="/assets/apparel/crew/privacy.html">Privacy</a><a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></footer>
-<dialog aria-labelledby="name"><div class="controls"><strong id="name"></strong><button aria-label="Close preview" id="close">×</button></div>
-<img id="screen" alt=""><div class="controls"><button aria-label="Previous app" id="prev">←</button><span id="kind"></span><button aria-label="Next app" id="next">→</button></div></dialog>
-<script>
-const data=[
-['translate','Translate','Two-way conversation','#168380'],
-['nexus','Nexus Explorer','Project connections','#59704f'],
-['travel','Spotkajmy się','Travel planning','#965337'],
-['tools','Worker · Apps','Work tools','#887335'],
-['site','Site Mode','Shift workspace','#326275'],
-['documents','Worker · Documents','Files & timesheets','#3764b1'],
-['control','Control Centre','Service status','#638821'],
-['sms','SMS Translate','Message translations','#48843c'],
-['emergency','Emergency Mode','Scene safety','#aa392c'],
-['jobs','NOSMO Job Finder','Bradford · Sample results','#305a9a',1],
-['worker','Worker','Profile & availability','#66802c'],
-['agency','Agency','Weekly rota','#3764b1',1],
-['sos','NOSMO SOS','Emergency dashboard','#913335'],
-['doors','WorkSuit Doors','Catania · Door details','#247b94',1],
-['electrical','Electrical Commissioning','Block view · Demo','#34795e',1],
-['fire','Fire Register','Door inspections','#624a96',1]]
-const el=id=>document.getElementById(id),dialog=document.querySelector('dialog')
-let i=-1,start,opened=false
-data.forEach(([key,title,desc,tint],index)=>{
- const b=document.createElement('button')
- b.innerHTML='<span class="frame" style="--t:'+tint+'"><img alt="" src="previews/'+key+'.webp?v=55"></span><b>'+title+'</b><small>'+desc+'</small>'
- b.onclick=()=>{opened=true;history.pushState(null,'','#'+key);show()}
- el('apps').append(b)
-})
-function show(){
- i=data.findIndex(row=>row[0]===location.hash.slice(1))
- if(i<0){dialog.close();return}
- const [key,title,desc,,demo]=data[i]
- el('name').textContent=title
- el('screen').src='previews/'+key+'.webp?v=55'
- el('screen').alt=title+' — '+desc
- el('kind').textContent=demo?'Demo screen':'App screenshot'
- if(!dialog.open)dialog.showModal()
-}
-function move(n){history.replaceState(null,'','#'+data[(i+n+data.length)%data.length][0]);show()}
-function back(){if(opened){opened=false;history.back()}else{history.replaceState(null,'',location.pathname);show()}}
-el('close').onclick=back;dialog.oncancel=e=>{e.preventDefault();back()}
-el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1)
-dialog.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}
-dialog.ontouchstart=e=>start=e.touches[0]
-dialog.ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],d=start.clientX-t.clientX;if(Math.abs(d)>Math.max(50,Math.abs(start.clientY-t.clientY)*1.4))move(Math.sign(d));start=null}
-onpopstate=show;show()
-</script></body></html>
+
+<script src="/app-previews.js?v=1"></script></body></html>

@@ -2,7 +2,7 @@
 <link rel=stylesheet href=faces.css><link rel=stylesheet href=brand.css><link rel=stylesheet href=workshop.css>
 <link rel=stylesheet href=rail.css?v=44><body>
 <div id=front>
-<header><div class=mark><i></i><span>Studio</span></div><nav id="portfolio" aria-label="Portfolio"><a href="#websites" aria-current="page">Websites</a><a href="#shops">Shops</a></nav><button class=black onclick="location.href='mailto:hello@nosmo.tech'">Get in touch ↗</button></header>
+<header><div class=mark><i></i><span>Studio</span></div><nav id="portfolio" aria-label="Portfolio"><a href="#websites" aria-current="page">Websites</a><a href="#shops">Shops</a><a href="#apps">Apps</a></nav><button class=black onclick="location.href='mailto:hello@nosmo.tech'">Get in touch ↗</button></header>
 <main><div id="websitesPanel"><div id=intro><h1>One studio.<br><em>Eleven categories.</em></h1><div><p>Choose a section of the train.<br>Swipe to explore the designs.</p><button class=line onclick="location.href='mailto:hello@nosmo.tech'">Websites from £150 ↗</button></div></div>
 <div class=track><div id=train role=group aria-label="Website categories"></div></div>
 </div>
@@ -13,7 +13,7 @@
 <article class="dental"><img loading="lazy" src="shop-lab.webp" alt=""><div><small>02　Dental supplies · Preview</small><h2>Denta Base</h2><a href="https://dentabase.shop/" aria-label="Denta Base UK preview">UK ↗</a><a href="https://dentabase.pl/" aria-label="Denta Base Poland preview">Polska ↗</a></div></article>
 <article class="mug"><img loading="lazy" src="kopper/ba906acc8bad.jpg" alt=""><div><small>03　Copperware · Concept</small><h2>KOPPER</h2><a href="kopper/">Try 3D engraving ↗</a></div></article>
 </div></section>
-<div class=caption><button onclick="location.href='https://nosmo.tech/'">← NOSMO</button> <a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></div></main></div>
+<section id="appsPanel" hidden><div class="shopIntro"><h1>One studio.<br><em>Apps in action.</em></h1><p>Pick an app and try the controls below the screenshot. All 16 previews use sample data.</p></div><div id="appLinks"></div><div id="apps"></div></section><div class=caption><button onclick="location.href='https://nosmo.tech/'">← NOSMO</button> <a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></div></main></div>
 <style>
 .caption{display:flex;justify-content:space-between;align-items:center}.caption a{font:16px F2;color:inherit}
 #viewer:not([hidden]){position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;background:#111;color:white;z-index:10}
@@ -38,7 +38,7 @@
 @media(max-width:760px){
 #front header{display:flex;flex-wrap:wrap;padding:12px 0 0;gap:3px}
 #front header .black{padding:10px 14px;font-size:14px}
-#portfolio{order:3;width:100%;justify-content:center;gap:10vw}
+#portfolio{order:3;width:100%;justify-content:center;gap:8vw}
 #portfolio a{font-size:16px}
 .shopIntro{margin:18px 0}.shopIntro h1{font-size:clamp(31px,9vw,56px)}.shopIntro p{display:none}
 .shopsGrid{grid-template-columns:1fr;margin:0 -4vw}
@@ -48,6 +48,32 @@
 .shopsGrid img{object-position:center 54%}.shopsGrid .mug img{width:68%;left:32%;object-position:50% 62%}
 .shopsGrid a{padding:6px 0;font-size:15px}
 }
+#appsPanel .studio-tools,#apps{display:grid;gap:clamp(12px,1.6vw,30px);grid-template-columns:repeat(2,minmax(0,1fr))}
+#appsPanel .studio-tools a{display:grid;gap:6px;padding:14px 0 20px;border-top:1px solid #232420}
+#appsPanel .studio-tools span{font:12px F2;letter-spacing:.1em}
+#appsPanel b{display:block;font:500 clamp(19px,2vw,32px)/1.1 F2;letter-spacing:-.04em}
+#appsPanel b:after{content:' ↗';font-size:.75em}
+#appsPanel small{font:15px/1.4 F2;color:#555652;max-width:56ch}
+#apps{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:3vw}
+#apps button{text-align:left;padding:0 0 10px;min-width:0}
+#apps .frame{display:grid;place-items:center;background:#eeefec;background:color-mix(in srgb,var(--t) 10%,white);aspect-ratio:1/1.18;overflow:hidden;margin-bottom:12px}
+#apps img{width:90%;height:100%;min-height:0;object-fit:contain;padding:14px 0;filter:drop-shadow(0 5px 5px #15181816)}
+#apps b{font-size:clamp(17px,1.55vw,27px);margin-bottom:4px}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;background:#fff;color:#171818;width:min(940px,96vw);max-width:none;height:min(780px,95dvh);max-height:none;padding:16px 24px}
+dialog::backdrop{background:#e7e7e5e8}
+dialog[open]{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+dialog .controls{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+dialog .controls button{font-size:24px;width:44px;height:44px;padding:0}
+dialog .controls strong{font-size:22px}
+#screen{width:100%;height:100%;min-height:0;object-fit:contain;touch-action:pan-y}
+#example{padding:18px 0;border-block:1px solid #17181830;max-height:100%;overflow:auto}
+#choices{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+#choices button{border:1px solid #17181850;min-height:42px;padding:8px 12px}
+#choices button[aria-pressed=true]{color:white;background:#171818}
+#outcome{font:italic 22px F3;display:block}
+@media(max-width:800px){#apps{grid-template-columns:repeat(2,minmax(0,1fr))}#appsPanel small{font-size:13px}#appsPanel .studio-tools span{font-size:10px;letter-spacing:.02em}}
+@media(max-width:650px) and (orientation:portrait){dialog[open]{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;gap:6px;padding:9px 14px}#example{padding:10px 0}#choices{margin:8px 0}#choices button{font-size:14px;padding:6px 9px}#outcome{font-size:18px}#kind{font-size:13px}}
 </style>
 <div id=viewer hidden><iframe title="Website preview"></iframe><div id=bar><button onclick="closePage()">← Back</button><span id=caption></span><button aria-label=Previous onclick="step(-1)">←</button><button aria-label=Next onclick="step(1)">→</button></div></div>
 <script src=designs.js?v=precision42></script><script>
@@ -62,11 +88,12 @@ function closePage(){if(opened){opened=false;history.back()}else{history.replace
 function step(n){history.replaceState(null,'','#'+pages[(pos+n+pages.length)%pages.length].key);render()}
 function keys(e){if(viewer.hidden)return;if(e.key==='Escape')closePage();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
 function render(){
- const shopping=location.hash==='#shops'
+ const shopping=location.hash==='#shops',appsActive=location.hash==='#apps'||location.hash.startsWith('#apps/')
+ document.getElementById('appsPanel').hidden=!appsActive
  document.getElementById('shopsPanel').hidden=!shopping
- document.getElementById('websitesPanel').hidden=shopping
+ document.getElementById('websitesPanel').hidden=shopping||appsActive
  for(const a of document.querySelectorAll('#portfolio a')){
-  if(a.hash===(shopping?'#shops':'#websites'))a.setAttribute('aria-current','page')
+  if(a.hash===(appsActive?'#apps':shopping?'#shops':'#websites'))a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
  pos=pages.findIndex(p=>p.key===location.hash.slice(1));viewer.hidden=pos<0;document.body.style.overflow=pos<0?'':'hidden';if(pos<0)return
@@ -75,8 +102,8 @@ function render(){
  f.src=page.src||page.key+(page.directory?'/':'.html');viewer.firstElementChild.replaceWith(f)
 }
 document.getElementById('portfolio').onclick=e=>{
- const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return
+ const a=e.target.closest('a');if(!a||!a.hash||e.ctrlKey||e.metaKey||e.shiftKey)return
  e.preventDefault();history.replaceState(null,'',a.hash);render();window.scrollTo(0,0)
 }
-onkeydown=keys;onpopstate=render;render()
-</script>
+onkeydown=keys;onpopstate=render;onhashchange=render;render()
+</script><script src="/app-previews.js?v=1"></script>
