@@ -54,7 +54,7 @@ const el=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let i=-1,start,opened=false
 data.forEach(([key,title,desc,tint],index)=>{
  const b=document.createElement('button')
- b.innerHTML='<span class="frame" style="--t:'+tint+'"><img alt="" src="previews/'+key+'.webp?v=54"></span><b>'+title+'</b><small>'+desc+'</small>'
+ b.innerHTML='<span class="frame" style="--t:'+tint+'"><img alt="" src="previews/'+key+'.webp?v=55"></span><b>'+title+'</b><small>'+desc+'</small>'
  b.onclick=()=>{opened=true;history.pushState(null,'','#'+key);show()}
  el('apps').append(b)
 })
@@ -63,7 +63,7 @@ function show(){
  if(i<0){dialog.close();return}
  const [key,title,desc,,demo]=data[i]
  el('name').textContent=title
- el('screen').src='previews/'+key+'.webp?v=54'
+ el('screen').src='previews/'+key+'.webp?v=55'
  el('screen').alt=title+' — '+desc
  el('kind').textContent=demo?'Demo screen':'App screenshot'
  if(!dialog.open)dialog.showModal()
