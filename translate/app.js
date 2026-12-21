@@ -88,11 +88,19 @@ const files=[9,10,0,1,2,3,4,5,6,7,8].map(i=>'ear'+i+'.'+(['webp','png','jpg','jp
 function photo(i,label,file){
  const button=document.createElement('button')
  button.className='studio set'+Math.floor(i/4)+' pos'+i%4
- button.setAttribute('aria-label','Original photo of '+label)
+ button.setAttribute('aria-label','Enlarge '+label)
  button.onclick=()=>{
   $('large').alt=label
   $('large').src=file
-  $('caption').textContent=label+' · Original photo'
+  function showPhoto(original){
+   $('preview').className=button.className
+   $('preview').hidden=original
+   $('large').hidden=!original
+   $('swap').textContent=original?'Studio view':'Original photo'
+   $('caption').textContent=label+(original?' · Original photo':' · Studio illustration')
+  }
+  showPhoto(false)
+  $('swap').onclick=()=>showPhoto($('large').hidden)
   $('zoom').showModal()
  }
  return button
@@ -114,7 +122,7 @@ function group(id,names,initial,change){
  choose(names.includes(initial)?initial:names[0])
 }
 group('skins',['Midnight','Vanilla','Lavender','Mint'],read('look'),n=>{
- document.documentElement.dataset.look=n;save('look',n)
+ document.documentElement.dataset.look=n;save('look',n);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor
 })
 let bag=stock.map(()=>0)
 try{let b=JSON.parse(read('translate-enquiry-v9'));if(Array.isArray(b)&&b.length===stock.length&&b.every(v=>Number.isInteger(v)&&v>=0&&v<=9))bag=b}catch{}
@@ -153,3 +161,5 @@ group('filters',['All','Ear hook','Ear clip'],null,filter=>{
  })
 })
 window.addEventListener('pagehide',()=>stop());update()
+
+$('sampleLink').onclick=e=>{e.preventDefault();$('quick').click()}

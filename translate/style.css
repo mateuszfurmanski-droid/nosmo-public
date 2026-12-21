@@ -98,3 +98,17 @@ select,summary{color:var(--ink)}
 .visual .concept{background:#fff;color:#192232}
 #grid article h3{margin:9px 0}
 @media(max-width:760px){#grid,#others{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#grid article>div{padding:12px}#grid article p{font-size:13px;line-height:1.4}#grid h3{font-size:17px}#grid small{font-size:11px}#others strong{font-size:14px;padding:12px}#grid .primary{padding:6px;font-size:13px}#skins{margin-bottom:8px}}
+
+.visual,.visual .concept{background:#070b14;color:white}
+.visual .studio,#preview{max-width:min(100%,63vh);margin:auto}
+.visual .studio{max-width:390px}
+div.studio:after{display:none}
+.studio:hover{filter:none}
+#zoom [hidden]{display:none}
+#dismiss{z-index:3}
+#quick{color:white;background:#192232}
+html[data-look]:not([data-look=Midnight]) :is(.visual,.visual .concept,.studio,#zoom img){background-color:white;color:#192232}
+html[data-look]:not([data-look=Midnight]) .set0{background-image:url(light0.webp)}
+html[data-look]:not([data-look=Midnight]) .set1{background-image:url(light1.webp)}
+html[data-look]:not([data-look=Midnight]) .set2{background-image:url(light2.webp)}
+html[data-look]:not([data-look=Midnight]) .set3{background-image:url(light3.webp)}
