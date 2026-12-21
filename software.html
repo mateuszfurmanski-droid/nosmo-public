@@ -21,9 +21,21 @@ dialog img{display:block;min-height:0;max-width:100%;flex:1;object-fit:contain;t
 .controls{width:min(550px,100%);flex:none}.controls button{min-height:44px;min-width:44px;font-size:20px}.controls strong{font-size:18px}.controls span{color:#a4c7e1;font-size:14px}
 @media(max-width:820px){#apps{grid-template-columns:repeat(2,1fr);gap:24px 12px}header img{width:55px}nav{gap:13px}header{font-size:13px;height:60px}h1 span{display:block}small{font-size:12px}.frame{aspect-ratio:1/1.4}.frame img{width:90%;border-width:2px}footer{flex-wrap:wrap}b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.frame:has(img:is([src*="translate.webp"],[src*="travel.webp"],[src*="nexus.webp"],[src*="tools.webp"],[src*="site.webp"],[src*="documents.webp"],[src*="sms.webp"],[src*="electrical.webp"])){display:grid;align-items:center}.frame img:is([src*="translate.webp"],[src*="travel.webp"],[src*="nexus.webp"],[src*="tools.webp"],[src*="site.webp"],[src*="documents.webp"],[src*="sms.webp"],[src*="electrical.webp"]){margin:auto;width:97%;border-radius:5px}#apps button{align-self:start}</style></head>
+.frame:has(img:is([src*="translate.webp"],[src*="travel.webp"],[src*="nexus.webp"],[src*="tools.webp"],[src*="site.webp"],[src*="documents.webp"],[src*="sms.webp"],[src*="electrical.webp"])){display:grid;align-items:center}.frame img:is([src*="translate.webp"],[src*="travel.webp"],[src*="nexus.webp"],[src*="tools.webp"],[src*="site.webp"],[src*="documents.webp"],[src*="sms.webp"],[src*="electrical.webp"]){margin:auto;width:97%;border-radius:5px}#apps button{align-self:start}.studio-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 30px}
+.studio-tools a{position:relative;isolation:isolate;overflow:hidden;padding:22px;border:1px solid #ffffff38;border-radius:10px;background:linear-gradient(115deg,#ffffff0e,#0f213399)}
+.studio-tools a:before{content:'';position:absolute;inset:0;z-index:-1;background:url('/assets/apparel/crew/brand/nosmo-emblem.svg') right center/auto 95% no-repeat;opacity:.14}
+.studio-tools span{font:bold 11px Arial;letter-spacing:.14em;color:#83edff}
+.studio-tools b{margin:10px 0;font-size:24px}
+.studio-tools small{display:block;color:#dde4ef;line-height:1.45;max-width:34em}
+.studio-tools a:hover{border-color:#83edff}
+@media(max-width:640px){.studio-tools{grid-template-columns:1fr;gap:10px}.studio-tools a{padding:14px}.studio-tools b{font-size:20px;margin:6px 0}}
+</style></head>
 <body><header><a href="/"><img src="/assets/apparel/crew/brand/nosmo-emblem.svg" alt="NOSMO home"></a><nav><a href="/">Home</a><a href="/studio/">Studio</a><a href="/assets/apparel/crew/">Shop</a><a href="mailto:hello@nosmo.tech">Contact</a></nav></header>
 <main><h1>Software <span>not only for construction</span></h1>
+<section class="studio-tools" id="studio-ai" aria-label="NOSMO Studio AI previews">
+<a id="marketing-ai" href="https://nosmo-nexus-cloud-staging.vercel.app/marketing"><span>STUDIO UK · PRIVATE BETA</span><b>NOSMO Marketing AI</b><small>Plan campaigns and prepare ad scripts. Copy a brief for free. AI generation requires an invitation.</small></a>
+<a id="photo-ai" href="https://nosmo-nexus-cloud-staging.vercel.app/photo-ai.html"><span>STUDIO UK · PREVIEW</span><b>NOSMO Photo AI</b><small>Try the photo editor with a sample image. AI edits require a private test pass.</small></a>
+</section>
 <div id="apps"></div>
 <details><summary>WorkSuit pilot &amp; Android testing</summary>
 <p>10 UK construction recruitment agencies can get 12 months free in exchange for testing WorkSuit and sharing feedback.</p><a href="mailto:hello@nosmo.tech?subject=PILOT">Request an invitation</a><a href="https://www.instagram.com/nosmo.technology/">Message us on Instagram</a>
