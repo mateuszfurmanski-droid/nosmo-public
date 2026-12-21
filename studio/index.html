@@ -13,7 +13,7 @@
 #bar{display:flex;align-items:center;gap:4px;padding:0 3vw env(safe-area-inset-bottom);font:14px Arial}#bar button{color:white;min-width:44px;min-height:50px;font:16px Arial}#bar span{flex:1;text-align:center}
 </style>
 <div id=viewer hidden><iframe title="Website preview"></iframe><div id=bar><button onclick="closePage()">← Back</button><span id=caption></span><button aria-label=Previous onclick="step(-1)">←</button><button aria-label=Next onclick="step(1)">→</button></div></div>
-<script src=designs.js></script><script>
+<script src=designs.js?v=kopper-precision></script><script>
 let pos=0,offset=0,opened=false
 for(const g of groups){
  let b=document.createElement('button'),start=offset
@@ -27,8 +27,8 @@ function keys(e){if(viewer.hidden)return;if(e.key==='Escape')closePage();if(e.ke
 function render(){
  pos=pages.findIndex(p=>p.key===location.hash.slice(1));viewer.hidden=pos<0;document.body.style.overflow=pos<0?'':'hidden';if(pos<0)return
  let f=document.createElement('iframe'),page=pages[pos];f.title=caption.textContent=page.name
- f.onload=()=>{let w=f.contentWindow,s;w.onkeydown=keys;w.ontouchstart=e=>s=e.touches[0];w.ontouchend=e=>{if(!s)return;let a=e.changedTouches[0],x=s.clientX-a.clientX;if(Math.abs(x)>Math.max(55,1.6*Math.abs(s.clientY-a.clientY)))step(Math.sign(x))}}
- f.src=page.key+'.html';viewer.firstElementChild.replaceWith(f)
+ f.onload=()=>{let w=f.contentWindow,s;if(page.directory)return;w.onkeydown=keys;w.ontouchstart=e=>s=e.touches[0];w.ontouchend=e=>{if(!s)return;let a=e.changedTouches[0],x=s.clientX-a.clientX;if(Math.abs(x)>Math.max(55,1.6*Math.abs(s.clientY-a.clientY)))step(Math.sign(x))}}
+ f.src=page.key+(page.directory?'/':'.html');viewer.firstElementChild.replaceWith(f)
 }
 onkeydown=keys;onpopstate=render;render()
 </script>

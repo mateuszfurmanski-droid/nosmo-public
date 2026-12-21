@@ -1,0 +1,137 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="preload" href="fonts/nav.ttf" as="font" type="font/ttf" crossorigin><title>KOPPER · Mined by Time</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101010;color:#fff9ef;font:16px Arial,sans-serif;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(12px,3vh,38px) 5vw max(16px,env(safe-area-inset-bottom));color-scheme:dark}
+body:before{content:'';position:fixed;inset:0;background:url('ba906acc8bad.jpg') 40% 60%/cover;z-index:-1}
+header,nav,.row{display:flex;align-items:center;gap:10px}header{justify-content:space-between}button,input,select,nav{font:inherit;color:inherit;border:1px solid #ffffff50;background:transparent;box-shadow:inset 0 1px 0 #ffffffcb,inset 0 -1px 0 #ffffff65,0 2px 5px #0002;text-shadow:0 1px 3px #000;border-radius:50px;padding:0 22px;min-height:48px;font-size:14px;cursor:pointer;transition:.2s}
+button:hover,button.active{border-color:#ffffffaf;box-shadow:inset 0 1px 0 white,inset 0 -1px 0 #ffffffad}button:active{transform:scale(.95)}.plain,nav button:not(.active){background:none;border-color:transparent;box-shadow:none;text-shadow:0 1px 3px #000}.plain{padding:0}nav{margin:auto;gap:0;padding:5px;max-width:100%}nav button{padding:0 clamp(8px,2vw,32px)}nav button.active,nav button:hover{color:#ffcca5}
+main{overflow:auto;overscroll-behavior:contain;display:flex;padding:14px 0}section{margin:auto;width:min(100%,940px);animation:fade .35s ease}#Home{width:100%;padding-left:4vw}h1,h2{font:normal clamp(42px,5vw,78px)/1 Georgia;letter-spacing:-.045em;margin:16px 0}h1{font-size:clamp(50px,min(8vw,11vh),130px)}i,small{color:#ffd1af}small{font: bold 11px/1.6 Arial;letter-spacing:.2em;text-transform:uppercase}p{line-height:1.5;color:#eeeae6;max-width:46ch;margin:14px 0 23px}.light{border-color:#ffffffa8;color:white;font-weight:bold} .light:hover{border-color:white}.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}.photo{width:100%;height:min(47vh,435px);object-fit:cover;border-radius:24px}.bar{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.bar button{width:48px;padding:0;font-size:22px}label{display:block;margin:12px 0;font-size:13px}select,input{width:100%;margin-top:6px;background:transparent}option{background:#232121}#plate{background:linear-gradient(120deg,#9d5836,#ffd2a6,#ad6440 70%,#edb283);color:#4e2718;border-radius:12px;text-align:center;padding:48px 10px;font:clamp(20px,3vw,40px) Georgia;overflow-wrap:anywhere;box-shadow:inset 0 2px 2px #fff9,0 15px 50px #0006;text-shadow:0 1px #fff7}.narrow{max-width:580px}.item{border-bottom:1px solid #fff4;padding:10px 0;justify-content:space-between;overflow-wrap:anywhere}.item button{flex-shrink:0}b{color:#ffd1af}.note{font-size:13px;color:#dedbd8}button:disabled{opacity:.55} @keyframes fade{from{opacity:0;transform:translateY(7px)}}
+@media(max-width:700px){body{padding-inline:4vw}nav{width:100%}nav button{flex:1;padding:0 3px;font-size:clamp(11px,3.2vw,14px);min-height:43px}#Home{padding:0}h1{font-size:min(13vw,8vh)}.split{display:block}.photo{height:min(30vh,70vw);object-fit:contain;background:#0003}.bar{margin:6px 0}h2{font-size:36px;margin:10px 0}p{font-size:15px;margin:10px 0 16px}button{padding:0 15px}#plate{padding:26px 8px}.row{flex-wrap:wrap}header img{height:50px}}
+@media(max-height:660px){header img{height:42px}.photo{height:23vh}main{padding:5px 0}h2{font-size:30px;margin:6px 0}p{font-size:14px;margin:8px 0}button{min-height:42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@font-face{font-family:F0;src:url(fonts/0.ttf);font-display:swap}@font-face{font-family:F1;src:url(fonts/1.ttf);font-display:swap}@font-face{font-family:F2;src:url(fonts/2.ttf);font-display:swap}@font-face{font-family:F3;src:url(fonts/3.ttf);font-display:swap}@font-face{font-family:F4;src:url(fonts/4.ttf);font-display:swap}@font-face{font-family:F5;src:url(fonts/5.ttf);font-display:swap}@font-face{font-family:F6;src:url(fonts/6.ttf);font-display:swap}@font-face{font-family:F7;src:url(fonts/7.ttf);font-display:swap}@font-face{font-family:F8;src:url(fonts/8.ttf);font-display:swap}@font-face{font-family:F9;src:url(fonts/9.ttf);font-display:swap}@font-face{font-family:F10;src:url(fonts/10.ttf);font-display:swap}@font-face{font-family:F11;src:url(fonts/11.ttf);font-display:swap}@font-face{font-family:F12;src:url(fonts/12.ttf);font-display:swap}@font-face{font-family:F13;src:url(fonts/13.ttf);font-display:swap}@font-face{font-family:F14;src:url(fonts/14.ttf);font-display:swap}
+button,input,select,nav,.light,select,input{border-radius:0;background:rgba(0,0,0,.68);border:1px solid #ffffff55;box-shadow:none;color:white}
+button:hover,button.active,.light:hover,nav button.active{background:#000d;box-shadow:none;border-color:#ffcc9c;color:#ffdab6}
+nav{padding:0;gap:0}nav button{margin:-1px 0}nav button:not(.active):hover{background:#0007}
+main{text-shadow:0 1px 5px #000,0 0 12px #0009}
+section:not(#Home){background:#080808b8;padding:clamp(10px,2vw,24px)}
+#Home{isolation:isolate;position:relative}#Home:before{content:"";position:absolute;inset:-10px 0;z-index:-1;background:radial-gradient(ellipse 65% 80% at 18% 54%,#0006,transparent)}
+.photo,#plate{border-radius:0}
+#plate{white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;height:150px;padding:0 8px}
+#Engrave>div{min-width:0}.picker{display:grid;grid-template-columns:44px 1fr 44px;margin-top:10px}.picker button{padding:0 3px}.picker small{display:block;font-size:9px}
+dialog{background:#141312;color:white;border:1px solid #fff4;width:min(680px,96vw);padding:12px;max-height:94dvh}dialog::backdrop{background:#000a}
+#samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#samples button{padding:4px 2px;height:clamp(65px,13dvh,92px);font-size:clamp(9px,2.7vw,12px);line-height:1.2}
+#samples span{display:block;font-size:24px;overflow:hidden;white-space:nowrap;margin-bottom:4px}
+@media(max-width:700px){#plate{height:90px}#Engrave h2{display:none}#Engrave label{margin:10px 0}#Engrave #add{width:100%}}
+
+body{padding:0;grid-template-rows:auto minmax(0,1fr)}
+header nav,button,button:hover,button.active,nav button:not(.active),nav button.active,nav button:not(.active):hover,button.light,button.light:hover{background:transparent;border:0;box-shadow:none;border-radius:0}
+button,nav button:not(.active){font-weight:600;text-shadow:0 1px 4px #000,0 0 8px #0008}
+button.active,button:hover,button.light,.picker button:nth-child(2){color:#ffdab6;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+header>button{padding:0}header button{font-size:16px}
+main{padding:12px 4vw}section:not(#Home),dialog{background:rgba(0,0,0,.70)}
+dialog::backdrop{background:#0004}#samples button{border:0;text-decoration:none}#samples button.active{outline:1px solid #ffdab6}
+#Engrave input,#Engrave select{background:transparent;border:0;border-bottom:1px solid #fff8;padding:0 4px}
+
+header{--space:clamp(4px,1.23vw,16px);display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:0;padding:6px clamp(6px,2vw,36px);background:linear-gradient(100deg,rgba(9,5,3,.92),rgba(12,7,4,.64) 36%,rgba(10,6,4,.32))}
+header img{display:block;height:clamp(38px,11vw,66px)}
+header nav{order:1;margin:0 0 0 auto;width:auto;flex:none;padding:0;gap:0;flex-wrap:nowrap}
+header button,header nav button:not(.active),header nav button.active{flex:none;font:400 clamp(13px,4.1vw,21px)/1 Nav,'Arial Narrow',sans-serif;letter-spacing:.035em;text-transform:none;white-space:nowrap;color:#ffc18f;background:none;border:none;box-shadow:none;padding:0 var(--space);margin:0;text-shadow:0 1px 3px #140900,0 0 7px #160b05}
+header .plain{padding:0}
+header>button:last-of-type{order:2;display:flex;align-items:center;gap:.25em;padding-right:0}
+header #count{font:inherit;color:inherit}
+header nav button.active,header button:hover,header nav button:not(.active):hover{color:#ffdab2;background:none;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:800px){main{padding:8px 3vw}}
+@media(max-width:349px){header{--space:3px}header button,header nav button:not(.active),header nav button.active{font-size:13px;letter-spacing:.015em}}
+@font-face{font-family:Nav;src:url(fonts/nav.ttf);font-display:swap}
+header,header *,button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+header nav{cursor:default}header button{touch-action:manipulation}
+header button:focus-visible{outline:1px solid #ffc18f}
+header nav button:not(.active):active,header button:active{color:#fff1d4}
+#plate{display:block;padding:0;width:100%;height:auto;background:none;box-shadow:none;text-shadow:none;overflow:hidden}
+#plate svg{display:block;width:100%;height:auto}
+#plate text{filter:drop-shadow(0 .65px .2px #ffdfae);fill:#b65e32;stroke:#934621;stroke-width:.16;paint-order:stroke fill}
+#Engrave .picker button:nth-child(2){text-decoration:none}
+#fontName{font:18px Nav}
+#samples span{font-size:26px;line-height:1.4}
+#samples button{font-weight:400}
+#Engrave .caption{font-size:11px;text-align:center;color:#dfc9b7;margin:5px 0}
+@media(max-height:700px) and (max-width:700px){#plate{max-width:47vh;margin:auto}}
+
+#air{position:fixed;inset:0;pointer-events:none;z-index:0;width:100%;height:100%}header,main{position:relative;z-index:1}
+#sounds{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:2vw;z-index:3;background:#0a080677;display:flex}
+#sounds button{font:16px Nav;padding:0 12px;min-height:40px}#sounds span{color:#ffc490;font-size:13px;margin-left:5px}
+body:has(section) #sounds{display:none}
+#plate{position:relative;max-width:none;height:clamp(235px,44dvh,475px);background:radial-gradient(ellipse at 50% 48%,#ae724435,transparent 70%)}
+#plate canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-2px}
+#plate canvas:active{cursor:grabbing}
+#plate:before{content:'';position:absolute;pointer-events:none;bottom:1%;left:17%;width:66%;height:12%;background:radial-gradient(ellipse,#0009,transparent 70%)}
+#plate button{position:absolute;right:2px;bottom:0;padding:0 6px;min-height:34px;color:#ffdab2;font:15px Nav}
+#Engrave .caption{font-size:13px;margin:2px auto;color:#f2dfcc}
+@media(max-width:700px){#plate{height:clamp(195px,33dvh,365px)}#Engrave .picker{margin-top:5px}#Engrave input,#Engrave select{font-size:16px;min-height:39px;margin-top:0}}
+@media(max-height:655px) and (max-width:700px){#plate{height:29dvh}#Engrave label{margin:5px 0}}
+#plate output{position:absolute;left:5px;top:4px;font:15px Nav;color:#ffdab2;pointer-events:none;background:#1c100c99;padding:3px 6px}
+#plate button.reset{right:auto;left:2px}
+#plate canvas{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#Engrave .caption{min-height:2.4em;line-height:1.2}
+#Engrave .hint{color:#ead8c5;font-size:12px;text-align:center;margin:0 auto 3px}
+</style>
+<canvas id=air aria-hidden=true></canvas><div id=sounds><button id=waves aria-pressed=false>Sea &amp; wind <span>Off</span></button><button id=voice aria-pressed=false>Story audio <span>Off</span></button></div><header><button class=plain onclick="go('Home')"><img src="2ce86857b63c.png" height=70 alt="KOPPER home"></button><button onclick="go('Basket')">Basket<b id=count>0</b></button><nav aria-label="Main"></nav></header>
+<main aria-live=polite></main>
+<dialog id="styles" aria-label="Choose engraving font"><div class="bar" style="margin:0 0 10px"><small>Engraving · 15 fonts</small><button aria-label="Close" onclick="this.closest('dialog').close()">×</button></div><div id="samples"></div></dialog><script src="three.min.js"></script><script src="mug.js"></script><script>
+const fonts=["Almendra", "Pirata One", "MedievalSharp", "Fondamento", "Eagle Lake", "Cinzel Decorative", "Marcellus SC", "Berkshire Swash", "Great Vibes", "Pinyon Script", "Allura", "Italianno", "Alex Brush", "Parisienne", "Cormorant Italic"];
+let face=0;
+const measure=document.createElement('canvas').getContext('2d');
+function fit(){if(mug){mug.paint();return}
+ const el=document.getElementById('lettering');if(!el)return;
+ measure.font='100px F'+face;
+ const m=measure.measureText(el.textContent);
+ const h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+ const size=Math.min(32,16600/Math.max(1,m.width,m.actualBoundingBoxLeft+m.actualBoundingBoxRight),2460/Math.max(h,1));
+ el.style.fontSize=size+'px';
+ document.getElementById('curve').setAttribute('transform','translate(0 '+((m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)*size/200)+')')
+}
+function choose(k){
+ face=(k+15)%15;document.getElementById('styles').close();
+ document.getElementById('fontName').textContent=fonts[face];
+ document.getElementById('position').textContent=String(face+1).padStart(2,'0')+' / 15 · All fonts';
+ preview(draft)
+}
+function showFonts(){
+ const list=document.getElementById('samples');list.replaceChildren();
+ fonts.forEach((name,k)=>{
+ const b=document.createElement('button'),span=document.createElement('span');
+ span.style.fontFamily='F'+k;span.textContent=Array.from(draft.trim()||'A & T').slice(0,5).join('');
+ b.append(span,name);b.onclick=()=>choose(k);if(k===face)b.className='active';list.append(b)
+ });document.getElementById('styles').showModal()
+}
+window.addEventListener('resize',fit);
+
+const pics=["22da236edc9a.jpg", "ba906acc8bad.jpg", "22da236edc9a.jpg"],story=[["Today", "KOPPER", "A British brand that brings copper back to the table. Each mug is hand-hammered from solid copper by craftspeople in Moradabad, India, and finished with the KOPPER labyrinth."], ["1987", "Rediscovered", "Landscaping work on the Great Orme breaks into a hidden network of prehistoric tunnels. Archaeologists later map miles of passages dug by hand with stone and bone tools."], ["c. 900 BC", "The mine falls silent", "After roughly eight centuries of work, mining at the Great Orme stops. The tunnels fill and the hill keeps its secret for nearly three thousand years."], ["c. 1700 BC", "Copper is mined", "Bronze Age miners begin working the copper ores of the headland. Their copper travels by sea as far as Brittany and the Baltic. Today Guinness World Records lists the site as the largest Bronze Age copper mine."]], names=['The Gift Set','The Mug','The Orme Edition'],prices=[54,34,69],desc=['A 550 ml hammered mug, etched coaster, twisted bar spoon and recipe card in a magnetic gift box.','A single 550 ml hand-hammered copper mug in a KOPPER box.','The complete gift set with a heavier mug, seamless welded handle and numbered card.'], info=[
+['Copper care','Wash by hand with warm water and mild soap. Dry straight away with a soft cloth. Avoid scourers, dishwashers and microwaves. Let the copper mellow or use a copper polish suitable for the exterior.'],
+['The craft','Designed in Britain, hammered from solid copper sheet in Moradabad, India, then engraved and packed in the UK. The 550 ml cocktail mug has a lined interior.'],
+['Gifting','For a seventh wedding anniversary, engrave two mugs with your initials and the date. Add each mug separately to choose different inscriptions. Group engraving is planned for orders of 20 or more.'],
+['Design preview','Prices, photography and specifications are illustrative. Orders, mailing list sign-ups and group enquiries are unavailable in this preview.']];
+const main=document.querySelector('main'),nav=document.querySelector('nav'),cart=[];let product=0,step=0,draft='',page='Home';
+function btn(label,action,c=''){return '<button class="'+c+'" onclick="'+action+'">'+label+'</button>'}
+function link(label,target,c){return btn(label,"go('"+target+"')",c)}
+function arrows(n,l){return '<div class=bar>'+btn('←','move(-1)')+'<small>0'+(n+1)+'　/　0'+l+'</small>'+btn('→','move(1)')+'</div>'}
+function move(d){if(page==='Shop')product=(product+d+3)%3;else step=(step+d+4)%4;go(page)}
+function add(engraved=false){let text=engraved?draft.trim():'';if(engraved&&!text)return;cart.push({angle,level,engravingScale,tilt,name:names[product],text,face:text?face:null,price:prices[product]+(text?8:0)});draft='';go('Basket')}
+function preview(v){draft=v;if(mug){mug.paint();document.fonts.load('100px F'+face).then(()=>mug?.paint());document.querySelector('#add').disabled=!v.trim();return}const el=document.getElementById('lettering');el.textContent=v.trim()||'Amelia';el.style.fontFamily='F'+face;fit();document.fonts.load('100px F'+face).then(fit);document.querySelector('#add').disabled=!v.trim()}
+function go(to){if(mug){mug.dispose();mug=null}
+if(page!==to)step=0;page=to;document.querySelector('#count').textContent=cart.length;
+nav.innerHTML=['Home','Shop','Engrave','Story','More'].map(x=>link(x,x,x===page?'active':'')).join('');
+let html='',cls='narrow',i=product;
+if(to==='Home'){main.replaceChildren();return}
+if(to==='Shop'){cls='split';html=`<div><img class=photo src="${pics[i]}" alt="${names[i]}">${arrows(i,3)}</div><div><small>The collection　/　£${prices[i]}</small><h2>${names[i]}</h2><p>${desc[i]}</p><div class=row>${btn('Add · £'+prices[i],'add()','light')}${link('Engrave +£8','Engrave')}</div></div>`}
+if(to==='Engrave'){cls='split';html=`<div><div id=plate><canvas aria-label="Drag text to move. Drag copper to rotate. Pinch to scale and twist to rotate text. Use plus or minus for size and brackets for tilt. Arrow keys rotate and move the text vertically. Shift and arrows move the text around the mug." tabindex=0></canvas><output aria-live="off"></output><button class="reset" onclick="mug?.reset()">Reset</button><button onclick="mug?.centre()">Find text</button></div><div class=caption>Drag to rotate · Tap the copper outside the logo</div><div class=hint>Drag bare copper to rotate · Handle clearance is approximate</div><div class=picker><button aria-label="Previous font" onclick="choose(face-1)">←</button><button onclick="showFonts()"><small id=position></small><span id=fontName></span></button><button aria-label="Next font" onclick="choose(face+1)">→</button></div></div><div><h2>Make it theirs.</h2><label>Piece<select onchange="product=this.selectedIndex;go('Engrave')">${names.map((x,k)=>'<option '+(k===i?'selected':'')+'>'+x+' · £'+prices[k]+'</option>').join('')}</select></label><label>Engraving · £8 · up to 22 characters<input maxlength=22 placeholder="Amelia" oninput="preview(this.value)"></label><button class=light id=add onclick="add(true)">Add to basket · £${prices[i]+8}</button></div>`}
+if(to==='Story'||to==='More'){let [tag,title,copy]=to==='Story'?story[step]:['KOPPER',...info[step]];html=`<small>${tag}</small><h2>${title}</h2><p>${copy}</p>`+(to==='Story'?'<p class=note>The Great Orme inspired the design. The copper comes from elsewhere.</p>':'<div class=row>'+['Care','Craft','Gifting','About'].map((x,k)=>btn(x,"step="+k+";go('More')",k===step?'active':'')).join('')+'</div>')+(to==='Story'?arrows(step,4):'')}
+if(to==='Basket'){html='<h2>Your basket</h2>'+cart.map((x,k)=>'<div class="item row"><span>'+x.name+' · £'+x.price+' <b></b></span>'+btn('Remove',"cart.splice("+k+",1);go('Basket')")+'</div>').join('')+'<p>'+(cart.length?'Total £'+cart.reduce((a,x)=>a+x.price,0):'Your basket is empty.')+'</p>'+link('Continue shopping','Shop','light')+'<p class=note>Concept only · Checkout is unavailable.</p>'}
+main.innerHTML='<section id="'+to+'" class="'+cls+'">'+html+'</section>';main.scrollTop=0;
+if(to==='Engrave'){main.querySelector('input').value=draft;try{mug=initMug()}catch(error){console.warn(error);document.querySelector('#plate').innerHTML=`<svg viewBox="126 119 338 218" role="img" aria-label="Engraving preview on the copper mug" xmlns="http://www.w3.org/2000/svg"><image href="${pics[1]}" width="560" height="422.4"/><defs><path id="rim" d="M173 184 Q263 203 353 184"/></defs><text id="curve" text-anchor="middle"><textPath id="lettering" href="#rim" startOffset="50%"></textPath></text></svg>`;document.querySelector('.caption').textContent='Photo preview · 3D unavailable on this device'}choose(face)}
+main.querySelectorAll('.item b').forEach((el,k)=>{const x=cart[k];if(x.text){el.textContent=x.text;el.style.font='22px F'+x.face;el.after(' · '+fonts[x.face]+' · '+Math.round(x.angle*360)%360+'° / '+Math.round(x.level*100)+'% up · '+Math.round(x.engravingScale*100)+'% scale · '+Math.round(Math.atan2(Math.sin(x.tilt),Math.cos(x.tilt))*180/Math.PI)+'° tilt')}});
+main.querySelectorAll('.bar button').forEach((el,k)=>el.setAttribute('aria-label',k?'Next':'Previous'))
+}
+go('Home')
+</script><script src="coast.js"></script></html>
