@@ -7,11 +7,12 @@
 <div class=track><div id=train role=group aria-label="Website categories"></div></div>
 </div>
 <section id="shopsPanel" hidden aria-labelledby="shopsTitle">
-<div class="shopIntro"><h1 id="shopsTitle">One studio.<br><em>Three shops.</em></h1><p>Explore the workwear range, browse a dental catalogue or try engraving a copper mug in 3D.</p></div>
+<div class="shopIntro"><h1 id="shopsTitle">One studio.<br><em>Four shops.</em></h1><p>Explore the workwear range, browse a dental catalogue, engrave a copper mug or pick a fruit ice bar.</p></div>
 <div class="shopsGrid">
 <article class="wear"><img loading="lazy" src="/assets/apparel/crew/joiner-trousers.webp" alt=""><div><small>01　Workwear</small><h2>NOSMO Work Apparel</h2><a href="/assets/apparel/crew/">Explore shop ↗</a></div></article>
 <article class="dental"><img loading="lazy" src="shop-lab.webp" alt=""><div><small>02　Dental supplies · Preview</small><h2>Denta Base</h2><a href="https://dentabase.shop/" aria-label="Denta Base UK preview">UK ↗</a><a href="https://dentabase.pl/" aria-label="Denta Base Poland preview">Polska ↗</a></div></article>
 <article class="mug"><img loading="lazy" src="kopper/ba906acc8bad.jpg" alt=""><div><small>03　Copperware · Concept</small><h2>KOPPER</h2><a href="kopper/">Try 3D engraving ↗</a></div></article>
+<article class="nice" style="background:#ee2554"><img loading="lazy" src="nice/493.webp" alt=""><div><small>04　Frozen treats · Concept</small><h2>NICE Fruit Ice Bar</h2><a href="nice/">Choose a flavour ↗</a></div></article>
 </div></section>
 <section id="appsPanel" hidden><div class="shopIntro"><h1>One studio.<br><em>Apps in action.</em></h1><p>Pick an app and try the controls below the screenshot. All 16 previews use sample data.</p></div><div id="appLinks"></div><div id="appGrid"></div></section><div class=caption><button onclick="location.href='https://nosmo.tech/'">← NOSMO</button> <a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></div></main></div>
 <style>
@@ -26,7 +27,7 @@
 .shopIntro{display:flex;align-items:end;justify-content:space-between;margin:3vw 0 2.4vw;gap:4vw}
 .shopIntro h1{font-size:clamp(40px,5.7vw,99px)}
 .shopIntro p{max-width:28ch;font:clamp(16px,1.3vw,22px)/1.38 F2}
-.shopsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.shopsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
 .shopsGrid article{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;height:clamp(340px,33vw,565px);padding:clamp(16px,2vw,38px);color:white;background:#191918}
 .shopsGrid img,.shopsGrid article:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .shopsGrid .wear img{object-position:82% 50%}
@@ -81,7 +82,7 @@ dialog .controls strong{font-size:22px}
 @media(max-height:440px){#front>header{position:relative}}
 </style>
 <div id=viewer hidden><iframe title="Website preview"></iframe><div id=bar><button onclick="closePage()">← Back</button><span id=caption></span><button aria-label=Previous onclick="step(-1)">←</button><button aria-label=Next onclick="step(1)">→</button></div></div>
-<script src=designs.js?v=precision42></script><script>
+<script src=designs.js?v=aurel43></script><script>
 let pos=0,offset=0,opened=false
 for(const g of groups){
  let b=document.createElement('button'),start=offset
