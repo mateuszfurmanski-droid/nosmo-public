@@ -183,7 +183,6 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
  #selection .shop-icon svg{width:60%;height:60%}
 }
 
-#browse-menu #shop-personalised {display:flex!important}
 #nosmo-showroom {display:block;width:100%;border:0;background:#121411;overflow-anchor:none}
 #nosmo-showroom:not([height]) {aspect-ratio:16/9;height:auto}
 #nosmo-showroom[hidden],#shop-cart-count[hidden]{display:none}
@@ -259,6 +258,7 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
               <button type="button" data-range="Professional" aria-pressed="false">Professional</button>
               <button type="button" data-range="Quantum" aria-pressed="false">Quantum</button>
               <a class="shop-menu-wide" href="./uneek.html">Mandatory Uneek — full 115 range</a>
+              <a class="shop-menu-wide" href="./btc-workwear.html">Workwear range — 986 styles</a>
               <a class="shop-menu-wide" href="./pencarrie.html">Slim / Fit / Daddy essentials: Gildan, Fruit of the Loom &amp; AWDis</a>
             </div>
           </details>
@@ -284,8 +284,8 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
             <button type="button" data-range="Trades" aria-pressed="false">Trade packs &amp; enquiries</button></div>
           </details>
           <a class="shop-menu-row" href="./multibrand.html?rev=7b78a0c6&amp;feature=New">New arrivals</a>
-          <a class="shop-menu-row" id="shop-personalised" href="./crew-packs.html">Personalised</a>
-
+          <a class="shop-menu-row" href="./designer/">Personalised</a>
+          <a class="shop-menu-row" href="./designs.html">Design archive</a>
           <details name="shop-browse-section">
             <summary class="shop-menu-row">For businesses</summary>
             <div class="shop-menu-options">
@@ -373,7 +373,7 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
  <textarea id="stock-email-text" rows="8" readonly></textarea>
  <p id="stock-copy-status" role="status"></p>
 </div></form></section>
-<section id="complete" hidden><h2 id="done" tabindex="-1">Quote request received</h2><p>Your reference is</p><p class="ref" id="ref"></p><p class="sub">NOSMO will use the contact details you supplied to follow up.</p><div class="actions"><button class="ghost" type="button" id="another">Start another request</button></div></section><noscript>Enable JavaScript to select garments and submit your quote.</noscript><p class="company" style="margin:40px 0 -24px;font-size:11px;line-height:1.5;color:var(--mute)">NOSMO Technology Limited · Registered in England and Wales, company no. 16963588 · Registered office: Flat 3, 45 Longwood Gate, Huddersfield HD3 4UP · hello@nosmo.tech</p><footer class="site-footer"><img src="./brand/nosmo-wordmark.svg" alt="NOSMO"><nav aria-label="Store links"><a href="./crew-packs.html">Crew packs</a><a href="https://nosmo-technology-limited-shop.fourthwall.com/en-gbp/pages/returns-faq">Returns &amp; FAQ</a><a href="mailto:hello@nosmo.tech">Contact</a><a href="./privacy.html">Privacy</a></nav></footer>
+<section id="complete" hidden><h2 id="done" tabindex="-1">Quote request received</h2><p>Your reference is</p><p class="ref" id="ref"></p><p class="sub">NOSMO will use the contact details you supplied to follow up.</p><div class="actions"><button class="ghost" type="button" id="another">Start another request</button></div></section><noscript>Enable JavaScript to select garments and submit your quote.</noscript><p class="company" style="margin:40px 0 -24px;font-size:11px;line-height:1.5;color:var(--mute)">NOSMO Technology Limited · Registered in England and Wales, company no. 16963588 · Registered office: Flat 3, 45 Longwood Gate, Huddersfield HD3 4UP · hello@nosmo.tech</p><footer class="site-footer"><img src="./brand/nosmo-wordmark.svg" alt="NOSMO"><nav aria-label="Store links"><a href="./crew-packs.html">Crew packs</a><a href="https://nosmo-technology-limited-shop.fourthwall.com/en-gbp/pages/returns-faq">Returns &amp; FAQ</a><a href="mailto:hello@nosmo.tech">Contact</a><a href="./privacy.html">Privacy</a><a href="https://nosmo-apparel-catalog.mateusz-furmanski.chatgpt.site/gallery.html" aria-label="Admin · Catalogue">Admin</a></nav></footer>
 </main><div id="cut-corner" hidden role="status" aria-label="Selected cut"></div>
 <template id="product-gallery-template">
  <div class="pg-frame">
@@ -495,7 +495,7 @@ const el=(tag,cls,txt)=>{const node=document.createElement(tag);if(cls)node.clas
 import { productViews } from './product-views.js?rev=visual1';
 import {mountProductGallery, showProductSources} from './product-gallery.js?rev=gallery4';
 import { mountCatalogueEntries } from './catalogue-entries.js?rev=traits1';
-import { mountShopSearch } from './shop-search.js?rev=search-grid1';
+import { mountShopSearch } from './shop-search.js?rev=hidden-quote1';
 const publishedCatalogue = mountCatalogueEntries({
   section: $('catalogue-entries'),
   grid: $('catalogue-entry-grid'),
@@ -1346,4 +1346,4 @@ $('request').onsubmit=async event=>{event.preventDefault();if(busy||!selected.si
  }));const body=JSON.stringify({...fields,items});if(lastBody!==body){pendingKey=crypto.randomUUID();lastBody=body}busy=true;$('send').disabled=true;$('back').disabled=true;$('send').textContent='Sending…';$('status').textContent='';
  try{const endpoint=['nosmotechnology.co.uk','www.nosmotechnology.co.uk','nosmo.tech','nosmo-technology-limited-shop.fourthwall.com'].includes(location.hostname)?'https://nosmo-crew-quotes.mateusz-furmanski.chatgpt.site/api/crew-requests':'/api/crew-requests';const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,items,id:pendingKey}),signal:AbortSignal.timeout(25000)});const result=await res.json();if(res.status===409 && result.error?.startsWith('Prices have changed')){ $('status').textContent=result.error; return; }if(!res.ok||!result.reference)throw Error(result.error||'Please try again.');$('ref').textContent=result.reference;step('complete','done')}catch(e){$('status').textContent='We could not confirm receipt. Your selection is still here. Try again, or press Copy for email and send it to hello@nosmo.tech.'}finally{busy=false;$('send').disabled=false;$('back').disabled=false;$('send').textContent='Send quote request'}};
 $('another').onclick=()=>{for(const id of [...selected.keys()]){if(trouserById.has(id))selected.delete(id);else activate(id,false)}trousersUI.updateCards();update();$('request').reset();pendingKey='';lastBody='';chooseRange(false);step('selection','choose')};
-</script><script src="./line-range.js?v=3" defer></script><script src="./fit-buttons.js?v=people2" defer></script></body></html>
+</script><script src="./line-range.js?v=3" defer></script><script src="./fit-buttons.js?v=people2" defer></script><style>#supplier-preview,#business-range,#trade-browser,#supplier-product{display:none!important}</style><!-- Keep hidden sections mounted for subsequent collection changes. --></body></html>
