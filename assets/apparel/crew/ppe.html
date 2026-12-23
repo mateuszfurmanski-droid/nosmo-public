@@ -33,6 +33,7 @@ select,input{width:100%;margin-top:5px;padding:10px;border:1px solid #62685b;bor
 .order:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .note{color:var(--mute);font-size:14px;line-height:1.55;margin-top:28px;max-width:760px}
 .back{display:inline-block;margin-bottom:20px;font-weight:700}
+.card{scroll-margin-top:16px}.card:target{outline:2px solid #deff22;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -55,40 +56,45 @@ select,input{width:100%;margin-top:5px;padding:10px;border:1px solid #62685b;bor
 </main>
 <script>
 const products = [
-  {line:'Mandatory', group:'helmets', sku:'PS57', name:'Portwest Expertbase Wheel Safety Helmet', price:12.99,
+  {line:'Mandatory', group:'helmets', sku:'PS57', name:'Portwest Expertbase Wheel Safety Helmet', price:15.53,
    img:'https://assets.myworkwear.co.uk/products/5414/PS57WHR-thumbnail.webp',
    desc:'Wheel-ratchet adjustment 55–62 cm, 4-point textile harness, soft sweatband. One size.',
    colours:['White','Yellow']},
   {line:'Mandatory', group:'helmets', sku:'PS55', name:'Portwest Endurance Helmet', price:15.99,
    img:'https://assets.myworkwear.co.uk/products/5413/PS55BKR-thumbnail.webp',
-   desc:'Vented ABS shell, 6-point textile harness, wheel ratchet and 4-point chin strap included. One size.',
-   colours:['Black','White','Yellow','Orange','Royal Blue','Green']},
-  {line:'Mandatory', group:'helmets', sku:'PS53', name:'Portwest Height Endurance Helmet', price:22.99,
+   desc:'Vented ABS shell, 6-point textile harness, wheel ratchet and 4-point chin strap included. One size. Choose from 6 colours: Black, White, Yellow, Orange, Royal Blue or Green.',
+   colours:['Black','White','Yellow','Orange','Royal Blue','Green'],
+   colourImgs:{'Black':'https://assets.myworkwear.co.uk/products/5413/PS55BKR-thumbnail.webp','White':'https://assets.myworkwear.co.uk/products/5413/PS55WHR-thumbnail.webp','Yellow':'https://assets.myworkwear.co.uk/products/5413/PS55YER-thumbnail.webp','Orange':'https://assets.myworkwear.co.uk/products/5413/PS55ORR-thumbnail.webp','Royal Blue':'https://assets.myworkwear.co.uk/products/5413/PS55RBR-thumbnail.webp','Green':'https://assets.myworkwear.co.uk/products/5413/PS55GNR-thumbnail.webp'}},
+  {line:'Mandatory', group:'helmets', sku:'PS53', name:'Portwest Height Endurance Helmet', price:29.21,
    img:'https://assets.myworkwear.co.uk/products/5411/PS53BKR-thumbnail.webp',
    desc:'Peakless shell for work at height, unvented ABS, 6-point harness, wheel ratchet 52–63 cm, chin strap included. One size.',
    colours:['Black','White','Yellow','Orange','Red','Royal Blue']},
-  {line:'Mandatory', group:'eyewear', sku:'PW35', name:'Portwest Safeguard Safety Glasses', price:3.99,
+  {line:'Mandatory', group:'eyewear', hidden:true, sku:'PW35', name:'Portwest Safeguard Safety Glasses', price:3.99,
    img:'https://assets.myworkwear.co.uk/products/5509/PW35CLR-thumbnail.webp',
    desc:'Clear polycarbonate lens, nylon frame, adjustable temples and arm length. One size.',
    colours:['Clear']},
-  {line:'Mandatory', group:'eyewear', sku:'PW21', name:'Portwest Indirect Vent Goggles', price:2.99,
+  {line:'Mandatory', group:'eyewear', hidden:true, sku:'PW21', name:'Portwest Indirect Vent Goggles', price:2.99,
    img:'https://assets.myworkwear.co.uk/products/5444/PW21CLR-thumbnail.webp',
    desc:'Flexible PVC frame, indirect ventilation, adjustable headband. Fits over most prescription glasses. One size.',
    colours:['Clear']},
-  {line:'Mandatory', group:'eyewear', sku:'PS20', name:'Portwest Dynamic Plus KN Safety Glasses', price:7.99,
+  {line:'Mandatory', group:'eyewear', hidden:true, sku:'PS20', name:'Portwest Dynamic Plus KN Safety Glasses', price:7.99,
    img:'https://assets.myworkwear.co.uk/products/5384/PS20CLR-thumbnail.webp',
    desc:'Wrap-around lens with anti-scratch (K) and anti-fog (N) coatings, metal-free frame. One size.',
    colours:['Clear','Smoke']},
-  {line:'Mandatory', group:'respirators', sku:'P351', name:'Portwest FFP3 Valved Dolomite Fold Flat Respirator — pack of 20', price:26.99,
+  {line:'Mandatory', group:'eyewear', sku:'PW33', name:'Portwest Clear Safety Glasses', price:4.99,
+   img:'https://d11ak7fd9ypfb7.cloudfront.net/styles1100px/PW33CLR.jpg',
+   desc:'Clear safety glasses for everyday eye protection. One size.',
+   colours:['Clear']},
+  {line:'Mandatory', group:'respirators', hidden:true, sku:'P351', name:'Portwest FFP3 Valved Dolomite Fold Flat Respirator — pack of 20', price:26.99,
    img:'https://assets.myworkwear.co.uk/products/5292/P351WHR-thumbnail.webp',
    desc:'FFP3 valved fold-flat respirators, individually wrapped, pack of 20. One size.',
    colours:['White']}
 ];
 const money = n => '£' + n.toFixed(2);
-for (const p of products) {
+for (const p of products.filter(x=>!x.hidden)) {
   const card = document.createElement('article');
   card.className = 'card';
-  card.dataset.sku = p.sku;
+  card.id = 'sku-' + p.sku; card.dataset.sku = p.sku;
   card.dataset.line = 'mandatory';
   const img = document.createElement('img');
   img.src = p.img; img.alt = p.name; img.loading = 'lazy'; img.decoding = 'async';
@@ -125,12 +131,13 @@ for (const p of products) {
     order.href = 'mailto:hello@nosmo.tech?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(text);
   };
-  colour.addEventListener('change', update);
+  colour.addEventListener('change', () => { if (p.colourImgs && p.colourImgs[colour.value]) img.src = p.colourImgs[colour.value]; update(); });
   qty.addEventListener('input', update);
   update();
   card.append(img, body);
   document.getElementById(p.group).append(card);
 }
+if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
 </script>
 <script src="./fit-buttons.js?v=hivis1"></script>
 </body>
