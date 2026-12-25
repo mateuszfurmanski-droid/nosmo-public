@@ -1,20 +1,21 @@
 .appsBar{display:flex;justify-content:space-between;align-items:center;font:500 16px F2}
 .appsBar a{border-bottom:1px solid;padding:10px 0 3px}
 .appsBar button{font-size:24px;min-width:48px;min-height:48px;padding:0}
-/* Same idea as the Websites train: equal wagons, no gaps, thin joints, a wet-track reflection. */
-#appTrain{--h:min(56svh,96vw,620px);display:flex;margin:8px -4.3vw 0;padding:0 4.3vw 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 4.3vw;scrollbar-width:thin}
-#appTrain a{flex:none;width:calc(var(--h)*.545);scroll-snap-align:start;padding:0;position:relative}
-#appTrain .pic{height:var(--h);overflow:hidden}
-#appTrain .pic{position:relative}
-#appTrain .skin{position:absolute;left:0;top:0;clip-path:inset(0 0 0 100%)}
-#appTrain .wipe{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff}
-#appTrain .wipe:after{content:"";position:absolute;top:50%;left:50%;width:14px;height:34px;margin:-17px 0 0 -7px;background:#fff}
-#appTrain .wipe[hidden]{display:none}
-#appTrain img{display:block;max-width:none;height:auto}
-#appTrain a:not(:last-child):before{content:"";position:absolute;z-index:1;top:0;right:0;width:1px;height:var(--h);background:#fff6}
-#appTrain .mirror{height:calc(var(--h)*.2);overflow:hidden;border-top:2px solid #171818;-webkit-mask:linear-gradient(#000a,transparent);mask:linear-gradient(#000a,transparent)}
-#appTrain .mirror .pic{transform:scaleY(-1)}
-#appTrain span{display:block;padding:4px 6px 0 0;font:14px/1.3 F2;letter-spacing:0;color:#171818}
-#appTrain span i{width:44px;height:20px;margin:0 0 6px}
-@media(min-width:761px){#appTrain{--h:max(260px,min(56svh,96vw,620px,(100svh - 400px)*.8))}}
-@media(prefers-reduced-motion:no-preference){#appTrain{scroll-behavior:smooth}#appTrain a{animation:arrive 1.5s cubic-bezier(.12,.75,.2,1) backwards}@keyframes arrive{from{transform:translateX(100vw)}}}
+/* The bridge picture is 1983 by 556. It fills the width on a computer and is swiped on a phone. */
+#appBridge{--h:min(56svh,96vw,620px);margin:8px -4.3vw 0;padding:0 0 10px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+#bridgeDeck{position:relative;display:grid;grid-template-columns:repeat(12,1fr);width:calc(var(--h)*1983/556)}
+#bridgeDeck img{position:absolute;left:0;top:0;width:100%;height:var(--h)}
+#bridgeDeck a{position:relative;min-width:0;padding:var(--h) 0 0}
+#bridgeDeck a:hover,#bridgeDeck a:active{background:linear-gradient(#fff3,#fff3) 0 0/100% var(--h) no-repeat}
+#bridgeDeck span{display:block;padding:10px 4px 0 6px;font:14px/1.25 F2;letter-spacing:0;color:#171818}
+#bridgeDeck span i{width:44px;height:20px;margin:0 0 6px}
+@media(min-width:761px){#appBridge{--h:calc(100vw*556/1983)}}
+/* One app on the whole screen, swiped like the Websites viewer. */
+#appView:not([hidden]){position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#111;color:#fff;z-index:10}
+#appReel{display:flex;min-width:0;overflow-x:auto;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+#appReel::-webkit-scrollbar{display:none}
+#appReel img{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
+#appBar{display:flex;align-items:center;gap:4px;padding:0 3vw env(safe-area-inset-bottom);font:14px Arial}
+#appBar button,#appBar a{display:grid;place-items:center;color:#fff;min-width:44px;min-height:50px;font:16px Arial}
+#appBar span{flex:1;text-align:center}
+@media(prefers-reduced-motion:no-preference){#appBridge,#appView:not([hidden]){animation:open .35s ease-out}@keyframes open{from{opacity:0}}}

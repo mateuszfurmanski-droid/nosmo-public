@@ -1,0 +1,4 @@
+/* The three fonts the Studio shell uses, taken from faces.css. The designs still use faces.css. Licences: fonts/OFL.txt */
+@font-face{font-family:F2;src:url(fonts/F2.woff) format("woff");font-display:swap}
+@font-face{font-family:F3;src:url(fonts/F3.woff) format("woff");font-display:swap}
+@font-face{font-family:F5;src:url(fonts/F5.woff) format("woff");font-display:swap}

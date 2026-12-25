@@ -1,6 +1,12 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOSMO Studio — Web design</title>
-<link rel=stylesheet href=faces.css><link rel=stylesheet href=brand.css><link rel=stylesheet href=workshop.css>
-<link rel=stylesheet href=rail.css?v=44><link rel=stylesheet href=apps.css?v=63><link rel=stylesheet href=offer.css><body>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOSMO Studio — Websites from £50 + £20/month</title>
+<meta name=description content="Websites for small businesses from £50 + £20/month. Pick a design, tell us what to change and we put it online with your brand.">
+<link rel=canonical href="https://nosmotechnology.co.uk/studio/"><link rel=icon href=icon.svg type="image/svg+xml"><link rel=apple-touch-icon href=icon-180.png><meta name=theme-color content="#fafaf8">
+<meta property="og:type" content="website"><meta property="og:site_name" content="NOSMO Studio"><meta property="og:url" content="https://nosmotechnology.co.uk/studio/">
+<meta property="og:title" content="Your business online from £50 + £20/month"><meta property="og:description" content="Websites for small businesses from £50 + £20/month. Pick a design, tell us what to change and we put it online with your brand.">
+<meta property="og:image" content="https://nosmotechnology.co.uk/studio/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NOSMO Studio. Your business. Your identity. Websites from £50 + £20/month.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel=preload href="fonts/F2.woff" as=font type="font/woff" crossorigin><link rel=stylesheet href=fonts.css><link rel=stylesheet href=brand.css><link rel=stylesheet href=workshop.css>
+<link rel=stylesheet href=rail.css?v=44><link rel=stylesheet href=apps.css?v=64><link rel=stylesheet href=offer.css?v=2><body>
 <div id=front>
 <header><a class=mark href="https://nosmotechnology.co.uk/" aria-label="NOSMO home"><i></i><span>Studio</span></a><nav id="portfolio" aria-label="Portfolio"><a href="#websites" aria-current="page">Websites</a><a href="#shops">Shops</a><a href="#apps">Apps</a><a href="#prices">Prices</a></nav><button class=black onclick="location.href='mailto:hello@nosmo.tech'">Get in touch ↗</button></header>
 <main><div id="websitesPanel"><div id=intro><h1>One studio.<br><em>Eleven categories.</em></h1><div><p>Choose a section of the train.<br>Swipe to explore the designs.</p><button class=line onclick="location.hash='#prices'">From £50 + £20/month ↗</button></div></div>
@@ -14,9 +20,9 @@
 <article class="mug"><img loading="lazy" src="kopper/ba906acc8bad.jpg" alt=""><div><small>03　Copperware · Concept</small><h2>KOPPER</h2><a href="kopper/">Try 3D engraving ↗</a></div></article>
 <article class="nice" style="background:#ee2554"><img loading="lazy" src="nice/493.webp" alt=""><div><small>04　Frozen treats · Concept</small><h2>NICE Fruit Ice Bar</h2><a href="nice/">Choose a flavour ↗</a></div></article>
 </div></section>
-<section id="appsPanel" hidden aria-labelledby="appsTitle"><div class="shopIntro"><h1 id="appsTitle">One studio.<br><em>Apps in action.</em></h1><p>Swipe along the train. Tap an app to try it on the Apps page.</p></div>
-<div class="appsBar"><a href="/software.html">All apps ↗</a><div><button id="appsBack" aria-label="Previous apps">←</button><button id="appsNext" aria-label="Next apps">→</button></div></div>
-<div id="appTrain"></div></section><section id="pricesPanel" hidden aria-labelledby="pricesTitle">
+<section id="appsPanel" hidden aria-labelledby="appsTitle"><div class="shopIntro"><h1 id="appsTitle">One studio.<br><em>Apps in action.</em></h1><p>Tap any part of the bridge to open an app, then swipe to the next.</p></div>
+<div class="appsBar"><a id="allApps" href="/software.html">All apps ↗</a><div><button id="appsBack" aria-label="Previous apps">←</button><button id="appsNext" aria-label="Next apps">→</button></div></div>
+<div id="appBridge"><div id="bridgeDeck"><img src="previews/bridge.webp?v=64" width="1983" height="556" loading="lazy" alt="One bridge built in twelve materials"></div></div><div id="appView" hidden role="dialog" aria-modal="true" aria-labelledby="appTitle"><div id="appReel" tabindex="0" aria-label="App screens"></div><div id="appBar"><button id="appBack">← Back</button><span id="appTitle" aria-live="polite"></span><a id="appTry">Try it ↗</a><button id="appPrev" aria-label="Previous app">←</button><button id="appNext" aria-label="Next app">→</button></div></div></section><section id="pricesPanel" hidden aria-labelledby="pricesTitle">
 <div class="shopIntro"><h1 id="pricesTitle">Your business.<br><em>Your identity.</em></h1>
 <p>Pick a design from our portfolio, choose a package and tell us what to change.</p></div>
 <div class="plans" id="plans"></div>
@@ -79,7 +85,7 @@
 @media(max-height:440px){#front>header{position:relative}}
 </style>
 <div id=viewer hidden><iframe title="Website preview"></iframe><div id=bar><button onclick="closePage()">← Back</button><span id=caption></span><button class=choose onclick="chooseDesign()">Choose design</button><button id=phoneToggle aria-pressed=false onclick="this.setAttribute('aria-pressed',viewer.classList.toggle('phone'))">Phone view</button><button aria-label=Previous onclick="step(-1)">←</button><button aria-label=Next onclick="step(1)">→</button></div></div>
-<script src=designs.js?v=aurel43></script><script>
+<script src=designs.js?v=translate44></script><script>
 let pos=0,offset=0,opened=false
 for(const g of groups){
  let b=document.createElement('button'),start=offset
@@ -110,4 +116,4 @@ document.getElementById('portfolio').onclick=e=>{
  e.preventDefault();history.replaceState(null,'',a.hash);render();window.scrollTo(0,0)
 }
 onkeydown=keys;onpopstate=render;onhashchange=render;render()
-</script><script src=apps.js?v=63></script><script src=offer.js></script>
+</script><script src=apps.js?v=64></script><script src=offer.js></script>
