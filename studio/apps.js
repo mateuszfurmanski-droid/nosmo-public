@@ -43,7 +43,7 @@ const train=document.getElementById('appTrain')
 for(const [key,name,tint,W,H,{x=0,y=0,w=Math.min(1,shape*H*(1-y)/W),bg='',own}={}] of apps){
  const a=document.createElement('a'),pic=document.createElement('div'),mirror=document.createElement('div'),img=new Image(W,H),label=document.createElement('span'),logo=document.createElement('i')
  a.href='/software.html#'+key;a.draggable=img.draggable=false
- img.loading='lazy';img.alt='';img.src=(own?'previews/':'/previews/')+key+'.webp?v=61'
+ img.loading='lazy';img.alt='';img.src=(own?'previews/':'/previews/')+key+'.webp?v=62'
  img.style.cssText=`width:${100/w}%;margin:${-100*y*H/(w*W)}% 0 0 ${-100*x/w}%`
  pic.className='pic';pic.style.background=bg;pic.append(img)
  mirror.className='mirror';mirror.append(pic.cloneNode(true))

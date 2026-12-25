@@ -82,7 +82,7 @@ const el=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let i=-1,start,opened=false
 data.forEach(([key,title,desc,tint],index)=>{
  const b=document.createElement('button')
- b.innerHTML='<span class="frame" style="--t:'+tint+'"><img loading="lazy" alt="" src="/studio/previews/'+key+'.webp?v=61"></span><b>'+title+'</b><small>'+desc+'</small>'
+ b.innerHTML='<span class="frame" style="--t:'+tint+'"><img loading="lazy" alt="" src="/studio/previews/'+key+'.webp?v=62"></span><b>'+title+'</b><small>'+desc+'</small>'
  b.onclick=()=>{opened=true;history.pushState(null,'',prefix+key);show()}
  ;(el('appGrid') || el('apps')).append(b)
 })
@@ -93,7 +93,7 @@ function show(){
  if(i<0){dialog.close();return}
  const [key,title,desc,,demo]=data[i]
  el('name').textContent=title
- el('screen').src='/studio/previews/'+key+'.webp?v=61'
+ el('screen').src='/studio/previews/'+key+'.webp?v=62'
  el('screen').alt=title+' — '+desc
  drawExample(key);el('kind').textContent='Interactive preview · '+(i+1)+' / '+data.length
  if(!dialog.open)dialog.showModal()
