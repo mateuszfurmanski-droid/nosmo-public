@@ -24,7 +24,16 @@ morphskin:['Pick a surface',[['DragonScale','Hard scales on a flexible membrane'
 infocard:['Set a sample status',[['Available','Demo Account · Available'],['Busy','Demo Account · Busy'],['Unavailable','Demo Account · Unavailable']]],
 marketing:['Pick a tool',[['Script','Prepares a short ad script'],['Daily pack','Prepares posts for one day'],['30-day plan','Plans a month of content']]],
 calls:['Translate a sample call',[['English','Can you come tomorrow at nine?'],['Polski','Czy możesz przyjść jutro o dziewiątej?'],['Reply','Yes, I will be there.']]],
-denta:['Try a sample order',[['Photo','Take a photo of a product or label'],['Voice','Say what you need'],['Repeat','Order your usual items again']]]
+denta:['Try a sample order',[['Photo','Take a photo of a product or label'],['Voice','Say what you need'],['Repeat','Order your usual items again']]],
+crew:['Pick a garment',[['T-shirt','T-shirt · Your logo on the chest'],['Hi-vis','Hi-vis · Reflective tape'],['Hoodie','Hoodie · Print or embroidery']]],
+workshop:['Choose a technique',[['Embroidery','Thread stitched into the garment'],['DTF','Printed film pressed onto the garment'],['All-over print','Print covers the whole garment']]],
+photo:['Try a tool',[['Before','Original sample photo'],['Portrait retouch','AI edits need a private test pass'],['Save JPG','Download the finished photo']]],
+ride:['Follow a sample trip',[['On board','612 · 8 stops to go'],['Next stop','612 · 7 stops to go'],['Arriving','612 · Get off at the next stop']]],
+reception:['Open a sample enquiry',[['Boiler','Boiler not heating · New'],['Bathroom','Bathroom quote · Visit booked'],['Tap','Leaking tap · Answered']]],
+packcheck:['Check a sample order',[['Products','8 of 8 items confirmed'],['Cartons','3 of 3 cartons closed'],['Mismatch','1 item belongs to another store']]],
+shelving:['Set a bay status',[['To install','Bay 03 · To install'],['In progress','Bay 03 · In progress'],['Complete','Bay 03 · Complete']]],
+system:['Open a section',[['Sign in','5 people signed in today'],['Documents','1 document out of date'],['People','3 people on site now']]],
+flights:['Pick a trip type',[['Return','Outbound and return flights'],['One way','A single flight'],['Shared trip','Two airports, one destination']]]
 }
 function drawExample(key){
  const [question,options]=examples[key],list=el('choices'),out=el('outcome')
@@ -36,35 +45,44 @@ function drawExample(key){
  })
 }
 const data=[
-['travel','Spotkajmy się','Trips for two','#b34a48'],
 ['sos','SOS','Emergency help','#c9302c'],
-['fire','Fire Inspection','Fire door register','#b5404a'],
-['anatomia-live','Anatomia Live','Offline 3D muscles','#a8452f'],
-['site','Site Mode','Shift workspace','#b98a1c'],
-['nexus','Nexus Explorer','Project connections','#b9741c'],
-['capture','3D Capture','3D scans on your phone','#b08a3c'],
-['control','Control Centre','Service status','#638821'],
-['fleet','Fleet GPS','Van tracking','#7a9a1c'],
-['morphskin','MorphSkin','Shape-changing surfaces','#6f9a2e'],
-['sms','SMS Translate','Message translations','#48843c'],
-['agency','Agency','Recruitment workspace','#2f8a68'],
-['infocard','InfoCard','People and availability','#2a88ad'],
+['photo','Photo AI','Photo editor','#8d4fa8'],
 ['marketing','Marketing AI','Campaign tools','#8a4fb8'],
 ['translate','Translate','Two-way conversation','#7a5fc4'],
 ['electrical','Electrical Commissioning','Block view','#2c4f8f'],
+['ride','Ride','Bus stops on a map','#2f6fd0'],
+['fire','Fire Inspection','Fire door register','#b5404a'],
+['site','Site Mode','Shift workspace','#b98a1c'],
+['infocard','InfoCard','People and availability','#2a88ad'],
+['agency','Agency','Recruitment workspace','#2f8a68'],
+['sms','SMS Translate','Message translations','#48843c'],
+['control','Control Centre','Service status','#638821'],
+['morphskin','MorphSkin','Shape-changing surfaces','#6f9a2e'],
+['capture','3D Capture','3D scans on your phone','#b08a3c'],
+['nexus','Nexus Explorer','Project connections','#b9741c'],
+['anatomia-live','Anatomia Live','Offline 3D muscles','#a8452f'],
+['workshop','Workshop','Printing and embroidery demo','#7f9420'],
+['crew','Crew Builder','Workwear for your team','#8a9c18'],
+['fleet','Fleet GPS','Van tracking','#7a9a1c'],
+['anatomia','Anatomia','3D muscle explorer','#b5703a'],
+['reception','Reception','Enquiries and visits','#2f7a56'],
+['packcheck','Pack Check','Packing control','#5f8a3a'],
+['shelving','Shelving','Shop fitting plan','#9a7b2c'],
+['system','System','Site overview','#b1863a'],
+['travel','Spotkajmy się','Trips for two','#b34a48'],
+['flights','Flights','Flight search','#8f3f52'],
+['denta','Denta Base','Quick dental orders','#3f8fc9'],
+['doors','WorkSuit Doors','Door details','#1f55cf'],
 ['worker','Worker','Work tools','#3764b1'],
 ['jobs','Job Finder','Jobs and travel','#2456b8'],
-['doors','WorkSuit Doors','Door details','#1f55cf'],
-['calls','Live Calls','Translated calls','#6b5a94'],
-['denta','Denta Base','Quick dental orders','#3f8fc9'],
-['anatomia','Anatomia','3D muscle explorer','#b5703a']]
+['calls','Live Calls','Translated calls','#6b5a94']]
 // Older links to screens that are now part of another app.
 const moved={tools:'worker',documents:'worker',emergency:'sos'}
 const el=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let i=-1,start,opened=false
 data.forEach(([key,title,desc,tint],index)=>{
  const b=document.createElement('button')
- b.innerHTML='<span class="frame" style="--t:'+tint+'"><img loading="lazy" alt="" src="/studio/previews/'+key+'.webp?v=60"></span><b>'+title+'</b><small>'+desc+'</small>'
+ b.innerHTML='<span class="frame" style="--t:'+tint+'"><img loading="lazy" alt="" src="/studio/previews/'+key+'.webp?v=61"></span><b>'+title+'</b><small>'+desc+'</small>'
  b.onclick=()=>{opened=true;history.pushState(null,'',prefix+key);show()}
  ;(el('appGrid') || el('apps')).append(b)
 })
@@ -75,7 +93,7 @@ function show(){
  if(i<0){dialog.close();return}
  const [key,title,desc,,demo]=data[i]
  el('name').textContent=title
- el('screen').src='/studio/previews/'+key+'.webp?v=60'
+ el('screen').src='/studio/previews/'+key+'.webp?v=61'
  el('screen').alt=title+' — '+desc
  drawExample(key);el('kind').textContent='Interactive preview · '+(i+1)+' / '+data.length
  if(!dialog.open)dialog.showModal()
