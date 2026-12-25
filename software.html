@@ -11,7 +11,7 @@ h1{font-size:clamp(34px,5vw,74px);letter-spacing:-.055em;margin:24px 0 28px;line
 #apps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 18px}
 #apps button{text-align:left;min-width:0}
 .frame{display:block;aspect-ratio:1/1.13;background:radial-gradient(ellipse at 50% 100%,var(--t),#16181d);overflow:hidden;border:1px solid #fff1}
-.frame img{display:block;width:80%;margin:11% auto 0;border-radius:6%/3%;border:4px solid #0b0b0c;box-shadow:0 0 0 1px #ffffff45,0 14px 24px #0007;transition:transform .3s}
+.frame img{display:block;width:80%;margin:11% auto 0;border:4px solid #0b0b0c;box-shadow:0 0 0 1px #ffffff45,0 14px 24px #0007;transition:transform .3s}
 @media(hover:hover){button:hover img{transform:translateY(-6%)}}
 b{display:flex;justify-content:space-between;align-items:center;font-size:clamp(17px,1.7vw,24px);letter-spacing:-.04em;margin:13px 0 5px}b:after{content:'↗';color:#94cbed;font-weight:400}
 small{color:#b6bdc6;font-size:14px}footer,details{margin-top:36px;padding:20px 0;border-top:1px solid #ffffff25;font-size:14px;color:#bcc4cf;line-height:1.6}summary{cursor:pointer}details a{text-decoration:underline;display:inline-block;margin:5px 16px 5px 0}
@@ -21,8 +21,8 @@ dialog img{display:block;min-height:0;max-width:100%;flex:1;object-fit:contain;t
 .controls{width:min(550px,100%);flex:none}.controls button{min-height:44px;min-width:44px;font-size:20px}.controls strong{font-size:18px}.controls span{color:#a4c7e1;font-size:14px}
 @media(max-width:820px){#apps{grid-template-columns:repeat(2,1fr);gap:24px 12px}header img{width:55px}nav{gap:13px}header{font-size:13px;height:60px}h1 span{display:block}small{font-size:12px}.frame{aspect-ratio:1/1.4}.frame img{width:90%;border-width:2px}footer{flex-wrap:wrap}b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.frame:has(img:is([src*="translate.webp"],[src*="travel.webp"],[src*="nexus.webp"],[src*="tools.webp"],[src*="site.webp"],[src*="documents.webp"],[src*="sms.webp"],[src*="electrical.webp"])){display:grid;align-items:center}.frame img:is([src*="translate.webp"],[src*="travel.webp"],[src*="nexus.webp"],[src*="tools.webp"],[src*="site.webp"],[src*="documents.webp"],[src*="sms.webp"],[src*="electrical.webp"]){margin:auto;width:97%;border-radius:5px}#apps button{align-self:start}.studio-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 30px}
-.studio-tools a{position:relative;isolation:isolate;overflow:hidden;padding:22px;border:1px solid #ffffff38;border-radius:10px;background:linear-gradient(115deg,#ffffff0e,#0f213399)}
+#apps button{align-self:start}.studio-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 30px}
+.studio-tools a{position:relative;isolation:isolate;overflow:hidden;padding:22px;border:1px solid #ffffff38;background:linear-gradient(115deg,#ffffff0e,#0f213399)}
 .studio-tools a:before{content:'';position:absolute;inset:0;z-index:-1;background:url('/assets/apparel/crew/brand/nosmo-emblem.svg') right center/auto 95% no-repeat;opacity:.14}
 .studio-tools span{font:bold 11px Arial;letter-spacing:.14em;color:#83edff}
 .studio-tools b{margin:10px 0;font-size:24px}
@@ -47,4 +47,4 @@ h2{font-size:clamp(25px,3vw,38px);letter-spacing:-.04em;margin:32px 0 6px}
 <a href="https://play.google.com/apps/internaltest/4701193697058301380">Agency on Google Play</a><a href="https://play.google.com/apps/internaltest/4701159203656055009">Worker on Google Play</a></details></main>
 <footer><a href="/assets/apparel/crew/privacy.html">Privacy</a><a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></footer>
 
-<script src="/app-previews.js?v=1"></script></body></html>
+<script src="/app-previews.js?v=2"></script></body></html>

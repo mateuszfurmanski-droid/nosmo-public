@@ -6,19 +6,25 @@ const examples={
 translate:['Pick a phrase',[['Good morning','Dzień dobry'],['Where is the entrance?','Gdzie jest wejście?'],['Thank you','Dziękuję']]],
 nexus:['Explore linked records',[['Site','Riverside · Block A · 12 doors'],['Door A04','Level 1 · Assigned to Sam'],['Evidence','A04 · 2 photos · Review pending']]],
 travel:['Pick a meeting point',[['York','Leeds 25 min · Manchester 80 min'],['Huddersfield','Leeds 22 min · Manchester 35 min'],['Leeds','Leeds 0 min · Manchester 55 min']]],
-tools:['Open a tool',[['Timesheet','Mon–Thu · 32 hours logged'],['Documents','2 current · 1 to renew'],['Site','Riverside · Gate B · 07:30']]],
 site:['Try a shift',[['Clock in','07:30 · Shift started'],['Start break','12:00 · 4 h 30 min worked'],['Resume','12:30 · Break ended'],['Clock out','16:00 · 8 paid hours · 30 min break']]],
-documents:['Filter files',[['All','Site induction · CSCS card · Timesheet'],['Renew soon','CSCS card · 14 days left'],['Awaiting approval','Friday timesheet · 8 hours']]],
 control:['Inspect a service',[['Uploads','2 queued · 14 complete'],['Sync','Last sync 2 minutes ago'],['Storage','1.2 GB used of 5 GB']]],
 sms:['Translate a sample message',[['English','Meet at gate B at 7:30.'],['Polski','Spotkajmy się przy bramie B o 7:30.'],['Español','Nos vemos en la puerta B a las 7:30.']]],
-emergency:['View a sample incident · No calls',[['Site','Demo site · Block A'],['Access','Gate B · Ground floor'],['Team','Site lead · Alex · On shift']]],
 jobs:['Compare a sample shift',[['Leeds','£22 × 8 h − £6 travel = £170 before tax'],['Bradford','£24 × 8 h − £12 travel = £180 before tax'],['York','£25 × 8 h − £36 travel = £164 before tax']]],
 worker:['Set your availability',[['Available','Available for work · Leeds · Joiner'],['Busy','Busy · Hidden from new matches'],['Off duty','Off duty · Notifications paused']]],
 agency:['Fill a shift · Leeds, Friday',[['Sam','Sam assigned · Joiner · 07:30–16:00'],['Alex','Alex assigned · Joiner · 07:30–16:00'],['Unassign','Open shift · 1 joiner needed']]],
 sos:['Preview an alert · Nothing is sent',[['English','Assistance requested at Gate B.'],['Polski','Potrzebna pomoc przy bramie B.'],['Español','Se necesita ayuda en la puerta B.']]],
 doors:['Update door A04',[['Delivered','A04 · Delivered · Waiting for fitting'],['Fitted','A04 · Fitted · Review pending'],['Snag','A04 · Handle adjustment requested']]],
 electrical:['Select a block',[['Block A','12 circuits · 10 records complete'],['Block B','8 circuits · 3 records complete'],['Overview','13 of 20 records complete · 65%']]],
-fire:['Explore an inspection record',[['Door ID','FD-024 · Stairwell · Level 2'],['Photos','3 attached · 1 missing'],['Follow-up','Closer fault · Reinspection pending']]]
+fire:['Explore an inspection record',[['Door ID','FD-024 · Stairwell · Level 2'],['Photos','3 attached · 1 missing'],['Follow-up','Closer fault · Reinspection pending']]],
+'anatomia-live':['Say a muscle name · Sample',[['Biceps','Biceps brachii · Bends the elbow'],['Deltoid','Deltoideus · Lifts the arm'],['Calf','Gastrocnemius · Points the foot']]],
+anatomia:['Choose a layer',[['Outer','Surface muscles'],['Deep','Muscles under the surface'],['Isolate','One muscle on its own']]],
+capture:['Follow a sample scan',[['New scan','Choose an object and walk around it'],['Photos','24 photos saved on this device'],['Finish','Scan ready to export']]],
+fleet:['Select a sample van',[['Van 01','Leeds · Moving · 28 mph'],['Van 02','Bradford · Parked · 12 min'],['Van 03','Wakefield · Offline since 09:40']]],
+morphskin:['Pick a surface',[['DragonScale','Hard scales on a flexible membrane'],['MorphMembrane','Elastic membrane'],['MorphWing','Wing with bending tips']]],
+infocard:['Set a sample status',[['Available','Demo Account · Available'],['Busy','Demo Account · Busy'],['Unavailable','Demo Account · Unavailable']]],
+marketing:['Pick a tool',[['Script','Prepares a short ad script'],['Daily pack','Prepares posts for one day'],['30-day plan','Plans a month of content']]],
+calls:['Translate a sample call',[['English','Can you come tomorrow at nine?'],['Polski','Czy możesz przyjść jutro o dziewiątej?'],['Reply','Yes, I will be there.']]],
+denta:['Try a sample order',[['Photo','Take a photo of a product or label'],['Voice','Say what you need'],['Repeat','Order your usual items again']]]
 }
 function drawExample(key){
  const [question,options]=examples[key],list=el('choices'),out=el('outcome')
@@ -30,36 +36,46 @@ function drawExample(key){
  })
 }
 const data=[
-['translate','Translate','Two-way conversation','#168380'],
-['nexus','Nexus Explorer','Project connections','#59704f'],
-['travel','Spotkajmy się','Travel planning','#965337'],
-['tools','Worker · Apps','Work tools','#887335'],
-['site','Site Mode','Shift workspace','#326275'],
-['documents','Worker · Documents','Files & timesheets','#3764b1'],
+['travel','Spotkajmy się','Trips for two','#b34a48'],
+['sos','SOS','Emergency help','#c9302c'],
+['fire','Fire Inspection','Fire door register','#b5404a'],
+['anatomia-live','Anatomia Live','Offline 3D muscles','#a8452f'],
+['site','Site Mode','Shift workspace','#b98a1c'],
+['nexus','Nexus Explorer','Project connections','#b9741c'],
+['capture','3D Capture','3D scans on your phone','#b08a3c'],
 ['control','Control Centre','Service status','#638821'],
+['fleet','Fleet GPS','Van tracking','#7a9a1c'],
+['morphskin','MorphSkin','Shape-changing surfaces','#6f9a2e'],
 ['sms','SMS Translate','Message translations','#48843c'],
-['emergency','Emergency Mode','Scene safety','#aa392c'],
-['jobs','NOSMO Job Finder','Bradford · Sample results','#305a9a',1],
-['worker','Worker','Profile & availability','#66802c'],
-['agency','Agency','Weekly rota','#3764b1',1],
-['sos','NOSMO SOS','Emergency dashboard','#913335'],
-['doors','WorkSuit Doors','Catania · Door details','#247b94',1],
-['electrical','Electrical Commissioning','Block view · Demo','#34795e',1],
-['fire','Fire Register','Door inspections','#624a96',1]]
+['agency','Agency','Recruitment workspace','#2f8a68'],
+['infocard','InfoCard','People and availability','#2a88ad'],
+['marketing','Marketing AI','Campaign tools','#8a4fb8'],
+['translate','Translate','Two-way conversation','#7a5fc4'],
+['electrical','Electrical Commissioning','Block view','#2c4f8f'],
+['worker','Worker','Work tools','#3764b1'],
+['jobs','Job Finder','Jobs and travel','#2456b8'],
+['doors','WorkSuit Doors','Door details','#1f55cf'],
+['calls','Live Calls','Translated calls','#6b5a94'],
+['denta','Denta Base','Quick dental orders','#3f8fc9'],
+['anatomia','Anatomia','3D muscle explorer','#b5703a']]
+// Older links to screens that are now part of another app.
+const moved={tools:'worker',documents:'worker',emergency:'sos'}
 const el=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let i=-1,start,opened=false
 data.forEach(([key,title,desc,tint],index)=>{
  const b=document.createElement('button')
- b.innerHTML='<span class="frame" style="--t:'+tint+'"><img loading="lazy" alt="" src="/previews/'+key+'.webp?v=55"></span><b>'+title+'</b><small>'+desc+'</small>'
+ b.innerHTML='<span class="frame" style="--t:'+tint+'"><img loading="lazy" alt="" src="/studio/previews/'+key+'.webp?v=60"></span><b>'+title+'</b><small>'+desc+'</small>'
  b.onclick=()=>{opened=true;history.pushState(null,'',prefix+key);show()}
  ;(el('appGrid') || el('apps')).append(b)
 })
 function show(){
+ const old=moved[location.hash.slice(prefix.length)]
+ if(old)history.replaceState(null,'',prefix+old)
  i=data.findIndex(row=>prefix+row[0]===location.hash)
  if(i<0){dialog.close();return}
  const [key,title,desc,,demo]=data[i]
  el('name').textContent=title
- el('screen').src='/previews/'+key+'.webp?v=55'
+ el('screen').src='/studio/previews/'+key+'.webp?v=60'
  el('screen').alt=title+' — '+desc
  drawExample(key);el('kind').textContent='Interactive preview · '+(i+1)+' / '+data.length
  if(!dialog.open)dialog.showModal()

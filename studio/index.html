@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOSMO Studio — Web design</title>
 <link rel=stylesheet href=faces.css><link rel=stylesheet href=brand.css><link rel=stylesheet href=workshop.css>
-<link rel=stylesheet href=rail.css?v=44><body>
+<link rel=stylesheet href=rail.css?v=44><link rel=stylesheet href=apps.css><body>
 <div id=front>
 <header><div class=mark><i></i><span>Studio</span></div><nav id="portfolio" aria-label="Portfolio"><a href="#websites" aria-current="page">Websites</a><a href="#shops">Shops</a><a href="#apps">Apps</a></nav><button class=black onclick="location.href='mailto:hello@nosmo.tech'">Get in touch ↗</button></header>
 <main><div id="websitesPanel"><div id=intro><h1>One studio.<br><em>Eleven categories.</em></h1><div><p>Choose a section of the train.<br>Swipe to explore the designs.</p><button class=line onclick="location.href='mailto:hello@nosmo.tech'">Websites from £150 ↗</button></div></div>
@@ -14,7 +14,9 @@
 <article class="mug"><img loading="lazy" src="kopper/ba906acc8bad.jpg" alt=""><div><small>03　Copperware · Concept</small><h2>KOPPER</h2><a href="kopper/">Try 3D engraving ↗</a></div></article>
 <article class="nice" style="background:#ee2554"><img loading="lazy" src="nice/493.webp" alt=""><div><small>04　Frozen treats · Concept</small><h2>NICE Fruit Ice Bar</h2><a href="nice/">Choose a flavour ↗</a></div></article>
 </div></section>
-<section id="appsPanel" hidden><div class="shopIntro"><h1>One studio.<br><em>Apps in action.</em></h1><p>Pick an app and try the controls below the screenshot. All 16 previews use sample data.</p></div><div id="appLinks"></div><div id="appGrid"></div></section><div class=caption><button onclick="location.href='https://nosmo.tech/'">← NOSMO</button> <a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></div></main></div>
+<section id="appsPanel" hidden aria-labelledby="appsTitle"><div class="shopIntro"><h1 id="appsTitle">One studio.<br><em>Apps in action.</em></h1><p>Swipe along the train. Tap an app to try it on the Apps page.</p></div>
+<div class="appsBar"><a href="/software.html">All apps ↗</a><div><button id="appsBack" aria-label="Previous apps">←</button><button id="appsNext" aria-label="Next apps">→</button></div></div>
+<div id="appTrain"></div></section><div class=caption><button onclick="location.href='https://nosmo.tech/'">← NOSMO</button> <a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></div></main></div>
 <style>
 .caption{display:flex;justify-content:space-between;align-items:center}.caption a{font:16px F2;color:inherit}
 #viewer:not([hidden]){position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;background:#111;color:white;z-index:10}
@@ -49,32 +51,6 @@
 .shopsGrid img{object-position:center 54%}.shopsGrid .mug img{width:68%;left:32%;object-position:50% 62%}
 .shopsGrid a{padding:6px 0;font-size:15px}
 }
-#appsPanel .studio-tools,#appGrid{display:grid;gap:clamp(12px,1.6vw,30px);grid-template-columns:repeat(2,minmax(0,1fr))}
-#appsPanel .studio-tools a{display:grid;gap:6px;padding:14px 0 20px;border-top:1px solid #232420}
-#appsPanel .studio-tools span{font:12px F2;letter-spacing:.1em}
-#appsPanel b{display:block;font:500 clamp(19px,2vw,32px)/1.1 F2;letter-spacing:-.04em}
-#appsPanel b:after{content:' ↗';font-size:.75em}
-#appsPanel small{font:15px/1.4 F2;color:#555652;max-width:56ch}
-#appGrid{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:3vw}
-#appGrid button{text-align:left;padding:0 0 10px;min-width:0}
-#appGrid .frame{display:grid;place-items:center;background:#eeefec;background:color-mix(in srgb,var(--t) 10%,white);aspect-ratio:1/1.18;overflow:hidden;margin-bottom:12px}
-#appGrid img{width:90%;height:100%;min-height:0;object-fit:contain;padding:14px 0;filter:drop-shadow(0 5px 5px #15181816)}
-#appGrid b{font-size:clamp(17px,1.55vw,27px);margin-bottom:4px}
-body:has(dialog[open]){overflow:hidden}
-dialog{border:0;background:#fff;color:#171818;width:min(940px,96vw);max-width:none;height:min(780px,95dvh);max-height:none;padding:16px 24px}
-dialog::backdrop{background:#e7e7e5e8}
-dialog[open]{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;align-items:center}
-dialog .controls{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
-dialog .controls button{font-size:24px;width:44px;height:44px;padding:0}
-dialog .controls strong{font-size:22px}
-#screen{width:100%;height:100%;min-height:0;object-fit:contain;touch-action:pan-y}
-#example{padding:18px 0;border-block:1px solid #17181830;max-height:100%;overflow:auto}
-#choices{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
-#choices button{border:1px solid #17181850;min-height:42px;padding:8px 12px}
-#choices button[aria-pressed=true]{color:white;background:#171818}
-#outcome{font:italic 22px F3;display:block}
-@media(max-width:800px){#appGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#appsPanel small{font-size:13px}#appsPanel .studio-tools span{font-size:10px;letter-spacing:.02em}}
-@media(max-width:650px) and (orientation:portrait){dialog[open]{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto;gap:6px;padding:9px 14px}#example{padding:10px 0}#choices{margin:8px 0}#choices button{font-size:14px;padding:6px 9px}#outcome{font-size:18px}#kind{font-size:13px}}
 #front>header{position:sticky;top:0;background:#fafaf8;z-index:5}
 #portfolio a{color:#373834;min-width:56px;justify-content:center}
 #portfolio a[aria-current]{color:#101111;font-weight:600}
@@ -112,4 +88,4 @@ document.getElementById('portfolio').onclick=e=>{
  e.preventDefault();history.replaceState(null,'',a.hash);render();window.scrollTo(0,0)
 }
 onkeydown=keys;onpopstate=render;onhashchange=render;render()
-</script><script src="/app-previews.js?v=2"></script>
+</script><script src=apps.js></script>

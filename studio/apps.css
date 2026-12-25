@@ -1,0 +1,15 @@
+.appsBar{display:flex;justify-content:space-between;align-items:center;font:500 16px F2}
+.appsBar a{border-bottom:1px solid;padding:10px 0 3px}
+.appsBar button{font-size:24px;min-width:48px;min-height:48px;padding:0}
+/* Same idea as the Websites train: equal wagons, no gaps, thin joints, a wet-track reflection. */
+#appTrain{--h:min(56svh,96vw,620px);display:flex;margin:8px -4.3vw 0;padding:0 4.3vw 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 4.3vw;scrollbar-width:thin}
+#appTrain a{flex:none;width:calc(var(--h)*.545);scroll-snap-align:start;padding:0;position:relative}
+#appTrain .pic{height:var(--h);overflow:hidden}
+#appTrain img{display:block;max-width:none;height:auto}
+#appTrain a:not(:last-child):before{content:"";position:absolute;z-index:1;top:0;right:0;width:1px;height:var(--h);background:#fff6}
+#appTrain .mirror{height:calc(var(--h)*.2);overflow:hidden;border-top:2px solid #171818;-webkit-mask:linear-gradient(#000a,transparent);mask:linear-gradient(#000a,transparent)}
+#appTrain .mirror .pic{transform:scaleY(-1)}
+#appTrain span{display:block;padding:4px 6px 0 0;font:14px/1.3 F2;letter-spacing:0;color:#171818}
+#appTrain span i{width:44px;height:20px;margin:0 0 6px}
+@media(min-width:761px){#appTrain{--h:max(260px,min(56svh,96vw,620px,(100svh - 400px)*.8))}}
+@media(prefers-reduced-motion:no-preference){#appTrain{scroll-behavior:smooth}#appTrain a{animation:arrive 1.5s cubic-bezier(.12,.75,.2,1) backwards}@keyframes arrive{from{transform:translateX(100vw)}}}
