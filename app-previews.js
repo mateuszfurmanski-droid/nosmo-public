@@ -23,7 +23,7 @@ fleet:['Select a sample van',[['Van 01','Leeds · Moving · 28 mph'],['Van 02','
 morphskin:['Pick a surface',[['DragonScale','Hard scales on a flexible membrane'],['MorphMembrane','Elastic membrane'],['MorphWing','Wing with bending tips']]],
 infocard:['Set a sample status',[['Available','Demo Account · Available'],['Busy','Demo Account · Busy'],['Unavailable','Demo Account · Unavailable']]],
 marketing:['Pick a tool',[['Script','Prepares a short ad script'],['Daily pack','Prepares posts for one day'],['30-day plan','Plans a month of content']]],
-calls:['Translate a sample call',[['English','Can you come tomorrow at nine?'],['Polski','Czy możesz przyjść jutro o dziewiątej?'],['Reply','Yes, I will be there.']]],
+calls:['Take a sample call',[['Answer','Connected to Alex Morgan · Site Manager'],['Answer & Record','Connected · sample recording on'],['Decline','Call declined · saved as missed']]],
 denta:['Try a sample order',[['Photo','Take a photo of a product or label'],['Voice','Say what you need'],['Repeat','Order your usual items again']]],
 crew:['Pick a garment',[['T-shirt','T-shirt · Your logo on the chest'],['Hi-vis','Hi-vis · Reflective tape'],['Hoodie','Hoodie · Print or embroidery']]],
 workshop:['Choose a technique',[['Embroidery','Thread stitched into the garment'],['DTF','Printed film pressed onto the garment'],['All-over print','Print covers the whole garment']]],
@@ -54,6 +54,7 @@ const data=[
 ['fire','Fire Inspection','Fire door register','#b5404a'],
 ['site','Site Mode','Shift workspace','#b98a1c'],
 ['infocard','InfoCard','People and availability','#2a88ad'],
+['calls','VoIP Calls','Caller details on screen','#5d7286'],
 ['agency','Agency','Recruitment workspace','#2f8a68'],
 ['sms','SMS Translate','Message translations','#48843c'],
 ['control','Control Centre','Service status','#638821'],
@@ -74,15 +75,14 @@ const data=[
 ['denta','Denta Base','Quick dental orders','#3f8fc9'],
 ['doors','WorkSuit Doors','Door details','#1f55cf'],
 ['worker','Worker','Work tools','#3764b1'],
-['jobs','Job Finder','Jobs and travel','#2456b8'],
-['calls','Live Calls','Translated calls','#6b5a94']]
+['jobs','Job Finder','Jobs and travel','#2456b8']]
 // Older links to screens that are now part of another app.
 const moved={tools:'worker',documents:'worker',emergency:'sos'}
 const el=id=>document.getElementById(id),dialog=document.querySelector('dialog')
 let i=-1,start,opened=false
 data.forEach(([key,title,desc,tint],index)=>{
  const b=document.createElement('button')
- b.innerHTML='<span class="frame" style="--t:'+tint+'"><img loading="lazy" alt="" src="/studio/previews/'+key+'.webp?v=62"></span><b>'+title+'</b><small>'+desc+'</small>'
+ b.innerHTML='<span class="frame" style="--t:'+tint+'"><img loading="lazy" alt="" src="/studio/previews/'+key+'.webp?v=63"></span><b>'+title+'</b><small>'+desc+'</small>'
  b.onclick=()=>{opened=true;history.pushState(null,'',prefix+key);show()}
  ;(el('appGrid') || el('apps')).append(b)
 })
@@ -93,7 +93,7 @@ function show(){
  if(i<0){dialog.close();return}
  const [key,title,desc,,demo]=data[i]
  el('name').textContent=title
- el('screen').src='/studio/previews/'+key+'.webp?v=62'
+ el('screen').src='/studio/previews/'+key+'.webp?v=63'
  el('screen').alt=title+' — '+desc
  drawExample(key);el('kind').textContent='Interactive preview · '+(i+1)+' / '+data.length
  if(!dialog.open)dialog.showModal()

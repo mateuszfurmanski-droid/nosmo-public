@@ -15,7 +15,8 @@ const apps=[
 ['fire','Fire Inspection','#b5404a',780,1432,{own:1}],
 ['site','Site Mode','#b98a1c',780,1432,{own:1}],
 ['infocard','InfoCard','#2a88ad',780,1432,{own:1}],
-['agency','Agency','#2f8a68',780,1432,{own:1}],
+['calls','VoIP Calls','#5d7286',780,1432,{own:1}],
+['agency','Agency','#2f8a68',780,1432,{own:1,skins:['agency-blue','agency-gold','agency-black']}],
 ['sms','SMS Translate','#48843c',780,1432,{own:1}],
 ['control','Control Centre','#638821',780,1432,{own:1}],
 ['morphskin','MorphSkin','#6f9a2e',780,1432,{own:1}],
@@ -35,23 +36,34 @@ const apps=[
 ['denta','Denta Base','#3f8fc9',780,1432,{own:1}],
 ['doors','WorkSuit Doors','#1f55cf',780,1432,{own:1}],
 ['worker','Worker','#3764b1',780,1432,{own:1}],
-['jobs','Job Finder','#2456b8',780,1432,{own:1}],
-['calls','Live Calls','#6b5a94',780,1432,{own:1}]
+['jobs','Job Finder','#2456b8',780,1432,{own:1}]
 ]
 const shape=.545 // wagon width divided by height, same as a phone
-const train=document.getElementById('appTrain')
-for(const [key,name,tint,W,H,{x=0,y=0,w=Math.min(1,shape*H*(1-y)/W),bg='',own}={}] of apps){
+const train=document.getElementById('appTrain'),wipes=[]
+for(const [key,name,tint,W,H,{x=0,y=0,w=Math.min(1,shape*H*(1-y)/W),bg='',own,skins=[]}={}] of apps){
  const a=document.createElement('a'),pic=document.createElement('div'),mirror=document.createElement('div'),img=new Image(W,H),label=document.createElement('span'),logo=document.createElement('i')
  a.href='/software.html#'+key;a.draggable=img.draggable=false
- img.loading='lazy';img.alt='';img.src=(own?'previews/':'/previews/')+key+'.webp?v=62'
+ img.loading='lazy';img.alt='';img.src=(own?'previews/':'/previews/')+key+'.webp?v=63'
  img.style.cssText=`width:${100/w}%;margin:${-100*y*H/(w*W)}% 0 0 ${-100*x/w}%`
  pic.className='pic';pic.style.background=bg;pic.append(img)
+ // The same screen in other colours: a slider wipes from one to the next while the train moves.
+ for(const skin of skins){const i=img.cloneNode();i.src='previews/'+skin+'.webp?v=63';i.className='skin';pic.append(i)}
+ if(skins.length){const bar=document.createElement('b');bar.className='wipe';pic.append(bar);wipes.push([a,skins.length])}
  mirror.className='mirror';mirror.append(pic.cloneNode(true))
  logo.style.background=tint;label.className='mark';label.append(logo,name)
  a.append(pic,mirror,label);train.append(a)
 }
 // Pictures wait until the Apps tab is open, then all load so no wagon is blank mid-swipe.
 new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();for(const i of train.querySelectorAll('img'))i.loading='eager'}}).observe(train)
+const wipe=()=>{for(const [a,n] of wipes){
+ const t=train.getBoundingClientRect(),r=a.getBoundingClientRect(),at=(t.right-r.left)/(t.width+r.width),pos=Math.max(0,Math.min(n,(at-.12)/.76*n))
+ for(const pic of a.querySelectorAll('.pic')){
+  pic.querySelectorAll('.skin').forEach((s,i)=>s.style.clipPath=`inset(0 0 0 ${100-100*Math.max(0,Math.min(1,pos-i))}%)`)
+  const part=pos%1,bar=pic.querySelector('.wipe');bar.hidden=!part;bar.style.left=100-100*part+'%'
+ }}}
+let waiting=0
+const soon=()=>{if(!waiting)waiting=requestAnimationFrame(()=>{waiting=0;wipe()})}
+train.addEventListener('scroll',soon,{passive:true});addEventListener('resize',soon);wipe()
 const ride=n=>train.scrollBy({left:n*train.clientWidth*.7})
 document.getElementById('appsBack').onclick=()=>ride(-1)
 document.getElementById('appsNext').onclick=()=>ride(1)

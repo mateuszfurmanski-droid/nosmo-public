@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOSMO Studio — Web design</title>
 <link rel=stylesheet href=faces.css><link rel=stylesheet href=brand.css><link rel=stylesheet href=workshop.css>
-<link rel=stylesheet href=rail.css?v=44><link rel=stylesheet href=apps.css><link rel=stylesheet href=offer.css><body>
+<link rel=stylesheet href=rail.css?v=44><link rel=stylesheet href=apps.css?v=63><link rel=stylesheet href=offer.css><body>
 <div id=front>
 <header><a class=mark href="https://nosmotechnology.co.uk/" aria-label="NOSMO home"><i></i><span>Studio</span></a><nav id="portfolio" aria-label="Portfolio"><a href="#websites" aria-current="page">Websites</a><a href="#shops">Shops</a><a href="#apps">Apps</a><a href="#prices">Prices</a></nav><button class=black onclick="location.href='mailto:hello@nosmo.tech'">Get in touch ↗</button></header>
 <main><div id="websitesPanel"><div id=intro><h1>One studio.<br><em>Eleven categories.</em></h1><div><p>Choose a section of the train.<br>Swipe to explore the designs.</p><button class=line onclick="location.hash='#prices'">From £50 + £20/month ↗</button></div></div>
@@ -110,4 +110,4 @@ document.getElementById('portfolio').onclick=e=>{
  e.preventDefault();history.replaceState(null,'',a.hash);render();window.scrollTo(0,0)
 }
 onkeydown=keys;onpopstate=render;onhashchange=render;render()
-</script><script src=apps.js></script><script src=offer.js></script>
+</script><script src=apps.js?v=63></script><script src=offer.js></script>

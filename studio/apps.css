@@ -5,6 +5,11 @@
 #appTrain{--h:min(56svh,96vw,620px);display:flex;margin:8px -4.3vw 0;padding:0 4.3vw 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 4.3vw;scrollbar-width:thin}
 #appTrain a{flex:none;width:calc(var(--h)*.545);scroll-snap-align:start;padding:0;position:relative}
 #appTrain .pic{height:var(--h);overflow:hidden}
+#appTrain .pic{position:relative}
+#appTrain .skin{position:absolute;left:0;top:0;clip-path:inset(0 0 0 100%)}
+#appTrain .wipe{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff}
+#appTrain .wipe:after{content:"";position:absolute;top:50%;left:50%;width:14px;height:34px;margin:-17px 0 0 -7px;background:#fff}
+#appTrain .wipe[hidden]{display:none}
 #appTrain img{display:block;max-width:none;height:auto}
 #appTrain a:not(:last-child):before{content:"";position:absolute;z-index:1;top:0;right:0;width:1px;height:var(--h);background:#fff6}
 #appTrain .mirror{height:calc(var(--h)*.2);overflow:hidden;border-top:2px solid #171818;-webkit-mask:linear-gradient(#000a,transparent);mask:linear-gradient(#000a,transparent)}
