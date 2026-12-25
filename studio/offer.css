@@ -1,0 +1,66 @@
+/* Prices tab. Uses the Studio palette: #fafaf8 ground, #171818 ink, F2 text, F3 italic. */
+#pricesPanel .shopIntro{margin:2vw 0 1.8vw}#pricesPanel h1{font-size:clamp(28px,4vw,64px)}
+#pricesPanel h2{font-size:clamp(25px,2.8vw,44px);margin:clamp(40px,4.5vw,76px) 0 clamp(16px,1.8vw,30px)}
+.plans{display:flex;align-items:stretch;gap:clamp(8px,1vw,16px)}
+.plan{flex:1 1 0;min-width:0;background:#eeefec;display:flex;flex-direction:column}
+.plans.hasOpen{align-items:flex-start}
+.plan.open{flex-grow:3.2;box-shadow:inset 0 0 0 1px #171818}
+#pricesPanel .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:clamp(150px,15vw,210px);padding:14px;text-align:left}
+#pricesPanel .tile:hover{opacity:1}
+.tile:after{content:"+";position:absolute;top:8px;right:13px;font:26px/1 F2}
+.open .tile:after{content:"\2212"}
+.tile small{font:11px F2;letter-spacing:.1em;color:#555652}
+.tile strong{font:500 clamp(17px,1.6vw,25px)/1.1 F2;letter-spacing:-.03em;margin:8px 0 0}
+.price{font:500 clamp(28px,3vw,46px)/1 F2;letter-spacing:-.05em;margin-top:clamp(16px,2vw,30px)}
+.price i{display:inline-block;font:italic 400 clamp(16px,1.4vw,22px)/1.1 F3;letter-spacing:-.02em;white-space:nowrap}
+.pay{font:13px/1.35 F2;color:#555652;margin-top:5px}
+.soon{font:italic 17px/1.1 F3;letter-spacing:-.02em;margin-top:5px}
+.more{padding:0 14px 14px}
+.more ul{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.more li{padding:7px 0;border-top:1px solid #18181825;font:14px/1.3 F2}
+::view-transition-group(*){animation-duration:.32s}
+/* Actions are text links with a rule, like the links in Shops. */
+#pricesPanel .cta,#pricesPanel .ghost{min-height:44px;padding:8px 0 6px;border-bottom:1px solid #171818;font:500 17px F2;text-align:left}
+#pricesPanel .cta:after{content:" ↗"}
+#pricesPanel .actions .cta{font-size:clamp(21px,1.9vw,28px);letter-spacing:-.03em}
+.note{color:#555652;font:15px/1.5 F2;max-width:72ch;margin-top:22px}
+.extras{width:100%;border-collapse:collapse;font:clamp(15px,1.15vw,18px)/1.3 F2}
+.extras td{padding:9px 0;border-top:1px solid #18181825}
+.extras tr:last-child td{border-bottom:1px solid #18181825}
+.extras td+td{text-align:right;padding-left:16px}
+#orderTitle{scroll-margin-top:130px}
+#order{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(18px,2vw,36px)}
+#order>:not(label),#order .wide{grid-column:1/-1}
+#order label{font:500 15px F2}
+#order input:not([type=checkbox]),#order select,#order textarea{display:block;width:100%;min-height:48px;margin:7px 0 0;padding:11px 12px;border:1px solid #17181850;border-radius:0;background:#fff;color:#171818;font:16px F2}
+#order :is(input,select,textarea):focus-visible{outline:3px solid #3263fe;outline-offset:2px}
+#order fieldset{border:0;border-top:1px solid #171818;margin:12px 0 0;padding:10px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(18px,2vw,36px)}
+#order legend{padding:0 12px 0 0;font:500 15px F2}
+#order fieldset label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400}
+#order [type=checkbox]{width:20px;height:20px;flex:none;margin:0;accent-color:#171818}
+#order .note{margin:0}
+#summary{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:18px;background:#eeefec;font:15px/1.5 F2}
+#pricesPanel .actions{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 36px}
+#pricesPanel+.caption{margin-top:clamp(28px,4vw,64px)}
+a.mark{padding:0}
+#front header .black{background:none;color:#171818;border-radius:0;min-height:44px;padding:0;font:500 17px F2}
+#viewer:not([hidden]).phone iframe{width:390px;max-width:100%;justify-self:center}
+#viewer #bar button{white-space:nowrap}
+#viewer #bar .choose{border-bottom:1px solid #fff;min-height:38px;padding:0;margin:0 14px}
+@media(max-width:760px){
+#portfolio{grid-template-columns:repeat(4,1fr)!important}
+#pricesPanel .shopIntro p{display:block;max-width:none}
+#pricesPanel .shopIntro{display:block;margin:16px 0 18px}#pricesPanel .shopIntro p{margin-top:12px}
+#viewer #phoneToggle{display:none}
+}
+@media(max-width:600px){
+#order,#order fieldset{grid-template-columns:minmax(0,1fr)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.plans.hasOpen{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.plan.open{grid-column:1/-1;order:-1}
+#pricesPanel .tile{min-height:138px;padding:12px}#pricesPanel .open .tile{min-height:0}
+.hasOpen .plan:not(.open) .tile strong{font-size:15px}.hasOpen .plan:not(.open) .price{font-size:23px}.hasOpen .plan:not(.open) .price i{font-size:14px}
+.more{padding:0 12px 12px}.more li{font-size:13px}
+
+#viewer #bar{padding-inline:6px;gap:2px}#viewer #bar span{font-size:12px}#viewer #bar .choose{margin:0 6px;font-size:14px}
+}

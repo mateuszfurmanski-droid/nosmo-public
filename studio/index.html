@@ -1,9 +1,9 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOSMO Studio — Web design</title>
 <link rel=stylesheet href=faces.css><link rel=stylesheet href=brand.css><link rel=stylesheet href=workshop.css>
-<link rel=stylesheet href=rail.css?v=44><link rel=stylesheet href=apps.css><body>
+<link rel=stylesheet href=rail.css?v=44><link rel=stylesheet href=apps.css><link rel=stylesheet href=offer.css><body>
 <div id=front>
-<header><div class=mark><i></i><span>Studio</span></div><nav id="portfolio" aria-label="Portfolio"><a href="#websites" aria-current="page">Websites</a><a href="#shops">Shops</a><a href="#apps">Apps</a></nav><button class=black onclick="location.href='mailto:hello@nosmo.tech'">Get in touch ↗</button></header>
-<main><div id="websitesPanel"><div id=intro><h1>One studio.<br><em>Eleven categories.</em></h1><div><p>Choose a section of the train.<br>Swipe to explore the designs.</p><button class=line onclick="location.href='mailto:hello@nosmo.tech'">Websites from £150 ↗</button></div></div>
+<header><a class=mark href="https://nosmotechnology.co.uk/" aria-label="NOSMO home"><i></i><span>Studio</span></a><nav id="portfolio" aria-label="Portfolio"><a href="#websites" aria-current="page">Websites</a><a href="#shops">Shops</a><a href="#apps">Apps</a><a href="#prices">Prices</a></nav><button class=black onclick="location.href='mailto:hello@nosmo.tech'">Get in touch ↗</button></header>
+<main><div id="websitesPanel"><div id=intro><h1>One studio.<br><em>Eleven categories.</em></h1><div><p>Choose a section of the train.<br>Swipe to explore the designs.</p><button class=line onclick="location.hash='#prices'">From £50 + £20/month ↗</button></div></div>
 <div class=track><div id=train role=group aria-label="Website categories"></div></div>
 </div>
 <section id="shopsPanel" hidden aria-labelledby="shopsTitle">
@@ -16,7 +16,28 @@
 </div></section>
 <section id="appsPanel" hidden aria-labelledby="appsTitle"><div class="shopIntro"><h1 id="appsTitle">One studio.<br><em>Apps in action.</em></h1><p>Swipe along the train. Tap an app to try it on the Apps page.</p></div>
 <div class="appsBar"><a href="/software.html">All apps ↗</a><div><button id="appsBack" aria-label="Previous apps">←</button><button id="appsNext" aria-label="Next apps">→</button></div></div>
-<div id="appTrain"></div></section><div class=caption><button onclick="location.href='https://nosmo.tech/'">← NOSMO</button> <a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></div></main></div>
+<div id="appTrain"></div></section><section id="pricesPanel" hidden aria-labelledby="pricesTitle">
+<div class="shopIntro"><h1 id="pricesTitle">Your business.<br><em>Your identity.</em></h1>
+<p>Pick a design from our portfolio, choose a package and tell us what to change.</p></div>
+<div class="plans" id="plans"></div>
+<p class="note">Domain registration, paid licences and third-party services (for example business email or online payment fees) cost extra. We confirm the exact scope and any extra cost in your quote before work starts. Immersive 3D is a new offer in preparation.</p>
+<h2>Additional services</h2><table class="extras" id="extrasTable"></table>
+<h2 id="orderTitle">Send an enquiry</h2>
+<form id="order">
+<label>Design<select name="design"></select></label>
+<label>Package<select name="plan"></select></label>
+<label>Business name<input name="business" required autocomplete="organization"></label>
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+<label class="wide">What should we change?<textarea name="changes" rows="4" maxlength="1200"></textarea></label>
+<fieldset id="extraChoices"><legend>Additional services</legend></fieldset>
+<p class="note">Have a logo or photos? Attach them to the email that opens. This page does not upload or store anything.</p>
+<pre id="summary"></pre>
+<div class="actions"><button type="submit" class="cta">Email this enquiry</button><button type="button" class="ghost" id="copy">Copy summary</button></div>
+<p class="note" id="status" role="status"></p>
+</form></section>
+<div class=caption><button onclick="location.href='https://nosmo.tech/'">← NOSMO</button> <a href="mailto:hello@nosmo.tech">hello@nosmo.tech</a></div></main></div>
 <style>
 .caption{display:flex;justify-content:space-between;align-items:center}.caption a{font:16px F2;color:inherit}
 #viewer:not([hidden]){position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;background:#111;color:white;z-index:10}
@@ -40,7 +61,7 @@
 .shopsGrid article:not(.dental) a:after{content:"";position:absolute;inset:0}
 @media(max-width:760px){
 #front header{display:flex;flex-wrap:wrap;padding:12px 0 0;gap:3px}
-#front header .black{padding:10px 14px;font-size:14px}
+#front header .black{padding:10px 0;font-size:16px}
 #portfolio{order:3;width:100%;justify-content:center;gap:8vw}
 #portfolio a{font-size:16px}
 .shopIntro{margin:18px 0}.shopIntro h1{font-size:clamp(31px,9vw,56px)}.shopIntro p{display:none}
@@ -57,7 +78,7 @@
 @media(max-width:760px){#portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:0}#portfolio a{font-size:17px}#portfolio [aria-current]:after{bottom:0}}
 @media(max-height:440px){#front>header{position:relative}}
 </style>
-<div id=viewer hidden><iframe title="Website preview"></iframe><div id=bar><button onclick="closePage()">← Back</button><span id=caption></span><button aria-label=Previous onclick="step(-1)">←</button><button aria-label=Next onclick="step(1)">→</button></div></div>
+<div id=viewer hidden><iframe title="Website preview"></iframe><div id=bar><button onclick="closePage()">← Back</button><span id=caption></span><button class=choose onclick="chooseDesign()">Choose design</button><button id=phoneToggle aria-pressed=false onclick="this.setAttribute('aria-pressed',viewer.classList.toggle('phone'))">Phone view</button><button aria-label=Previous onclick="step(-1)">←</button><button aria-label=Next onclick="step(1)">→</button></div></div>
 <script src=designs.js?v=aurel43></script><script>
 let pos=0,offset=0,opened=false
 for(const g of groups){
@@ -70,12 +91,13 @@ function closePage(){if(opened){opened=false;history.back()}else{history.replace
 function step(n){history.replaceState(null,'','#'+pages[(pos+n+pages.length)%pages.length].key);render()}
 function keys(e){if(viewer.hidden)return;if(e.key==='Escape')closePage();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
 function render(){
- const shopping=location.hash==='#shops',appsActive=location.hash==='#apps'||location.hash.startsWith('#apps/')
+ const shopping=location.hash==='#shops',appsActive=location.hash==='#apps'||location.hash.startsWith('#apps/'),pricing=location.hash==='#prices'
  document.getElementById('appsPanel').hidden=!appsActive
  document.getElementById('shopsPanel').hidden=!shopping
- document.getElementById('websitesPanel').hidden=shopping||appsActive
+ document.getElementById('websitesPanel').hidden=shopping||appsActive||pricing
+ document.getElementById('pricesPanel').hidden=!pricing
  for(const a of document.querySelectorAll('#portfolio a')){
-  if(a.hash===(appsActive?'#apps':shopping?'#shops':'#websites'))a.setAttribute('aria-current','page')
+  if(a.hash===(pricing?'#prices':appsActive?'#apps':shopping?'#shops':'#websites'))a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
  pos=pages.findIndex(p=>p.key===location.hash.slice(1));viewer.hidden=pos<0;document.body.style.overflow=pos<0?'':'hidden';if(pos<0)return
@@ -88,4 +110,4 @@ document.getElementById('portfolio').onclick=e=>{
  e.preventDefault();history.replaceState(null,'',a.hash);render();window.scrollTo(0,0)
 }
 onkeydown=keys;onpopstate=render;onhashchange=render;render()
-</script><script src=apps.js></script>
+</script><script src=apps.js></script><script src=offer.js></script>
