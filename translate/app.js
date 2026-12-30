@@ -77,43 +77,25 @@ $('play').onclick=()=>playing?stop():play([[0,a],[0,b],[1,b],[1,a]])
 $('quick').onclick=()=>{a=0;b=1;scene=0;render();location.hash='demo';$('play').click()}
 document.querySelectorAll('.wave div').forEach((el,j)=>{for(let i=0;i<31;i++){let x=document.createElement('i');x.style.height=3+Math.abs(Math.sin(i*.43+j)*Math.cos(i*1.86+j))*34+'px';el.append(x)}})
 render()
+// Prices read on each shop's own page on 29 and 30 December 2026. Recheck before publishing.
+// name, fit, price, shop, description, link, picture, another shop's price
 const stock=[
- ['A520','Black','Ear hook','a520.jpg','Curved hooks and a battery display in the charging case.'],
- ['Q80','White','Ear clip','WT.jpg','Compact clips in a pearl-white charging case.'],
- ['Exsulity T01','Purple','Ear hook','t01.jpg','The included translation service requires its own app and account.'],
- ['Q80','Black','Ear clip','BK.jpg','A glossy black finish with a digital case display.']
+ ['Belkin SoundForm ClearFit','Ear hook','£24.99','Argos','Up to 26 hours with the case. IPX5.','https://www.argos.co.uk/product/4543350','belkin','£26.99 at Belkin'],
+ ['Amazfit Up','Ear clip','£39.99','Currys','Up to 24 hours with the case. IPX4.','https://www.currys.co.uk/products/amazfit-up-wireless-bluetooth-openear-earbuds-black-10285421.html','amazfit'],
+ ['Skullcandy Push 540 Open','Ear hook','£39.99','Argos','Up to 42 hours with the case. IP44.','https://www.argos.co.uk/product/8962054','push540','£44.99 at Skullcandy'],
+ ['JLab Flex Open','Ear clip','£49.99','hmv','Over 21 hours with the case. IPX4.','https://hmv.com/store/technology/headphones/jlab-flex-black-open-ear-clip-true-wireless-blueto','flex','£49.99 at Sports Direct'],
+ ['Soundcore AeroFit 2','Ear hook','£69','Anker','Adjustable hooks. IP55.','https://www.anker.com/uk/products/a3874-aerofit-2-open-earbuds','aerofit2','£69.99 at Currys'],
+ ['Skullcandy Push 720','Ear clip','£69.99','hmv','Up to 24 hours with the case. IP67.','https://hmv.com/store/technology/headphones/skullcandy-push-720-cement-grey-open-ear-true-wire','push720','£99.99 at Currys'],
+ ['JLab Epic Open Sport','Ear hook','£79.99','Currys','Up to 30 hours with the case. IP55.','https://www.currys.co.uk/products/jlab-epic-open-sport-wireless-bluetooth-earbuds-black-10287254.html','epic','£79.99 at Argos'],
+ ['Beyerdynamic Amiron Zero','Ear clip','£85','Richer Sounds','Up to 20 hours with the case. IP54.','https://www.richersounds.com/beyerdynamic-amiron-zero-black/','amiron','£129 at Currys'],
+ ['Shokz OpenFit Air','Ear hook','£94','Argos','Light hooks for all-day wear.','https://www.argos.co.uk/product/3632190','openfitair'],
+ ['Shokz OpenDots Air','Ear clip','£96','Currys','Up to 36 hours with the case. IP55.','https://www.currys.co.uk/products/shokz-opendots-air-wireless-bluetooth-earbuds-black-10307430.html','dots'],
+ ['Shokz OpenFit Air 2','Ear hook','£109','Currys','Up to 36 hours with the case.','https://www.currys.co.uk/products/shokz-openfit-air-2-wireless-bluetooth-earbuds-black-10310261.html','openfitair2'],
+ ['Shokz OpenFit 2+','Ear hook','£134','Currys','Up to 48 hours with the case. IP55.','https://www.currys.co.uk/products/shokz-openfit-2-wireless-bluetooth-earbuds-black-10292114.html','openfit2'],
+ ['Huawei FreeClip 2','Ear clip','£139.99','Argos','Up to 38 hours with the case.','https://www.argos.co.uk/product/7948206','freeclip2'],
+ ['Soundcore AeroClip 2','Ear clip','£142.99','Anker','Open clip in midnight black.','https://www.anker.com/uk/products/d1105-aeroclip-2-clip-on-earbuds-with-clearest-calls','aeroclip2','£159 at Currys'],
+ ['Bose Sport Open','Ear clip','£149','Currys','Up to 29 hours with the case. IP54.','https://www.currys.co.uk/products/bose-sport-open-wireless-bluetooth-earbuds-black-10312011.html','bose']
 ]
-const others=['Huawei FreeClip','Soundcore AeroFit','Lenovo RS103','Lenovo TA410','Lenovo Earzer X15 Pro II','Lenovo RS119','Lenovo LP25','Lenovo LE302','UGREEN FitBuds 30H','Baseus Eli Sport 2','Shokz OpenFit Air T511']
-const files=[9,10,0,1,2,3,4,5,6,7,8].map(i=>'ear'+i+'.'+(['webp','png','jpg','jpg','webp'][i]||'jpg'))
-function photo(i,label,file){
- const button=document.createElement('button')
- button.className='studio set'+Math.floor(i/4)+' pos'+i%4
- button.setAttribute('aria-label','Enlarge '+label)
- button.onclick=()=>{
-  $('large').alt=label
-  $('large').src=file
-  function showPhoto(original){
-   $('preview').className=button.className
-   $('preview').hidden=original
-   $('large').hidden=!original
-   $('swap').textContent=original?'Studio view':'Original photo'
-   $('caption').textContent=label+(original?' · Original photo':' · Studio illustration')
-  }
-  showPhoto(false)
-  $('swap').onclick=()=>showPhoto($('large').hidden)
-  $('zoom').showModal()
- }
- return button
-}
-others.forEach((name,i)=>{
- const el=document.createElement('article')
- el.append(photo(i+4,name,files[i]))
- const title=document.createElement('strong')
- title.textContent=name
- el.append(title)
- $('others').append(el)
-})
-$('back').onclick=()=>$('zoom').close()
 function read(key){try{return localStorage.getItem(key)}catch{return null}}
 function save(key,v){try{localStorage.setItem(key,v)}catch{}}
 function group(id,names,initial,change){
@@ -121,45 +103,42 @@ function group(id,names,initial,change){
  names.forEach(n=>{let el=document.createElement('button');el.textContent=n;el.onclick=()=>choose(n);$(id).append(el)})
  choose(names.includes(initial)?initial:names[0])
 }
-group('skins',['Midnight','Vanilla','Lavender','Mint'],read('look'),n=>{
- document.documentElement.dataset.look=n;save('look',n);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor
+const look=read('look')
+group('skins',['Dark','Light'],look&&look!=='Midnight'?'Light':'Dark',n=>{
+ const skin=n==='Light'?'Vanilla':'Midnight'
+ document.documentElement.dataset.look=skin;save('look',skin);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor
 })
-let bag=stock.map(()=>0)
-try{let b=JSON.parse(read('translate-enquiry-v9'));if(Array.isArray(b)&&b.length===stock.length&&b.every(v=>Number.isInteger(v)&&v>=0&&v<=9))bag=b}catch{}
-function update(){
- save('translate-enquiry-v9',JSON.stringify(bag));$('count').textContent=bag.reduce((a,b)=>a+b,0);$('items').replaceChildren()
- let lines=[]
- bag.forEach((q,i)=>{
- if(!q)return
- let [model,colour]=stock[i],name=model+' · '+colour
- lines.push(q+' × '+name)
- let row=document.createElement('div');row.className='qty'
- row.innerHTML='<strong>'+name+'</strong><button class="metal" aria-label="Decrease '+name+'">−</button>'+q+'<button class="metal" aria-label="Increase '+name+'">+</button>'
- row.lastChild.disabled=q===9
- row.querySelectorAll('button').forEach((el,j)=>el.onclick=()=>{bag[i]=Math.min(9,q+(j?1:-1));update()});$('items').append(row)
- })
- if(!lines.length)$('items').append('Choose a pair to start your enquiry.')
- const message='Hello NOSMO, please confirm price, compatibility and UK delivery for the following earbuds.\n\n'+lines.join('\n')+'\n\nThank you.'
- $('ask').hidden=$('copyList').hidden=!lines.length
- $('copied').textContent=''
- $('ask').href='mailto:hello@nosmo.tech?subject=UK%20earbuds%20enquiry&body='+encodeURIComponent(message)
- $('copyList').onclick=async()=>{try{await navigator.clipboard.writeText(message);$('copied').textContent='Copied'}catch{$('copied').textContent=message}}
-}
-$('cart').onclick=()=>{stop();$('drawer').showModal()}
-$('closeBag').onclick=()=>$('drawer').close()
-$('continueShop').onclick=()=>{$('drawer').close();location.hash='shop'}
-$('dismiss').onclick=()=>$('zoom').close()
 group('filters',['All','Ear hook','Ear clip'],null,filter=>{
- $('grid').replaceChildren()
- stock.forEach(([name,col,fit,img,desc],i)=>{
- if(filter!=='All'&&filter!==fit)return
- let card=document.createElement('article')
- card.innerHTML='<div><small>'+fit+'　/　'+col+'</small><h3>'+name+'</h3><p>'+desc+'</p><button class="primary full">Enquire ＋</button></div>'
- card.prepend(photo(i,name+' '+col,img))
- card.querySelector('.primary').onclick=()=>{bag[i]=Math.min(9,bag[i]+1);update();$('cart').click()}
- $('grid').append(card)
- })
+ $('grid').innerHTML=stock.filter(([,fit])=>filter==='All'||filter===fit).map(([name,fit,price,shop,desc,url,pic,also])=>
+  '<article><img class="pic" src="buds-'+pic+'.webp" width="900" height="600" loading="lazy" alt="Illustration of '+name+'"><div><small>'+fit+'</small><h3>'+name+'</h3><p>'+desc+'</p><strong class="price">'+price+'</strong><span class="also">'+(also?'Also '+also:'')+'</span><a class="primary full" href="'+url+'" target="_blank" rel="noopener">Buy at '+shop+' ↗</a></div></article>').join('')
 })
-window.addEventListener('pagehide',()=>stop());update()
+// Illustrations from the original page. No confirmed UK offer, so no price or shop link.
+const designs=['Huawei FreeClip','Soundcore AeroFit','Lenovo RS103','Lenovo TA410','Lenovo Earzer X15 Pro II','Lenovo RS119','Lenovo LP25','Lenovo LE302','UGREEN FitBuds 30H','Baseus Eli Sport 2']
+$('others').innerHTML=designs.map((name,i)=>'<article><div role="img" aria-label="Illustration of '+name+'" class="studio set'+(1+(i>>2))+' pos'+i%4+'"></div><strong>'+name+'</strong></article>').join('')
+window.addEventListener('pagehide',()=>stop())
 
 $('sampleLink').onclick=e=>{e.preventDefault();$('quick').click()}
+$('adVideo').onplay=()=>stop()
+player.addEventListener('play',()=>$('adVideo').pause())
+// App download. While this is empty, the button asks for access by email.
+const appFile=''
+if(appFile){$('getApp').href=appFile;$('getApp').textContent='Download for Android ↓'}
+// Earbuds we sell ourselves. The section stays hidden while this list is empty.
+// {id, name, colours:[], price:'29.99', days:'2 to 5', desc, img, shop:'£34.99 at Shop', pay:{Black:'payment link'}, one link per colour so the order names the right pair, or null for an email order}
+const offers=[]
+if(offers.length){
+ for(const id of ['buy','terms','ownSales'])$(id).hidden=false
+ $('shopSales').textContent='the'
+ document.querySelectorAll('main .tag').forEach((t,i)=>t.textContent=t.textContent.replace(/^\d+/,String(i+1).padStart(2,'0')))
+ $('payStep').textContent=offers.every(o=>o.pay&&o.colours.every(c=>o.pay[c]))?'Pay by card on a secure payment page.':'We confirm your order by email and send you a secure payment link. You pay nothing before that.'
+ $('offers').innerHTML=offers.map((o,i)=>'<article><img src="'+o.img+'" width="900" height="600" alt="'+o.name+'"><div><h3>'+o.name+'</h3><p>'+o.desc+'</p><strong class="price">£'+o.price+'</strong><span class="also">'+(o.shop?o.shop+'. ':'')+'UK delivery included, '+o.days+' working days.</span><label for="colour'+i+'">Colour</label><select id="colour'+i+'">'+o.colours.map(c=>'<option>'+c+'</option>').join('')+'</select><a class="primary full" id="order'+i+'"></a></div></article>').join('')
+ offers.forEach((o,i)=>{
+  const link=$('order'+i),colour=$('colour'+i)
+  function set(){
+   const pay=o.pay&&o.pay[colour.value]
+   link.textContent=pay?'Buy now ↗':'Order by email ↗'
+   link.href=pay||'mailto:hello@nosmo.tech?subject='+encodeURIComponent('Order: '+o.name)+'&body='+encodeURIComponent('I would like to order:\n'+o.name+', '+colour.value+', £'+o.price+' with UK delivery\nQuantity: 1\n\nName:\nDelivery address:\nPhone model (Android):\n')
+  }
+  colour.onchange=set;set()
+ })
+}
