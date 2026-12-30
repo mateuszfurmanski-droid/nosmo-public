@@ -144,7 +144,7 @@ html[data-look]:not([data-look=Midnight]) #grid article>.studio{background-image
 @media(max-width:480px){nav a[href="#ad"]{display:none}}
 
 /* v15: earbuds we sell */
-#offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin:28px 0}
+#offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px;margin:28px 0}
 #offers article{display:flex;flex-direction:column;border-color:var(--m)}
 #offers article>div{display:flex;flex-direction:column;flex:1;padding:20px}
 #offers img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;background:#070b16}
@@ -161,3 +161,5 @@ html[data-look]:not([data-look=Midnight]) #grid article>.studio{background-image
 .app .fine{margin-top:12px}
 #buy .android{margin-top:16px}
 #offers article{max-width:460px}
+#offers a.metal{justify-content:center;text-align:center}
+#offers small{color:var(--m)}

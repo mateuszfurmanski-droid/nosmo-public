@@ -124,21 +124,32 @@ player.addEventListener('play',()=>$('adVideo').pause())
 const appFile=''
 if(appFile){$('getApp').href=appFile;$('getApp').textContent='Download for Android ↓'}
 // Earbuds we sell ourselves. The section stays hidden while this list is empty.
-// {id, name, colours:[], price:'29.99', days:'2 to 5', desc, img, shop:'£34.99 at Shop', pay:{Black:'payment link'}, one link per colour so the order names the right pair, or null for an email order}
-const offers=[]
-if(offers.length){
- for(const id of ['buy','terms','ownSales'])$(id).hidden=false
+// {name, fit, colours:[], price, desc, img, shop, soon:true}  = shown, cannot be ordered yet
+// To sell a pair, remove soon and add days:'2 to 5' and pay:{Black:'payment link'}, one link per colour. Without pay the button orders by email.
+const offers=[
+ {soon:true,name:'Lenovo TC3403',fit:'Ear clip',colours:['Black','White'],price:'19.99',desc:'Light clip with a pocket charging case. Bluetooth 5.3.',img:'buds-tc3403.webp'},
+ {soon:true,name:'Baseus Bass 15 Clip',fit:'Ear clip',colours:['Black','White'],price:'22.99',desc:'Soft, flexible clip. Up to 30 hours with the case.',img:'buds-baseus15.webp'},
+ {soon:true,name:'REMAX OpenBuds P5 Pro',fit:'Ear hook',colours:['White'],price:'24.99',desc:'Hook that stays put when you move. About 12 hours of music.',img:'buds-p5pro.webp',shop:'£43.85 at Lux-Case'}
+]
+const sellable=offers.filter(o=>!o.soon)
+if(offers.length)$('buy').hidden=false
+if(sellable.length){
+ for(const id of ['steps','sellNote','terms','ownSales'])$(id).hidden=false
  $('shopSales').textContent='the'
- document.querySelectorAll('main .tag').forEach((t,i)=>t.textContent=t.textContent.replace(/^\d+/,String(i+1).padStart(2,'0')))
- $('payStep').textContent=offers.every(o=>o.pay&&o.colours.every(c=>o.pay[c]))?'Pay by card on a secure payment page.':'We confirm your order by email and send you a secure payment link. You pay nothing before that.'
- $('offers').innerHTML=offers.map((o,i)=>'<article><img src="'+o.img+'" width="900" height="600" alt="'+o.name+'"><div><h3>'+o.name+'</h3><p>'+o.desc+'</p><strong class="price">£'+o.price+'</strong><span class="also">'+(o.shop?o.shop+'. ':'')+'UK delivery included, '+o.days+' working days.</span><label for="colour'+i+'">Colour</label><select id="colour'+i+'">'+o.colours.map(c=>'<option>'+c+'</option>').join('')+'</select><a class="primary full" id="order'+i+'"></a></div></article>').join('')
- offers.forEach((o,i)=>{
-  const link=$('order'+i),colour=$('colour'+i)
-  function set(){
-   const pay=o.pay&&o.pay[colour.value]
-   link.textContent=pay?'Buy now ↗':'Order by email ↗'
-   link.href=pay||'mailto:hello@nosmo.tech?subject='+encodeURIComponent('Order: '+o.name)+'&body='+encodeURIComponent('I would like to order:\n'+o.name+', '+colour.value+', £'+o.price+' with UK delivery\nQuantity: 1\n\nName:\nDelivery address:\nPhone model (Android):\n')
-  }
-  colour.onchange=set;set()
- })
+ $('buyTag').textContent='02　/　ORDER HERE'
+ $('buyIntro').textContent='The price includes UK delivery, and the N Translate app comes with every pair.'
+ $('payStep').textContent=sellable.every(o=>o.pay&&o.colours.every(c=>o.pay[c]))?'Pay by card on a secure payment page.':'We confirm your order by email and send you a secure payment link. You pay nothing before that.'
 }
+document.querySelectorAll('main section:not([hidden]) .tag').forEach((t,i)=>{if(/^\d/.test(t.textContent))t.textContent=t.textContent.replace(/^\d+/,String(i+1).padStart(2,'0'))})
+$('offers').innerHTML=offers.map((o,i)=>'<article><img src="'+o.img+'" width="900" height="600" loading="lazy" alt="Illustration of '+o.name+'"><div><small>'+o.fit+(o.soon?' · Coming soon':'')+'</small><h3>'+o.name+'</h3><p>'+o.desc+'</p><strong class="price">£'+o.price+'</strong><span class="also">'+(o.soon?'Planned price with UK delivery.':'UK delivery included, '+o.days+' working days.')+(o.shop?' '+o.shop+'.':'')+'</span>'+(o.soon?'<span class="also">'+o.colours.join(' or ')+'</span>':'<label for="colour'+i+'">Colour</label><select id="colour'+i+'">'+o.colours.map(c=>'<option>'+c+'</option>').join('')+'</select>')+'<a class="'+(o.soon?'metal':'primary')+' full" id="order'+i+'"></a></div></article>').join('')
+offers.forEach((o,i)=>{
+ const link=$('order'+i),colour=$('colour'+i)
+ const mail=(subject,body)=>'mailto:hello@nosmo.tech?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+ if(o.soon){link.textContent='Tell me when it’s ready ↗';link.href=mail('Tell me when it’s ready: '+o.name,'Please email me when '+o.name+' is ready to order.\n');return}
+ function set(){
+  const pay=o.pay&&o.pay[colour.value]
+  link.textContent=pay?'Buy now ↗':'Order by email ↗'
+  link.href=pay||mail('Order: '+o.name,'I would like to order:\n'+o.name+', '+colour.value+', £'+o.price+' with UK delivery\nQuantity: 1\n\nName:\nDelivery address:\nPhone model (Android):\n')
+ }
+ colour.onchange=set;set()
+})
