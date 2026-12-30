@@ -1,74 +1,74 @@
-// The train (Websites) and the bridge (Apps) play like a keyboard: the part under the mouse, or under a finger
-// that is held down and then slid, comes forward and makes the sound of its own material.
+// The train (Websites) and the bridge (Apps) play like a piano. Each part is a solid block that comes forward under
+// the mouse or a finger, and plays the next white key, low on the left to high on the right, in the sound of its material.
 {
 // ---- Sound. Everything is synthesised here, so there are no audio files to load.
-const partials={ // frequency ratio, level, seconds
- crystal:[[1,.5,1.9],[2.76,.32,1.4],[5.4,.2,.9],[8.93,.1,.5]],
- steel:[[1,.4,1.1],[1.58,.28,.9],[2.41,.3,.8],[3.77,.22,.6],[5.13,.16,.4]],
- bronze:[[.5,.4,1.1],[1,.45,.8],[1.49,.28,.7],[2.09,.24,.5],[3.3,.14,.3]],
- iron:[[.5,.5,.42],[.93,.4,.3],[1.71,.3,.2],[2.87,.2,.13]],
- gold:[[1,.5,1.8],[2,.32,1.3],[3.01,.2,.9],[4.17,.12,.6]],
- stone:[[.5,.7,.1],[1.37,.35,.06],[2.6,.2,.04]],
- wood:[[1,.7,.32],[3.93,.22,.1],[9.2,.08,.04]],
- carbon:[[2,.5,.07],[5.3,.3,.04]],
- vinyl:[[1,.6,.8],[2,.2,.5],[3,.05,.3]]
+// The first number of each partial is a multiple of the note. 1 is always the loudest, so every material is in tune.
+const partials={ // multiple, level, seconds
+ crystal:[[1,.6,1.9],[2,.12,1.4],[4.02,.2,1],[6.7,.1,.5]],
+ steel:[[1,.55,1.2],[2,.2,.9],[2.76,.22,.7],[5.4,.2,.45],[8.9,.08,.2]],
+ bronze:[[1,.6,1.2],[2,.28,.8],[2.4,.16,.5],[3,.18,.5],[4.5,.1,.3]],
+ iron:[[1,.65,.6],[1.5,.2,.25],[2.63,.3,.2],[4.2,.16,.12]],
+ gold:[[1,.6,1.8],[2,.34,1.4],[3,.2,1],[4.17,.12,.6]],
+ stone:[[1,.8,.38],[2.7,.25,.1],[5.1,.15,.05]],
+ wood:[[1,.8,.5],[3.93,.22,.12],[9.2,.07,.04]],
+ carbon:[[1,.7,.3],[3,.3,.09],[6.3,.2,.04]],
+ vinyl:[[1,.65,1],[2,.22,.6],[3,.08,.3]],
+ paper:[[1,.6,.35],[2,.12,.15]]
 }
-let noiseData
-const trim={ball:2.2,stone:2.6,vinyl:1.7,paper:1.4,pencil:2.2,neon:2,wood:2,carbon:2.4,jelly:1.6,iron:1.5} // evens the materials out
+const trim={crystal:.8,steel:1,bronze:1,iron:1.4,gold:.8,stone:1.7,wood:1.5,carbon:2,vinyl:1.05,paper:1.7,ball:1.4,pencil:2,neon:1.6,jelly:1.7,piston:1.2} // evens the materials out
 const player=(ctx,master)=>{
- let out=master
- const noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate)
- if(!noiseData||noiseData.length!==noise.length)noiseData=Float32Array.from({length:noise.length},()=>Math.random()*2-1)
- noise.getChannelData(0).set(noiseData)
+ let out
+ const noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),data=noise.getChannelData(0)
+ for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
  const env=(t,level,length,attack=.002)=>{
   const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+attack)
   g.gain.exponentialRampToValueAtTime(.0001,t+attack+length);g.connect(out);return g}
- const tone=(t,from,to,level,length,type='sine',attack)=>{
+ const tone=(t,from,to,level,length,type='sine',glide=.05)=>{
   const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(from,t)
-  if(to!==from)o.frequency.exponentialRampToValueAtTime(to,t+length*.6)
-  o.connect(env(t,level,length,attack));o.start(t);o.stop(t+length+.1)}
+  if(to!==from)o.frequency.exponentialRampToValueAtTime(to,t+glide)
+  o.connect(env(t,level,length));o.start(t);o.stop(t+length+.1)}
  const hiss=(t,type,from,to,level,length,q=1,attack)=>{
   const s=ctx.createBufferSource(),f=ctx.createBiquadFilter();s.buffer=noise;f.type=type;f.Q.value=q
   f.frequency.setValueAtTime(from,t);if(to!==from)f.frequency.exponentialRampToValueAtTime(to,t+length)
-  s.connect(f).connect(env(t,level,length,attack));s.start(t,Math.random()*.4);s.stop(t+length+.1)}
- const strike=(t,name,hz)=>{for(const [ratio,level,length] of partials[name])tone(t,hz*ratio,hz*ratio,level,length)}
+  s.connect(f).connect(env(t,level,length,attack));s.start(t,Math.random()*.3);s.stop(t+length+.1)}
+ const strike=(t,name,hz)=>{for(const [n,level,length] of partials[name])tone(t,hz*n,hz*n,level,length)}
  const sounds={
-  crystal(t,hz){strike(t,'crystal',hz*2);hiss(t,'highpass',7000,7000,.1,.03)},
-  steel(t,hz){strike(t,'steel',hz*1.5);hiss(t,'bandpass',4200,4200,.35,.04,2)},
+  crystal(t,hz){strike(t,'crystal',hz);hiss(t,'highpass',7000,7000,.12,.03)},
+  steel(t,hz){strike(t,'steel',hz);hiss(t,'bandpass',4200,4200,.35,.04,2)},
   bronze(t,hz){strike(t,'bronze',hz);hiss(t,'bandpass',2200,2200,.4,.05,1.5)},
-  iron(t,hz){strike(t,'iron',hz);hiss(t,'bandpass',900,900,.8,.12,1.2)},
-  gold(t,hz){strike(t,'gold',hz*2)},
-  stone(t,hz){strike(t,'stone',hz*1.1);hiss(t,'lowpass',1400,400,1.3,.09)},
-  carbon(t,hz){strike(t,'carbon',hz);hiss(t,'bandpass',3000,3000,.8,.03,3)},
-  wood(t,hz){strike(t,'wood',hz);tone(t+.13,hz*2.2,hz*4.4,.22,.1)},
-  vinyl(t,hz){strike(t,'vinyl',hz);for(const d of [.02,.09,.21,.3])hiss(t+d,'bandpass',3500,3500,.25,.008,1)},
-  ball(t,hz){tone(t,190,62,1.1,.2);hiss(t,'bandpass',750,750,.7,.04);hiss(t+.05,'bandpass',900,1300,.3,.6,.8,.2)},
-  paper(t){hiss(t,'bandpass',1800,5200,.9,.11,.8,.03);hiss(t+.13,'bandpass',4800,2200,.7,.09,.8,.02)},
-  pencil(t,hz){for(const d of [0,.07])hiss(t+d,'bandpass',5200,6200,.8,.035,2);tone(t+.07,hz*4,hz*4,.18,.16)},
-  neon(t,hz){for(const d of [.995,1.005]){const o=ctx.createOscillator(),f=ctx.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz*d/2
-    f.type='lowpass';f.Q.value=7;f.frequency.setValueAtTime(3200,t);f.frequency.exponentialRampToValueAtTime(260,t+.4)
-    o.connect(f).connect(env(t,.32,.5,.005));o.start(t);o.stop(t+.65)}},
-  jelly(t,hz){tone(t,hz*.6,hz*2.1,.8,.13);tone(t+.1,hz*.9,hz*2.8,.45,.1)},
-  piston(t,hz){tone(t,130,52,1,.12);hiss(t,'bandpass',1600,1600,.8,.03,1.5);strike(t+.09,'iron',hz);hiss(t+.1,'highpass',3000,5000,.18,.22)}
+  iron(t,hz){strike(t,'iron',hz);hiss(t,'bandpass',900,900,.7,.1,1.2)},
+  gold(t,hz){strike(t,'gold',hz)},
+  stone(t,hz){strike(t,'stone',hz);hiss(t,'lowpass',1400,400,1,.07)},
+  carbon(t,hz){strike(t,'carbon',hz);hiss(t,'bandpass',3000,3000,.7,.03,3)},
+  wood(t,hz){strike(t,'wood',hz);hiss(t,'bandpass',1500,1500,.3,.03)},
+  vinyl(t,hz){strike(t,'vinyl',hz);for(const d of [.02,.09,.21,.3])hiss(t+d,'bandpass',3500,3500,.25,.008)},
+  paper(t,hz){strike(t,'paper',hz);hiss(t,'bandpass',1800,5200,.7,.1,.8,.02);hiss(t+.12,'bandpass',4800,2200,.4,.08,.8,.02)},
+  ball(t,hz){tone(t,hz*2.2,hz,1,.45,'sine',.045);hiss(t,'bandpass',750,750,.6,.04);hiss(t+.05,'bandpass',900,1300,.2,.5,.8,.2)},
+  pencil(t,hz){for(const d of [0,.07])hiss(t+d,'bandpass',5200,6200,.6,.035,2);tone(t,hz,hz,.6,.4,'triangle')},
+  jelly(t,hz){tone(t,hz*.55,hz,.8,.4,'sine',.09);tone(t+.13,hz*1.1,hz*2,.25,.12,'sine',.06)},
+  neon(t,hz){for(const d of [.996,1.004]){const o=ctx.createOscillator(),f=ctx.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz*d
+    f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(hz*6,t);f.frequency.exponentialRampToValueAtTime(hz*.9,t+.2)
+    o.connect(f).connect(env(t,.3,.6,.005));o.start(t);o.stop(t+.75)}},
+  piston(t,hz){tone(t,130,52,.6,.1);strike(t,'iron',hz);hiss(t+.08,'highpass',3000,5000,.16,.22)}
  }
- return Object.fromEntries(Object.entries(sounds).map(([name,run])=>{
-  const g=ctx.createGain();g.gain.value=trim[name]||1;g.connect(master)
-  return [name,(t,hz)=>{out=g;run(t,hz)}]}))
+ return (name,t,hz,level=1,side=0)=>{ // side: -1 left ear, 1 right ear
+  const g=ctx.createGain();g.gain.value=trim[name]*level;out=g
+  if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=side;g.connect(p).connect(master)}else g.connect(master)
+  sounds[name](t,hz)}
 }
 const chain=ctx=>{ // a little room around the sound, and a limiter so a fast slide never gets loud
  const input=ctx.createGain(),limit=ctx.createDynamicsCompressor(),room=ctx.createConvolver(),wet=ctx.createGain(),level=ctx.createGain()
  const n=ctx.sampleRate*.9|0,echo=ctx.createBuffer(2,n,ctx.sampleRate)
  for(const c of [0,1]){const d=echo.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4}
- room.buffer=echo;input.gain.value=.42;wet.gain.value=.22;limit.threshold.value=-20;limit.ratio.value=20;limit.attack.value=.001;level.gain.value=.7
+ room.buffer=echo;input.gain.value=1;wet.gain.value=.2;limit.threshold.value=-20;limit.ratio.value=20;limit.attack.value=.001;level.gain.value=.7
  input.connect(limit);input.connect(room).connect(wet).connect(limit);limit.connect(level).connect(ctx.destination);return input}
-const scale=[262,294,330,392,440,523,587,659,784,880,1047,1175] // C pentatonic, so any slide sounds like a tune
+const scale=[262,294,330,349,392,440,494,523,587,659,698,784] // the white piano keys from middle C up to G
 let ctx,play,on=true
 try{on=localStorage.getItem('studioSound')!=='off'}catch{}
 // Browsers keep a page silent until its first click or tap.
 const wake=()=>{if(!on)return
  if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();play=player(ctx,chain(ctx))}
  if(ctx.state!=='running')ctx.resume().catch(()=>{})}
-const sound=(material,i,delay=0)=>{if(on&&ctx&&ctx.state==='running')play[material](ctx.currentTime+.005+delay,scale[i])}
 for(const type of ['pointerdown','pointerup','touchend','click','keydown'])addEventListener(type,wake,{capture:true,passive:true})
 window.studioKeys={player,chain,scale} // used by the sound check
 
@@ -80,51 +80,108 @@ const soundButton=()=>{const b=document.createElement('button');b.type='button';
 const label=()=>{for(const b of switches){b.textContent=on?'Sound on':'Sound off';b.setAttribute('aria-pressed',on)}}
 
 // ---- Movement.
+const still=matchMedia('(prefers-reduced-motion:reduce)')
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
 const keyboard=(scroller,board,parts,picture,materials,widths,names)=>{
- const total=widths.reduce((a,b)=>a+b)
- let start=0,up=-1,playing=false,hold,x,y,frame
- parts.forEach((part,i)=>{
-  const face=document.createElement('i');face.className='face';face.setAttribute('aria-hidden','true')
-  face.style.cssText=`background-image:url(${picture});background-size:${100*total/widths[i]}% 100%;background-position:${100*start/(total-widths[i])}% 0`
-  start+=widths[i]
-  if(names){const n=document.createElement('em');n.textContent=names[i];face.append(n)}
-  part.classList.add('key');part.prepend(face)
-  part.addEventListener('focus',()=>{if(part.matches(':focus-visible'))lift(i)})
-  part.addEventListener('blur',()=>{if(up===i)lift(-1)})
- })
- const lift=i=>{
-  if(i===up)return
-  parts.forEach((p,n)=>{p.classList.toggle('up',n===i);p.classList.toggle('near',i>=0&&Math.abs(n-i)===1)})
-  if(i>=0){ // a quick slide still sounds every part it passed
-   const step=up<0?0:Math.sign(i-up),from=up<0?i:up+step
-   for(let n=from,d=0;;n+=step,d+=.035){sound(materials[n],n,d);if(n===i)break}}
-  up=i}
- const under=(px,py)=>{const el=document.elementFromPoint(px,py);return parts.findIndex(p=>p.contains(el))}
- board.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){wake();lift(parts.findIndex(p=>p.contains(e.target)))}})
- board.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')lift(-1)})
- // Touch: a swipe scrolls as before. Hold for a moment first, and the finger plays instead.
- const edge=()=>{if(!playing)return
-  const r=scroller.getBoundingClientRect(),l=Math.max(0,r.left),w=Math.min(innerWidth,r.right),zone=44
-  const by=x<l+zone?-(l+zone-x)/6:x>w-zone?(x-w+zone)/6:0
-  if(by){scroller.scrollLeft+=by;const i=under(x,y);if(i>=0)lift(i)}
-  frame=requestAnimationFrame(edge)}
- const stop=()=>{clearTimeout(hold);cancelAnimationFrame(frame);scroller.classList.remove('playing');if(playing)lift(-1)}
- let skipClick=false
- board.addEventListener('touchstart',e=>{stop();playing=false;skipClick=false;if(e.touches.length>1)return
-  x=e.touches[0].clientX;y=e.touches[0].clientY
-  hold=setTimeout(()=>{playing=true;scroller.classList.add('playing');lift(under(x,y));edge()},170)},{passive:true})
- board.addEventListener('touchmove',e=>{const t=e.touches[0]
-  if(!playing){if(Math.hypot(t.clientX-x,t.clientY-y)>9)clearTimeout(hold);return}
-  if(e.cancelable)e.preventDefault()
-  x=t.clientX;const r=board.getBoundingClientRect();y=Math.max(r.top+2,Math.min(r.bottom-2,t.clientY))
-  const i=under(x,y);if(i>=0)lift(i)},{passive:false})
- board.addEventListener('touchend',e=>{if(playing){skipClick=true;if(e.cancelable)e.preventDefault()}stop();playing=false},{passive:false})
- board.addEventListener('touchcancel',()=>{stop();playing=false})
- board.addEventListener('contextmenu',e=>{if(playing||e.pointerType==='touch')e.preventDefault()})
+ const total=widths.reduce((a,b)=>a+b),starts=widths.map((_,i)=>widths.slice(0,i).reduce((a,b)=>a+b,0)),count=parts.length
+ const keys=parts.map((part,i)=>{
+  const block=document.createElement('i');block.className='block';block.setAttribute('aria-hidden','true')
+  block.innerHTML='<i class="left"></i><i class="right"></i><i class="top"></i><i class="bottom"></i><i class="front"></i>'
+  if(names){const n=document.createElement('em');n.textContent=names[i];block.lastChild.append(n)}
+  block.style.setProperty('--picture',`url(${picture})`)
+  part.classList.add('key');part.prepend(block)
+  const [left,right,top,bottom]=block.children
+  return {part,block,sides:{left,right,top,bottom},z:0,v:0,turn:0,tip:0}})
+ // The sides of a block carry on the picture from its own edge, so they need the size in pixels.
+ const measure=()=>{const full=board.clientWidth;if(!full)return
+  keys.forEach((k,i)=>{const w=full*widths[i]/total,x=full*starts[i]/total,s=k.block.style
+   s.setProperty('--full',full+'px');s.setProperty('--x',-x+'px');s.setProperty('--end',-(x+w-Math.min(w*.5,62))+'px')
+   s.setProperty('--deep',Math.min(w*.5,62)+'px')})}
+ new ResizeObserver(measure).observe(board);measure()
+ // at: where the pointer is, counted in parts (2 is the middle of the third part). tall: -1 top, 1 bottom.
+ let at=null,tall=0,active=-1,wave=null,frame=0,last=0
+ const run=()=>{if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
+ const tick=now=>{
+  const dt=Math.min(.032,(now-last)/1000);last=now;let moving=at!==null||wave!==null
+  if(wave!==null){wave+=dt*9;if(wave>count+2)wave=null}
+  keys.forEach((k,i)=>{
+   const from=at!==null?at:wave,d=from===null?9:from-i,size=at!==null?1:.42
+   const goal=Math.exp(-d*d*1.15)*size
+   for(let n=0;n<2;n++){k.v+=((goal-k.z)*300-k.v*13)*dt/2;k.z+=k.v*dt/2} // a spring, so it overshoots and settles
+   const ease=1-Math.exp(-dt*14)
+   k.turn+=((from===null?0:-75*d/(1+1.9*Math.abs(d)))-k.turn)*ease
+   k.tip+=((at===null?0:tall*21)-k.tip)*ease
+   if(Math.abs(k.z)<.004&&Math.abs(k.v)<.03&&goal<.004){k.z=k.v=0;if(k.shown){k.shown=false;k.block.style.visibility='hidden';k.part.style.zIndex=''}return}
+   moving=true;k.shown=true
+   const calm=still.matches,lift=Math.max(0,k.z)
+   k.block.style.visibility='visible';k.part.style.zIndex=1+Math.round(lift*20)
+   k.block.style.transform=calm?`scale(${1+lift*.03})`:`perspective(1400px) translateZ(${(k.z*125).toFixed(2)}px) rotateY(${(k.turn*Math.min(1,lift)).toFixed(2)}deg) rotateX(${(k.tip*Math.min(1,lift)).toFixed(2)}deg)`
+   // Show a side only when it really faces the viewer.
+   const {left,right,top,bottom}=k.sides,w=board.clientWidth*widths[i]/total,a=k.turn*Math.min(1,lift),b=k.tip*Math.min(1,lift),wa=w/2800*57.3,ha=k.block.clientHeight/2800*57.3
+   left.hidden=a<wa;right.hidden=a>-wa;top.hidden=b>-ha;bottom.hidden=b<ha
+   k.block.style.setProperty('--lift',clamp(lift,0,1).toFixed(3))
+   k.block.style.setProperty('--light',clamp(50+d*60,-40,140).toFixed(1)+'%')
+  })
+  frame=moving?requestAnimationFrame(tick):0}
+ const hit=(i,delay,level)=>{
+  if(on&&ctx&&ctx.state==='running')play(materials[i],ctx.currentTime+.005+delay,scale[i],level,(i/(count-1)-.5)*1.2)
+  setTimeout(()=>{keys[i].v+=4;run()},delay*1000)}
+ let when=0
+ const reach=i=>{ // a quick slide still plays every part it passed
+  if(i===active)return
+  const now=performance.now(),level=clamp(1.15-(now-when)/1500,.7,1.1);when=now
+  if(i>=0){const step=active<0?0:Math.sign(i-active)
+   for(let n=active<0?i:active+step,d=0;;n+=step,d+=.032){hit(n,d,level);if(n===i)break}}
+  if(active>=0)parts[active].classList.remove('up')
+  if(i>=0)parts[i].classList.add('up')
+  active=i}
+ const point=(px,py)=>{
+  const r=board.getBoundingClientRect(),x=clamp((px-r.left)/r.width,0,.9999)*total
+  let i=count-1;while(i>0&&starts[i]>x)i--
+  at=i+(x-starts[i])/widths[i]-.5;tall=clamp((py-r.top)/r.height*2-1,-1,1);wave=null;reach(i);run()}
+ const leave=()=>{at=null;reach(-1);run()}
+
+ // Mouse and pen.
+ board.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'){wake();point(e.clientX,e.clientY)}})
+ board.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')leave()})
+ // Finger: sliding sideways plays. The picture is wider than a phone, so it moves along with the finger, and a slide
+ // that reaches the edge of the screen has passed every part. Moving up or down still scrolls the page.
+ let finger=null,skipClick=false
+ const begin=()=>{if(finger&&!finger.playing){finger.playing=true;point(finger.x,finger.y)}}
+ board.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!e.isPrimary)return
+  skipClick=false
+  finger={x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,scroll:scroller.scrollLeft,time:performance.now(),playing:false,hold:setTimeout(begin,110)}})
+ addEventListener('pointermove',e=>{if(!finger||e.pointerType!=='touch'||!e.isPrimary)return
+  finger.x=e.clientX;finger.y=e.clientY
+  const dx=e.clientX-finger.x0
+  if(!finger.playing&&Math.abs(e.clientY-finger.y0)>Math.max(7,Math.abs(dx))){clearTimeout(finger.hold);finger=null;return} // scrolling the page
+  if(Math.abs(dx)>7){finger.moved=true;clearTimeout(finger.hold);begin()}
+  if(!finger.playing)return
+  const box=scroller.getBoundingClientRect(),edge=26,most=scroller.scrollWidth-scroller.clientWidth
+  if(finger.moved&&most>0)scroller.scrollLeft=dx>0
+   ?finger.scroll+(most-finger.scroll)*clamp(dx/Math.max(30,box.right-edge-finger.x0),0,1)
+   :finger.scroll*(1-clamp(-dx/Math.max(30,finger.x0-box.left-edge),0,1))
+  point(e.clientX,e.clientY)})
+ const lift=e=>{if(!finger||e.pointerType!=='touch'||!e.isPrimary)return
+  clearTimeout(finger.hold)
+  if(finger.playing){if(finger.moved||performance.now()-finger.time>450){skipClick=true;setTimeout(()=>skipClick=false,350)}leave()}
+  finger=null}
+ addEventListener('pointerup',lift);addEventListener('pointercancel',lift)
+ board.addEventListener('touchmove',e=>{if(finger&&finger.playing&&e.cancelable)e.preventDefault()},{passive:false})
+ board.addEventListener('contextmenu',e=>{if(finger||e.pointerType==='touch')e.preventDefault()})
+ board.addEventListener('dragstart',e=>e.preventDefault())
  board.addEventListener('click',e=>{ // letting go after a slide does not open anything
   if(skipClick){skipClick=false;e.preventDefault();e.stopImmediatePropagation();return}
-  const i=parts.findIndex(p=>p.contains(e.target));if(i>=0&&up!==i)sound(materials[i],i)
-  lift(-1)},true)
+  const i=parts.findIndex(p=>p.contains(e.target));if(i>=0&&active!==i)hit(i,0,1)
+  leave()},true)
+ parts.forEach((part,i)=>{
+  part.addEventListener('focus',()=>{if(part.matches(':focus-visible')){at=i;tall=0;reach(i);run()}})
+  part.addEventListener('blur',()=>{if(active===i)leave()})})
+ // Nobody touching it: a quiet ripple runs through now and then, so it looks alive and shows that it moves.
+ let seen=false
+ new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)setTimeout(ripple,500)},{threshold:.5}).observe(board)
+ const ripple=()=>{if(seen&&at===null&&wave===null&&!still.matches&&!document.hidden){wave=-2;run()}}
+ setInterval(ripple,8000)
 }
 const id=n=>document.getElementById(n),train=id('train'),deck=id('bridgeDeck')
 keyboard(train.parentElement,train,[...train.children],'rail.webp',

@@ -6,10 +6,10 @@
 <meta property="og:image" content="https://nosmotechnology.co.uk/studio/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NOSMO Studio. Your business. Your identity. Websites from £50 + £20/month.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel=preload href="fonts/F2.woff" as=font type="font/woff" crossorigin><link rel=stylesheet href=fonts.css><link rel=stylesheet href=brand.css><link rel=stylesheet href=workshop.css>
-<link rel=stylesheet href=rail.css?v=45><link rel=stylesheet href=apps.css?v=65><link rel=stylesheet href=keys.css?v=1><link rel=stylesheet href=offer.css?v=2><body>
+<link rel=stylesheet href=rail.css?v=45><link rel=stylesheet href=apps.css?v=65><link rel=stylesheet href=keys.css?v=2><link rel=stylesheet href=offer.css?v=2><body>
 <div id=front>
 <header><a class=mark href="https://nosmotechnology.co.uk/" aria-label="NOSMO home"><i></i><span>Studio</span></a><nav id="portfolio" aria-label="Portfolio"><a href="#websites" aria-current="page">Websites</a><a href="#shops">Shops</a><a href="#apps">Apps</a><a href="#prices">Prices</a></nav><button class=black onclick="location.href='mailto:hello@nosmo.tech'">Get in touch ↗</button></header>
-<main><div id="websitesPanel"><div id=intro><h1>One studio.<br><em>Eleven categories.</em></h1><div><p>Choose a section of the train.<br>Swipe to explore the designs.</p><button class=line onclick="location.hash='#prices'">From £50 + £20/month ↗</button></div></div>
+<main><div id="websitesPanel"><div id=intro><h1>One studio.<br><em>Eleven categories.</em></h1><div><p>Slide along the train to play it.<br>Tap a part to see its designs.</p><button class=line onclick="location.hash='#prices'">From £50 + £20/month ↗</button></div></div>
 <div class=track><div id=train role=group aria-label="Website categories"></div></div>
 </div>
 <section id="shopsPanel" hidden aria-labelledby="shopsTitle">
@@ -20,7 +20,7 @@
 <article class="mug"><img loading="lazy" src="kopper/ba906acc8bad.jpg" alt=""><div><small>03　Copperware · Concept</small><h2>KOPPER</h2><a href="kopper/">Try 3D engraving ↗</a></div></article>
 <article class="nice" style="background:#ee2554"><img loading="lazy" src="nice/493.webp" alt=""><div><small>04　Frozen treats · Concept</small><h2>NICE Fruit Ice Bar</h2><a href="nice/">Choose a flavour ↗</a></div></article>
 </div></section>
-<section id="appsPanel" hidden aria-labelledby="appsTitle"><div class="shopIntro"><h1 id="appsTitle">One studio.<br><em>Apps in action.</em></h1><p>Tap any part of the bridge to open an app, then swipe to the next.</p></div>
+<section id="appsPanel" hidden aria-labelledby="appsTitle"><div class="shopIntro"><h1 id="appsTitle">One studio.<br><em>Apps in action.</em></h1><p>Slide along the bridge to play it. Tap any part to open an app.</p></div>
 <div class="appsBar"><a id="allApps" href="/software.html">All apps ↗</a><div><button id="appsBack" aria-label="Previous apps">←</button><button id="appsNext" aria-label="Next apps">→</button></div></div>
 <div id="appBridge"><div id="bridgeDeck"><img src="previews/bridge.webp?v=64" width="1983" height="556" loading="lazy" alt="One bridge built in twelve materials"></div></div><div id="appView" hidden role="dialog" aria-modal="true" aria-labelledby="appTitle"><div id="appReel" tabindex="0" aria-label="App screens"></div><div id="appBar"><button id="appBack">← Back</button><span id="appTitle" aria-live="polite"></span><a id="appTry">Try it ↗</a><button id="appPrev" aria-label="Previous app">←</button><button id="appNext" aria-label="Next app">→</button></div></div></section><section id="pricesPanel" hidden aria-labelledby="pricesTitle">
 <div class="shopIntro"><h1 id="pricesTitle">Your business.<br><em>Your identity.</em></h1>
@@ -117,4 +117,4 @@ document.getElementById('portfolio').onclick=e=>{
  e.preventDefault();history.replaceState(null,'',a.hash);render();window.scrollTo(0,0)
 }
 onkeydown=keys;onpopstate=render;onhashchange=render;render()
-</script><script src=apps.js?v=64></script><script src=keys.js?v=1></script><script src=offer.js></script>
+</script><script src=apps.js?v=64></script><script src=keys.js?v=2></script><script src=offer.js></script>

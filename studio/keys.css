@@ -1,28 +1,29 @@
-/* Parts of the train and the bridge that come forward under the mouse or a held finger. See keys.js. */
-.track{padding:44px 0;margin-top:-44px!important;margin-bottom:-44px!important}
+/* Parts of the train and the bridge as solid blocks that come forward under the mouse or a finger. See keys.js. */
+.track{padding:52px 16px;margin:-52px -16px!important;scroll-snap-type:none}
 #train{overflow:visible}
-.playing{scroll-snap-type:none}
+#bridgeDeck{isolation:isolate}
 #train button:hover{background:none;box-shadow:none}
-#appBridge{padding:44px 0 32px;margin-top:-36px}
+#appBridge{padding:52px 0 32px;margin-top:-44px}
 #intro,.appsBar{position:relative;z-index:1}
-.key{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
+.key{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom}
 #bridgeDeck .key:hover,#bridgeDeck .key:active{opacity:1;background:none}
-.key .face{position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;opacity:0;transform-origin:50% 55%;transition:transform .32s cubic-bezier(.2,1.5,.4,1),box-shadow .25s,border-radius .25s,opacity 0s .3s}
-#bridgeDeck .face{inset:0 0 auto;height:var(--h)}
-.key:first-of-type .face{transform-origin:0 55%}.key:last-of-type .face{transform-origin:100% 55%}
-/* Light across the middle and shade at both sides make the flat picture look rounded. */
-.key .face:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .25s;background:linear-gradient(transparent 76%,#000a),linear-gradient(90deg,#0008,transparent 20%,#fff3 42%,#fff2 54%,transparent 78%,#0009);box-shadow:inset 0 2px 1px #fff9,inset 0 -5px 9px #0008}
-.key.near{z-index:1}.key.up{z-index:2}
-.key.near .face,.key.up .face{opacity:1;transition-delay:0s}
-.key.near .face{transform:scale(1.028);box-shadow:0 5px 14px #0006}
-.key.up .face{transform:scale(1.1);border-radius:9px;box-shadow:0 9px 22px #0009,0 2px 7px #0008}
-.key.up .face:after{opacity:1}
-#bridgeDeck .key span{transition:translate .25s}#bridgeDeck .key.up span{translate:0 calc(var(--h)*.045)}
-.key.up:active .face{transform:scale(1.04);transition-duration:.08s}
-.key .face em{position:absolute;z-index:1;left:4px;right:4px;bottom:14px;font:500 clamp(14px,1.15vw,20px)/1.15 F2;letter-spacing:-.01em;text-align:center;text-wrap:balance;color:#fff;text-shadow:0 1px 3px #000,0 0 14px #000;opacity:0;transition:opacity .2s}
-.key.up .face em{opacity:1}
-@media(max-width:1100px){.key .face em{left:0;right:0;margin:auto;width:1.2em;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;text-align:left;font-size:16px}}
+.key .block{position:absolute;inset:0;pointer-events:none;visibility:hidden;transform-style:preserve-3d;will-change:transform}
+#bridgeDeck .block{inset:0 0 auto;height:var(--h)}
+.block i{position:absolute;background-image:var(--picture);background-repeat:no-repeat;background-size:var(--full) 100%}
+.block .front{inset:0;background-position:var(--x) 0;box-shadow:0 10px 26px rgb(0 0 0/calc(var(--lift)*.6))}
+/* A light that follows the pointer, a bright rim and a darker foot. */
+.block .front:after{content:"";position:absolute;inset:0;opacity:var(--lift);background:linear-gradient(transparent 76%,#000a),radial-gradient(75% 60% at var(--light) 38%,#fff6,transparent 70%),linear-gradient(90deg,#0006,transparent 16%,transparent 84%,#0006);box-shadow:inset 1px 2px 1px #fff9,inset -1px -3px 5px #0007}
+.block .left,.block .right{top:0;bottom:0;width:var(--deep)}
+.block .left{left:0;transform-origin:0 50%;transform:rotateY(90deg);background-position:var(--x) 0;filter:brightness(.62)}
+.block .right{right:0;transform-origin:100% 50%;transform:rotateY(-90deg);background-position:var(--end) 0;filter:brightness(.48)}
+.block .top,.block .bottom{left:0;right:0;height:var(--deep);background-size:var(--full) 900%}
+.block .top{top:0;transform-origin:50% 0;transform:rotateX(-90deg);background-position:var(--x) 0;filter:brightness(1.25)}
+.block .bottom{bottom:0;transform-origin:50% 100%;transform:rotateX(90deg);background-position:var(--x) 100%;filter:brightness(.4)}
+#bridgeDeck .key span{transition:translate .25s}#bridgeDeck .key.up span{translate:0 calc(var(--h)*.05)}
+.block em{position:absolute;z-index:1;left:4px;right:4px;bottom:14px;font:500 clamp(14px,1.15vw,20px)/1.15 F2;letter-spacing:-.01em;text-align:center;text-wrap:balance;color:#fff;text-shadow:0 1px 3px #000,0 0 14px #000;opacity:0;transition:opacity .2s}
+.key.up .block em{opacity:1}
+@media(max-width:1100px){.block em{left:0;right:0;margin:auto;width:1.2em;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;text-align:left;font-size:16px}}
 .soundSwitch{min-height:44px;font:500 15px F2;color:#373834}
 #intro .soundSwitch{margin-left:22px}.appsBar .soundSwitch{margin:0 auto 0 22px;font-size:16px;padding:10px 0 3px;min-width:0}
 @media(max-width:760px){#intro>div{flex-wrap:wrap}#intro .soundSwitch{margin:0;padding:4px 0 0;font-size:14px}}
-@media(prefers-reduced-motion:reduce){.key .face,.key .face:after,.key .face em{transition:none}.key.near .face{transform:none}.key.up .face{transform:scale(1.03)}}
+@media(max-width:680px){.track{padding:52px 0;margin:-52px -4vw!important}}
