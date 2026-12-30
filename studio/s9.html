@@ -6,7 +6,7 @@
 const q=s=>document.querySelector(s),panel=q('.nav-panel'),menu=q('.mobile-menu'),box=q('.hero-content'),home=box.innerHTML;
 function toggle(v){panel.classList.toggle('open',v);menu.textContent=v?'Close':'Menu';menu.setAttribute('aria-expanded',v)}
 menu.onclick=()=>toggle(!panel.classList.contains('open'));
-const pages={oferta:['Business websites','Websites start at £150. We agree on the scope and price after discussing your business.'],studio:['NOSMO Studio','We design and build websites for businesses worldwide. We start with what your customers need to find.'],kontakt:['Let’s talk','Email us about your business and your project.']};
+const pages={oferta:['Business websites','Websites start at £50 + £20/month. We agree on the scope and price after discussing your business.'],studio:['NOSMO Studio','We design and build websites for businesses worldwide. We start with what your customers need to find.'],kontakt:['Let’s talk','Email us about your business and your project.']};
 function show(k){toggle(false);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+k));let d=pages[k];box.innerHTML=d?'<p class=eyebrow>NOSMO STUDIO</p><h1>'+d[0]+'</h1><p class=hero-description>'+d[1]+'</p><div class=hero-buttons>'+(k==='kontakt'?'<a class="button primary" target=_blank rel=noopener href="mailto:hello@nosmo.tech">hello@nosmo.tech</a>':'<a class="button primary" href="#kontakt">Contact</a>')+'<a class="button secondary" href="#start">Home</a></div>':home}
 document.onclick=e=>{let a=e.target.closest('a');if(a&&a.hash){e.preventDefault();show(a.hash.slice(1))}};show('start')
 </script></body></html>
