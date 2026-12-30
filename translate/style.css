@@ -75,10 +75,6 @@ select,summary{color:var(--ink)}
 #grid .primary:disabled{opacity:.6}
 #grid article p{color:var(--soft)}
 #grid h3 b{font-size:16px}
-.studio{display:block;width:100%;aspect-ratio:1;position:relative;background-color:#070b14;background-size:200% 200%;background-repeat:no-repeat;transition:filter .25s}
-.studio:hover{filter:brightness(1.14)}
-.studio:after{content:'⤢';position:absolute;bottom:8px;right:9px;font-size:18px;color:#f1f6ff;background:#080d19ad;padding:4px 7px}
-.set0{background-image:url(collection.webp)}
 .pos0{background-position:0 0}.pos1{background-position:100% 0}.pos2{background-position:0 100%}.pos3{background-position:100% 100%}
 #grid article{display:flex;flex-direction:column}
 #grid .primary{margin-top:auto}
@@ -96,15 +92,9 @@ select,summary{color:var(--ink)}
 @media(max-width:760px){#grid,#others{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#grid article>div{padding:12px}#grid article p{font-size:13px;line-height:1.4}#grid h3{font-size:17px}#grid small{font-size:11px}#others strong{font-size:14px;padding:12px}#grid .primary{padding:6px;font-size:13px}#skins{margin-bottom:8px}}
 
 .visual,.visual .concept{background:#070b14;color:white}
-.visual .studio,#preview{max-width:min(100%,63vh);margin:auto}
-.visual .studio{max-width:390px}
-div.studio:after{display:none}
-.studio:hover{filter:none}
 #zoom [hidden]{display:none}
 #dismiss{z-index:3}
 #quick{color:white;background:#192232}
-html[data-look]:not([data-look=Midnight]) :is(.visual,.visual .concept,.studio,#zoom img){background-color:white;color:#192232}
-html[data-look]:not([data-look=Midnight]) .set0{background-image:url(light0.webp)}
 
 #grid .shape{width:100%;aspect-ratio:1.5;padding:22px;fill:none;stroke:var(--m);stroke-width:2.5;stroke-linecap:round;background:radial-gradient(circle at 25% 75%,color-mix(in srgb,var(--l) 28%,transparent),transparent 65%),radial-gradient(circle at 80% 80%,color-mix(in srgb,var(--m) 24%,transparent),transparent 60%)}
 #grid .price{font-size:26px;letter-spacing:-.04em;margin:auto 0 12px}
@@ -118,11 +108,6 @@ html[data-look]:not([data-look=Midnight]) .set0{background-image:url(light0.webp
 .app figcaption{font-size:13px;color:var(--soft);margin-top:10px}
 @media(max-width:800px){.app{grid-template-columns:1fr;gap:26px}}
 
-#grid article>.studio{flex:none;padding:0;aspect-ratio:1.5;background-image:url(more2.webp);background-size:200% 300%;background-position:0 79%}
-html[data-look]:not([data-look=Midnight]) #grid article>.studio{background-image:url(light3.webp)}
-.set1{background-image:url(more0.webp)}html[data-look]:not([data-look=Midnight]) .set1{background-image:url(light1.webp)}
-.set2{background-image:url(more1.webp)}html[data-look]:not([data-look=Midnight]) .set2{background-image:url(light2.webp)}
-.set3{background-image:url(more2.webp)}html[data-look]:not([data-look=Midnight]) .set3{background-image:url(light3.webp)}
 .pos0{background-position:0 0}
 .pos1{background-position:100% 0}
 .pos2{background-position:0 100%}
@@ -159,7 +144,20 @@ html[data-look]:not([data-look=Midnight]) #grid article>.studio{background-image
 @media(max-width:700px){.steps{grid-template-columns:1fr}}
 .android{border-left:3px solid var(--m);padding-left:14px;font-size:16px}
 .app .fine{margin-top:12px}
-#buy .android{margin-top:16px}
+#shop .android{margin-top:16px}
 #offers article{max-width:460px}
 #offers a.metal{justify-content:center;text-align:center}
 #offers small{color:var(--m)}
+/* v17: one shop, plain pictures */
+.visual img.heropic{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover}
+#offers{grid-template-columns:repeat(2,minmax(0,1fr))}
+#offers article{max-width:none}
+#offers article img,#grid article img,#shop article img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;background:#cfcfcf;display:block}
+#offers h3{font-size:28px;margin:10px 0}
+.colours{display:flex;gap:8px;margin:0 0 14px;color:var(--soft);font-size:14px}
+.colours button{padding:9px 16px;font-size:14px}
+.colours [aria-pressed=true]{border-color:var(--m);color:var(--m)}
+#grid article a.metal,#offers a.metal{justify-content:center;text-align:center;font-size:14px;margin-top:0;color:inherit}
+#grid .also{min-height:0}
+@media(max-width:700px){#offers{grid-template-columns:1fr}}
+@media(max-width:480px){#grid{grid-template-columns:1fr}}

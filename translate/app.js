@@ -79,23 +79,6 @@ document.querySelectorAll('.wave div').forEach((el,j)=>{for(let i=0;i<31;i++){le
 render()
 // Prices read on each shop's own page on 29 and 30 December 2026. Recheck before publishing.
 // name, fit, price, shop, description, link, picture, another shop's price
-const stock=[
- ['Belkin SoundForm ClearFit','Ear hook','£24.99','Argos','Up to 26 hours with the case. IPX5.','https://www.argos.co.uk/product/4543350','belkin','£26.99 at Belkin'],
- ['Amazfit Up','Ear clip','£39.99','Currys','Up to 24 hours with the case. IPX4.','https://www.currys.co.uk/products/amazfit-up-wireless-bluetooth-openear-earbuds-black-10285421.html','amazfit'],
- ['Skullcandy Push 540 Open','Ear hook','£39.99','Argos','Up to 42 hours with the case. IP44.','https://www.argos.co.uk/product/8962054','push540','£44.99 at Skullcandy'],
- ['JLab Flex Open','Ear clip','£49.99','hmv','Over 21 hours with the case. IPX4.','https://hmv.com/store/technology/headphones/jlab-flex-black-open-ear-clip-true-wireless-blueto','flex','£49.99 at Sports Direct'],
- ['Soundcore AeroFit 2','Ear hook','£69','Anker','Adjustable hooks. IP55.','https://www.anker.com/uk/products/a3874-aerofit-2-open-earbuds','aerofit2','£69.99 at Currys'],
- ['Skullcandy Push 720','Ear clip','£69.99','hmv','Up to 24 hours with the case. IP67.','https://hmv.com/store/technology/headphones/skullcandy-push-720-cement-grey-open-ear-true-wire','push720','£99.99 at Currys'],
- ['JLab Epic Open Sport','Ear hook','£79.99','Currys','Up to 30 hours with the case. IP55.','https://www.currys.co.uk/products/jlab-epic-open-sport-wireless-bluetooth-earbuds-black-10287254.html','epic','£79.99 at Argos'],
- ['Beyerdynamic Amiron Zero','Ear clip','£85','Richer Sounds','Up to 20 hours with the case. IP54.','https://www.richersounds.com/beyerdynamic-amiron-zero-black/','amiron','£129 at Currys'],
- ['Shokz OpenFit Air','Ear hook','£94','Argos','Light hooks for all-day wear.','https://www.argos.co.uk/product/3632190','openfitair'],
- ['Shokz OpenDots Air','Ear clip','£96','Currys','Up to 36 hours with the case. IP55.','https://www.currys.co.uk/products/shokz-opendots-air-wireless-bluetooth-earbuds-black-10307430.html','dots'],
- ['Shokz OpenFit Air 2','Ear hook','£109','Currys','Up to 36 hours with the case.','https://www.currys.co.uk/products/shokz-openfit-air-2-wireless-bluetooth-earbuds-black-10310261.html','openfitair2'],
- ['Shokz OpenFit 2+','Ear hook','£134','Currys','Up to 48 hours with the case. IP55.','https://www.currys.co.uk/products/shokz-openfit-2-wireless-bluetooth-earbuds-black-10292114.html','openfit2'],
- ['Huawei FreeClip 2','Ear clip','£139.99','Argos','Up to 38 hours with the case.','https://www.argos.co.uk/product/7948206','freeclip2'],
- ['Soundcore AeroClip 2','Ear clip','£142.99','Anker','Open clip in midnight black.','https://www.anker.com/uk/products/d1105-aeroclip-2-clip-on-earbuds-with-clearest-calls','aeroclip2','£159 at Currys'],
- ['Bose Sport Open','Ear clip','£149','Currys','Up to 29 hours with the case. IP54.','https://www.currys.co.uk/products/bose-sport-open-wireless-bluetooth-earbuds-black-10312011.html','bose']
-]
 function read(key){try{return localStorage.getItem(key)}catch{return null}}
 function save(key,v){try{localStorage.setItem(key,v)}catch{}}
 function group(id,names,initial,change){
@@ -108,13 +91,6 @@ group('skins',['Dark','Light'],look&&look!=='Midnight'?'Light':'Dark',n=>{
  const skin=n==='Light'?'Vanilla':'Midnight'
  document.documentElement.dataset.look=skin;save('look',skin);document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).backgroundColor
 })
-group('filters',['All','Ear hook','Ear clip'],null,filter=>{
- $('grid').innerHTML=stock.filter(([,fit])=>filter==='All'||filter===fit).map(([name,fit,price,shop,desc,url,pic,also])=>
-  '<article><img class="pic" src="buds-'+pic+'.webp" width="900" height="600" loading="lazy" alt="Illustration of '+name+'"><div><small>'+fit+'</small><h3>'+name+'</h3><p>'+desc+'</p><strong class="price">'+price+'</strong><span class="also">'+(also?'Also '+also:'')+'</span><a class="primary full" href="'+url+'" target="_blank" rel="noopener">Buy at '+shop+' ↗</a></div></article>').join('')
-})
-// Illustrations from the original page. No confirmed UK offer, so no price or shop link.
-const designs=['Huawei FreeClip','Soundcore AeroFit','Lenovo RS103','Lenovo TA410','Lenovo Earzer X15 Pro II','Lenovo RS119','Lenovo LP25','Lenovo LE302','UGREEN FitBuds 30H','Baseus Eli Sport 2']
-$('others').innerHTML=designs.map((name,i)=>'<article><div role="img" aria-label="Illustration of '+name+'" class="studio set'+(1+(i>>2))+' pos'+i%4+'"></div><strong>'+name+'</strong></article>').join('')
 window.addEventListener('pagehide',()=>stop())
 
 $('sampleLink').onclick=e=>{e.preventDefault();$('quick').click()}
@@ -123,33 +99,54 @@ player.addEventListener('play',()=>$('adVideo').pause())
 // App download. While this is empty, the button asks for access by email.
 const appFile=''
 if(appFile){$('getApp').href=appFile;$('getApp').textContent='Download for Android ↓'}
-// Earbuds we sell ourselves. The section stays hidden while this list is empty.
-// {name, fit, colours:[], price, desc, img, shop, soon:true}  = shown, cannot be ordered yet
-// To sell a pair, remove soon and add days:'2 to 5' and pay:{Black:'payment link'}, one link per colour. Without pay the button orders by email.
+// The shop. Every pair is sold by us. soon:true = shown, cannot be ordered yet.
+// top:true = shown large, with a light and a dark picture. colours: [name, picture].
+// To start selling a pair: remove soon, add days:'2 to 5' and pay:{Black:'payment link'} (one link per colour). Without pay the button orders by email.
 const offers=[
- {soon:true,name:'Lenovo TC3403',fit:'Ear clip',colours:['Black','White'],price:'19.99',desc:'Light clip with a pocket charging case. Bluetooth 5.3.',img:'buds-tc3403.webp'},
- {soon:true,name:'Baseus Bass 15 Clip',fit:'Ear clip',colours:['Black','White'],price:'22.99',desc:'Soft, flexible clip. Up to 30 hours with the case.',img:'buds-baseus15.webp'},
- {soon:true,name:'REMAX OpenBuds P5 Pro',fit:'Ear hook',colours:['White'],price:'24.99',desc:'Hook that stays put when you move. About 12 hours of music.',img:'buds-p5pro.webp',shop:'£43.85 at Lux-Case'}
+ {soon:true,top:true,name:'Baseus BC1',fit:'Ear clip',colours:[['Black','bc1'],['White','bc1-white']],price:'24.99',desc:'Up to 38 hours with the case. IP55.'},
+ {soon:true,top:true,name:'Baseus BF1 Lite',fit:'Ear hook',colours:[['Black','bf1lite'],['White','bf1lite-white']],price:'32.99',desc:'Up to 60 hours with the case.'},
+ {soon:true,name:'Lenovo TC3403',fit:'Ear clip',colours:[['Black','lenovo'],['White','lenovo-white']],price:'19.99',desc:'Light clip with a pocket charging case. Bluetooth 5.3.'},
+ {soon:true,name:'REMAX OpenBuds P5 Pro',fit:'Ear hook',colours:[['White','remax'],['Navy','remax-navy']],price:'24.99',desc:'Hook that stays put when you move. About 12 hours of music.'},
+ {soon:true,name:'Baseus Bass 15 Clip',fit:'Ear clip',colours:[['Black','baseus']],price:'22.99',desc:'Soft, flexible clip. Up to 30 hours with the case.'},
+ {soon:true,name:'Belkin SoundForm ClearFit',fit:'Ear hook',colours:[['Black','belkin']],price:'34.99',desc:'Up to 26 hours with the case. IPX5.'},
+ {soon:true,name:'Amazfit Up',fit:'Ear clip',colours:[['Black','amazfit']],price:'36.99',desc:'Up to 24 hours with the case. IPX4.'},
+ {soon:true,name:'Skullcandy Push 540 Open',fit:'Ear hook',colours:[['Black','push540']],price:'49.99',desc:'Up to 42 hours with the case. IP44.'},
+ {soon:true,name:'JLab Flex Open',fit:'Ear clip',colours:[['Black','flex']],price:'59.99',desc:'Over 21 hours with the case. IPX4.'},
+ {soon:true,name:'Soundcore AeroFit 2',fit:'Ear hook',colours:[['Black','aerofit2']],price:'79.99',desc:'Adjustable hooks. IP55.'},
+ {soon:true,name:'Skullcandy Push 720',fit:'Ear clip',colours:[['Grey','push720']],price:'79.99',desc:'Up to 24 hours with the case. IP67.'},
+ {soon:true,name:'JLab Epic Open Sport',fit:'Ear hook',colours:[['Black','epic']],price:'89.99',desc:'Up to 30 hours with the case. IP55.'},
+ {soon:true,name:'Beyerdynamic Amiron Zero',fit:'Ear clip',colours:[['Black','amiron']],price:'94.99',desc:'Up to 20 hours with the case. IP54.'},
+ {soon:true,name:'Shokz OpenFit Air',fit:'Ear hook',colours:[['Black','openfitair']],price:'89.99',desc:'Light hooks for all-day wear.'},
+ {soon:true,name:'Shokz OpenDots Air',fit:'Ear clip',colours:[['Black','dots']],price:'106.99',desc:'Up to 36 hours with the case. IP55.'},
+ {soon:true,name:'Shokz OpenFit Air 2',fit:'Ear hook',colours:[['Black','openfitair2']],price:'119.99',desc:'Up to 36 hours with the case.'},
+ {soon:true,name:'Shokz OpenFit 2+',fit:'Ear hook',colours:[['Black','openfit2']],price:'144.99',desc:'Up to 48 hours with the case. IP55.'},
+ {soon:true,name:'Huawei FreeClip 2',fit:'Ear clip',colours:[['Black','freeclip2']],price:'149.99',desc:'Up to 38 hours with the case.'},
+ {soon:true,name:'Soundcore AeroClip 2',fit:'Ear clip',colours:[['Black','aeroclip2']],price:'152.99',desc:'Open clip in midnight black.'},
+ {soon:true,name:'Bose Sport Open',fit:'Ear clip',colours:[['Black','bose']],price:'158.99',desc:'Up to 29 hours with the case. IP54.'}
 ]
 const sellable=offers.filter(o=>!o.soon)
-if(offers.length)$('buy').hidden=false
 if(sellable.length){
- for(const id of ['steps','sellNote','terms','ownSales'])$(id).hidden=false
- $('shopSales').textContent='the'
- $('buyTag').textContent='02　/　ORDER HERE'
+ for(const id of ['steps','sellNote','terms'])$(id).hidden=false
  $('buyIntro').textContent='The price includes UK delivery, and the N Translate app comes with every pair.'
- $('payStep').textContent=sellable.every(o=>o.pay&&o.colours.every(c=>o.pay[c]))?'Pay by card on a secure payment page.':'We confirm your order by email and send you a secure payment link. You pay nothing before that.'
+ $('whoSells').textContent='We do, NOSMO Technology Limited. For delivery, returns or a faulty pair, email us.'
+ $('payStep').textContent=sellable.every(o=>o.pay&&o.colours.every(([c])=>o.pay[c]))?'Pay by card on a secure payment page.':'We confirm your order by email and send you a secure payment link. You pay nothing before that.'
 }
-document.querySelectorAll('main section:not([hidden]) .tag').forEach((t,i)=>{if(/^\d/.test(t.textContent))t.textContent=t.textContent.replace(/^\d+/,String(i+1).padStart(2,'0'))})
-$('offers').innerHTML=offers.map((o,i)=>'<article><img src="'+o.img+'" width="900" height="600" loading="lazy" alt="Illustration of '+o.name+'"><div><small>'+o.fit+(o.soon?' · Coming soon':'')+'</small><h3>'+o.name+'</h3><p>'+o.desc+'</p><strong class="price">£'+o.price+'</strong><span class="also">'+(o.soon?'Planned price with UK delivery.':'UK delivery included, '+o.days+' working days.')+(o.shop?' '+o.shop+'.':'')+'</span>'+(o.soon?'<span class="also">'+o.colours.join(' or ')+'</span>':'<label for="colour'+i+'">Colour</label><select id="colour'+i+'">'+o.colours.map(c=>'<option>'+c+'</option>').join('')+'</select>')+'<a class="'+(o.soon?'metal':'primary')+' full" id="order'+i+'"></a></div></article>').join('')
-offers.forEach((o,i)=>{
- const link=$('order'+i),colour=$('colour'+i)
- const mail=(subject,body)=>'mailto:hello@nosmo.tech?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
- if(o.soon){link.textContent='Tell me when it’s ready ↗';link.href=mail('Tell me when it’s ready: '+o.name,'Please email me when '+o.name+' is ready to order.\n');return}
- function set(){
-  const pay=o.pay&&o.pay[colour.value]
-  link.textContent=pay?'Buy now ↗':'Order by email ↗'
-  link.href=pay||mail('Order: '+o.name,'I would like to order:\n'+o.name+', '+colour.value+', £'+o.price+' with UK delivery\nQuantity: 1\n\nName:\nDelivery address:\nPhone model (Android):\n')
+const mail=(subject,body)=>'mailto:hello@nosmo.tech?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+function card(o){
+ const el=document.createElement('article')
+ el.innerHTML='<img width="1200" height="800" loading="lazy"><div><small>'+o.fit+(o.soon?' · Coming soon':'')+'</small><h3>'+o.name+'</h3><p>'+o.desc+'</p><div class="colours" role="group" aria-label="Colour"></div><strong class="price">£'+o.price+'</strong><span class="also">'+(o.soon?'Planned price with UK delivery':'UK delivery included, '+o.days+' working days')+'</span><a class="'+(o.soon?'metal':'primary')+' full"></a></div>'
+ const link=el.querySelector('a'),img=el.querySelector('img'),box=el.querySelector('.colours')
+ function choose(n){
+  const [colour,pic]=o.colours[n],pay=o.pay&&o.pay[colour]
+  img.src='pic-'+pic+'.webp';img.alt=o.name+' in '+colour.toLowerCase()+', 3D illustration'
+  Array.from(box.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+  link.textContent=o.soon?'Tell me when it’s ready ↗':pay?'Buy now ↗':'Order by email ↗'
+  link.href=o.soon?mail('Tell me when it’s ready: '+o.name,'Please email me when '+o.name+' in '+colour.toLowerCase()+' is ready to order.\n'):pay||mail('Order: '+o.name,'I would like to order:\n'+o.name+', '+colour+', £'+o.price+' with UK delivery\nQuantity: 1\n\nName:\nDelivery address:\nPhone model (Android):\n')
  }
- colour.onchange=set;set()
-})
+ if(o.colours.length>1)o.colours.forEach(([c],n)=>{const b=document.createElement('button');b.type='button';b.className='metal';b.textContent=c;b.onclick=()=>choose(n);box.append(b)})
+ else box.textContent=o.colours[0][0]
+ choose(0)
+ return el
+}
+$('offers').append(...offers.filter(o=>o.top).map(card))
+group('filters',['All','Ear hook','Ear clip'],null,filter=>$('grid').replaceChildren(...offers.filter(o=>!o.top&&(filter==='All'||filter===o.fit)).sort((a,b)=>a.price-b.price).map(card)))
