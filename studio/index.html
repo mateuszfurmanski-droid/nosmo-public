@@ -6,7 +6,7 @@
 <meta property="og:image" content="https://nosmotechnology.co.uk/studio/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NOSMO Studio. Your business. Your identity. Websites from £50 + £20/month.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel=preload href="fonts/F2.woff" as=font type="font/woff" crossorigin><link rel=stylesheet href=fonts.css><link rel=stylesheet href=brand.css><link rel=stylesheet href=workshop.css>
-<link rel=stylesheet href=rail.css?v=44><link rel=stylesheet href=apps.css?v=64><link rel=stylesheet href=offer.css?v=2><body>
+<link rel=stylesheet href=rail.css?v=45><link rel=stylesheet href=apps.css?v=65><link rel=stylesheet href=keys.css?v=1><link rel=stylesheet href=offer.css?v=2><body>
 <div id=front>
 <header><a class=mark href="https://nosmotechnology.co.uk/" aria-label="NOSMO home"><i></i><span>Studio</span></a><nav id="portfolio" aria-label="Portfolio"><a href="#websites" aria-current="page">Websites</a><a href="#shops">Shops</a><a href="#apps">Apps</a><a href="#prices">Prices</a></nav><button class=black onclick="location.href='mailto:hello@nosmo.tech'">Get in touch ↗</button></header>
 <main><div id="websitesPanel"><div id=intro><h1>One studio.<br><em>Eleven categories.</em></h1><div><p>Choose a section of the train.<br>Swipe to explore the designs.</p><button class=line onclick="location.hash='#prices'">From £50 + £20/month ↗</button></div></div>
@@ -60,6 +60,7 @@
 .shopsGrid article{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;height:clamp(340px,33vw,565px);padding:clamp(16px,2vw,38px);color:white;background:#191918}
 .shopsGrid img,.shopsGrid article:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .shopsGrid .wear img{object-position:82% 50%}
+.shopsGrid .nice img{top:-41.5%;height:183%}
 .shopsGrid article:before{content:"";background:linear-gradient(transparent 24%,#08080555 47%,#090906ed);z-index:-1}
 .shopsGrid small{font:500 clamp(10px,.83vw,14px) F2;letter-spacing:.09em;text-transform:uppercase}
 .shopsGrid h2{font-size:clamp(23px,2.6vw,46px);margin:9px 0;letter-spacing:-.045em}
@@ -75,7 +76,7 @@
 .shopsGrid article{height:clamp(136px,21svh,202px);padding:14px 5vw;align-items:center}
 .shopsGrid h2{font-size:clamp(23px,5.8vw,34px);margin:6px 0 0}
 .shopsGrid article:before{background:linear-gradient(90deg,#0b0c0df5,#121315ac 44%,transparent 95%)}
-.shopsGrid img{object-position:center 54%}.shopsGrid .mug img{width:68%;left:32%;object-position:50% 62%}
+.shopsGrid img{object-position:center 54%}.shopsGrid .mug img{width:68%;left:32%;object-position:50% 62%;-webkit-mask:linear-gradient(90deg,#0000,#000 35%);mask:linear-gradient(90deg,#0000,#000 35%)}
 .shopsGrid a{padding:6px 0;font-size:15px}
 }
 #front>header{position:sticky;top:0;background:#fafaf8;z-index:5}
@@ -116,4 +117,4 @@ document.getElementById('portfolio').onclick=e=>{
  e.preventDefault();history.replaceState(null,'',a.hash);render();window.scrollTo(0,0)
 }
 onkeydown=keys;onpopstate=render;onhashchange=render;render()
-</script><script src=apps.js?v=64></script><script src=offer.js></script>
+</script><script src=apps.js?v=64></script><script src=keys.js?v=1></script><script src=offer.js></script>

@@ -1,0 +1,28 @@
+/* Parts of the train and the bridge that come forward under the mouse or a held finger. See keys.js. */
+.track{padding:44px 0;margin-top:-44px!important;margin-bottom:-44px!important}
+#train{overflow:visible}
+.playing{scroll-snap-type:none}
+#train button:hover{background:none;box-shadow:none}
+#appBridge{padding:44px 0 32px;margin-top:-36px}
+#intro,.appsBar{position:relative;z-index:1}
+.key{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-x pan-y}
+#bridgeDeck .key:hover,#bridgeDeck .key:active{opacity:1;background:none}
+.key .face{position:absolute;inset:0;pointer-events:none;background-repeat:no-repeat;opacity:0;transform-origin:50% 55%;transition:transform .32s cubic-bezier(.2,1.5,.4,1),box-shadow .25s,border-radius .25s,opacity 0s .3s}
+#bridgeDeck .face{inset:0 0 auto;height:var(--h)}
+.key:first-of-type .face{transform-origin:0 55%}.key:last-of-type .face{transform-origin:100% 55%}
+/* Light across the middle and shade at both sides make the flat picture look rounded. */
+.key .face:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .25s;background:linear-gradient(transparent 76%,#000a),linear-gradient(90deg,#0008,transparent 20%,#fff3 42%,#fff2 54%,transparent 78%,#0009);box-shadow:inset 0 2px 1px #fff9,inset 0 -5px 9px #0008}
+.key.near{z-index:1}.key.up{z-index:2}
+.key.near .face,.key.up .face{opacity:1;transition-delay:0s}
+.key.near .face{transform:scale(1.028);box-shadow:0 5px 14px #0006}
+.key.up .face{transform:scale(1.1);border-radius:9px;box-shadow:0 9px 22px #0009,0 2px 7px #0008}
+.key.up .face:after{opacity:1}
+#bridgeDeck .key span{transition:translate .25s}#bridgeDeck .key.up span{translate:0 calc(var(--h)*.045)}
+.key.up:active .face{transform:scale(1.04);transition-duration:.08s}
+.key .face em{position:absolute;z-index:1;left:4px;right:4px;bottom:14px;font:500 clamp(14px,1.15vw,20px)/1.15 F2;letter-spacing:-.01em;text-align:center;text-wrap:balance;color:#fff;text-shadow:0 1px 3px #000,0 0 14px #000;opacity:0;transition:opacity .2s}
+.key.up .face em{opacity:1}
+@media(max-width:1100px){.key .face em{left:0;right:0;margin:auto;width:1.2em;writing-mode:vertical-rl;rotate:180deg;white-space:nowrap;text-align:left;font-size:16px}}
+.soundSwitch{min-height:44px;font:500 15px F2;color:#373834}
+#intro .soundSwitch{margin-left:22px}.appsBar .soundSwitch{margin:0 auto 0 22px;font-size:16px;padding:10px 0 3px;min-width:0}
+@media(max-width:760px){#intro>div{flex-wrap:wrap}#intro .soundSwitch{margin:0;padding:4px 0 0;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.key .face,.key .face:after,.key .face em{transition:none}.key.near .face{transform:none}.key.up .face{transform:scale(1.03)}}

@@ -9,7 +9,7 @@
 #bridgeDeck a:hover,#bridgeDeck a:active{background:linear-gradient(#fff3,#fff3) 0 0/100% var(--h) no-repeat}
 #bridgeDeck span{display:block;padding:10px 4px 0 6px;font:14px/1.25 F2;letter-spacing:0;color:#171818}
 #bridgeDeck span i{width:44px;height:20px;margin:0 0 6px}
-@media(min-width:761px){#appBridge{--h:calc(100vw*556/1983)}}
+@media(min-width:761px){#appBridge{--h:calc(min(100vw,1800px)*556/1983)}}
 /* One app on the whole screen, swiped like the Websites viewer. */
 #appView:not([hidden]){position:fixed;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#111;color:#fff;z-index:10}
 #appReel{display:flex;min-width:0;overflow-x:auto;overscroll-behavior:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
