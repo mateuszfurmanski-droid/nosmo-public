@@ -103,8 +103,8 @@ if(appFile){$('getApp').href=appFile;$('getApp').textContent='Download for Andro
 // top:true = shown large, with a light and a dark picture. colours: [name, picture].
 // To start selling a pair: remove soon, add days:'2 to 5' and pay:{Black:'payment link'} (one link per colour). Without pay the button orders by email.
 const offers=[
- {soon:true,top:true,name:'Baseus BC1',fit:'Ear clip',colours:[['Black','bc1'],['White','bc1-white']],price:'24.99',desc:'Up to 38 hours with the case. IP55.'},
- {soon:true,top:true,name:'Baseus BF1 Lite',fit:'Ear hook',colours:[['Black','bf1lite'],['White','bf1lite-white']],price:'32.99',desc:'Up to 60 hours with the case.'},
+ {soon:true,top:true,eta:'about 7 to 10 days',name:'Baseus BC1',fit:'Ear clip',colours:[['Black','bc1'],['White','bc1-white']],price:'24.99',desc:'Up to 38 hours with the case. IP55.'},
+ {soon:true,top:true,eta:'about 7 to 10 days',name:'Baseus BF1 Lite',fit:'Ear hook',colours:[['Black','bf1lite'],['White','bf1lite-white']],price:'32.99',desc:'Up to 60 hours with the case.'},
  {soon:true,name:'Lenovo TC3403',fit:'Ear clip',colours:[['Black','lenovo'],['White','lenovo-white']],price:'19.99',desc:'Light clip with a pocket charging case. Bluetooth 5.3.'},
  {soon:true,name:'REMAX OpenBuds P5 Pro',fit:'Ear hook',colours:[['White','remax'],['Navy','remax-navy']],price:'24.99',desc:'Hook that stays put when you move. About 12 hours of music.'},
  {soon:true,name:'Baseus Bass 15 Clip',fit:'Ear clip',colours:[['Black','baseus']],price:'22.99',desc:'Soft, flexible clip. Up to 30 hours with the case.'},
@@ -134,7 +134,7 @@ if(sellable.length){
 const mail=(subject,body)=>'mailto:hello@nosmo.tech?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
 function card(o){
  const el=document.createElement('article')
- el.innerHTML='<img width="1200" height="800" loading="lazy"><div><small>'+o.fit+(o.soon?' · Coming soon':'')+'</small><h3>'+o.name+'</h3><p>'+o.desc+'</p><div class="colours" role="group" aria-label="Colour"></div><strong class="price">£'+o.price+'</strong><span class="also">'+(o.soon?'Planned price with UK delivery':'UK delivery included, '+o.days+' working days')+'</span><a class="'+(o.soon?'metal':'primary')+' full"></a></div>'
+ el.innerHTML='<img width="1200" height="800" loading="lazy"><div><small>'+o.fit+(o.soon?' · Coming soon':'')+'</small><h3>'+o.name+'</h3><p>'+o.desc+'</p><div class="colours" role="group" aria-label="Colour"></div><strong class="price">£'+o.price+'</strong><span class="also">'+(o.soon?'Planned price with UK delivery. '+(o.eta?'Delivery: '+o.eta+'.':'Delivery time to be confirmed.'):'UK delivery included, '+o.days+' working days')+'</span><a class="'+(o.soon?'metal':'primary')+' full"></a></div>'
  const link=el.querySelector('a'),img=el.querySelector('img'),box=el.querySelector('.colours')
  function choose(n){
   const [colour,pic]=o.colours[n],pay=o.pay&&o.pay[colour]
