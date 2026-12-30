@@ -1,76 +1,36 @@
 // The train (Websites) and the bridge (Apps) play like a piano. Each part is a solid block that comes forward under
-// the mouse or a finger, and plays the next white key, low on the left to high on the right, in the sound of its material.
+// the mouse or a finger, and plays the next piano note, low on the left to high on the right, in the real sound of its material.
 {
-// ---- Sound. Everything is synthesised here, so there are no audio files to load.
-// The first number of each partial is a multiple of the note. 1 is always the loudest, so every material is in tune.
-const partials={ // multiple, level, seconds
- crystal:[[1,.6,1.9],[2,.12,1.4],[4.02,.2,1],[6.7,.1,.5]],
- steel:[[1,.55,1.2],[2,.2,.9],[2.76,.22,.7],[5.4,.2,.45],[8.9,.08,.2]],
- bronze:[[1,.6,1.2],[2,.28,.8],[2.4,.16,.5],[3,.18,.5],[4.5,.1,.3]],
- iron:[[1,.65,.6],[1.5,.2,.25],[2.63,.3,.2],[4.2,.16,.12]],
- gold:[[1,.6,1.8],[2,.34,1.4],[3,.2,1],[4.17,.12,.6]],
- stone:[[1,.8,.38],[2.7,.25,.1],[5.1,.15,.05]],
- wood:[[1,.8,.5],[3.93,.22,.12],[9.2,.07,.04]],
- carbon:[[1,.7,.3],[3,.3,.09],[6.3,.2,.04]],
- vinyl:[[1,.65,1],[2,.22,.6],[3,.08,.3]],
- paper:[[1,.6,.35],[2,.12,.15]]
-}
-const trim={crystal:.8,steel:1,bronze:1,iron:1.4,gold:.8,stone:1.7,wood:1.5,carbon:2,vinyl:1.05,paper:1.7,ball:1.4,pencil:2,neon:1.6,jelly:1.7,piston:1.2} // evens the materials out
+// ---- Sound. Real recordings, already tuned, one for each part. They sit in sounds.js and load after the page.
 const player=(ctx,master)=>{
- let out
- const noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),data=noise.getChannelData(0)
- for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
- const env=(t,level,length,attack=.002)=>{
-  const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+attack)
-  g.gain.exponentialRampToValueAtTime(.0001,t+attack+length);g.connect(out);return g}
- const tone=(t,from,to,level,length,type='sine',glide=.05)=>{
-  const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(from,t)
-  if(to!==from)o.frequency.exponentialRampToValueAtTime(to,t+glide)
-  o.connect(env(t,level,length));o.start(t);o.stop(t+length+.1)}
- const hiss=(t,type,from,to,level,length,q=1,attack)=>{
-  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter();s.buffer=noise;f.type=type;f.Q.value=q
-  f.frequency.setValueAtTime(from,t);if(to!==from)f.frequency.exponentialRampToValueAtTime(to,t+length)
-  s.connect(f).connect(env(t,level,length,attack));s.start(t,Math.random()*.3);s.stop(t+length+.1)}
- const strike=(t,name,hz)=>{for(const [n,level,length] of partials[name])tone(t,hz*n,hz*n,level,length)}
- const sounds={
-  crystal(t,hz){strike(t,'crystal',hz);hiss(t,'highpass',7000,7000,.12,.03)},
-  steel(t,hz){strike(t,'steel',hz);hiss(t,'bandpass',4200,4200,.35,.04,2)},
-  bronze(t,hz){strike(t,'bronze',hz);hiss(t,'bandpass',2200,2200,.4,.05,1.5)},
-  iron(t,hz){strike(t,'iron',hz);hiss(t,'bandpass',900,900,.7,.1,1.2)},
-  gold(t,hz){strike(t,'gold',hz)},
-  stone(t,hz){strike(t,'stone',hz);hiss(t,'lowpass',1400,400,1,.07)},
-  carbon(t,hz){strike(t,'carbon',hz);hiss(t,'bandpass',3000,3000,.7,.03,3)},
-  wood(t,hz){strike(t,'wood',hz);hiss(t,'bandpass',1500,1500,.3,.03)},
-  vinyl(t,hz){strike(t,'vinyl',hz);for(const d of [.02,.09,.21,.3])hiss(t+d,'bandpass',3500,3500,.25,.008)},
-  paper(t,hz){strike(t,'paper',hz);hiss(t,'bandpass',1800,5200,.7,.1,.8,.02);hiss(t+.12,'bandpass',4800,2200,.4,.08,.8,.02)},
-  ball(t,hz){tone(t,hz*2.2,hz,1,.45,'sine',.045);hiss(t,'bandpass',750,750,.6,.04);hiss(t+.05,'bandpass',900,1300,.2,.5,.8,.2)},
-  pencil(t,hz){for(const d of [0,.07])hiss(t+d,'bandpass',5200,6200,.6,.035,2);tone(t,hz,hz,.6,.4,'triangle')},
-  jelly(t,hz){tone(t,hz*.55,hz,.8,.4,'sine',.09);tone(t+.13,hz*1.1,hz*2,.25,.12,'sine',.06)},
-  neon(t,hz){for(const d of [.996,1.004]){const o=ctx.createOscillator(),f=ctx.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz*d
-    f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(hz*6,t);f.frequency.exponentialRampToValueAtTime(hz*.9,t+.2)
-    o.connect(f).connect(env(t,.3,.6,.005));o.start(t);o.stop(t+.75)}},
-  piston(t,hz){tone(t,130,52,.6,.1);strike(t,'iron',hz);hiss(t+.08,'highpass',3000,5000,.16,.22)}
- }
- return (name,t,hz,level=1,side=0)=>{ // side: -1 left ear, 1 right ear
-  const g=ctx.createGain();g.gain.value=trim[name]*level;out=g
+ const sounds={},ready={}
+ const load=name=>ready[name]||=new Promise((done,fail)=>{ // older Safari only knows the callback form
+  const text=atob(window.studioSounds[name]),bytes=new Uint8Array(text.length);for(let i=0;i<text.length;i++)bytes[i]=text.charCodeAt(i)
+  ctx.decodeAudioData(bytes.buffer,done,fail)}).then(buffer=>{
+   const d=buffer.getChannelData(0);let start=0;while(start<d.length&&Math.abs(d[start])<.01)start++ // the silence an MP3 starts with
+   sounds[name]={buffer,start:Math.max(0,start-40)/buffer.sampleRate}})
+ const play=(name,t,level=1,side=0)=>{ // side: -1 left ear, 1 right ear
+  if(!sounds[name]){load(name).then(()=>{if(ctx.currentTime<t+.25)play(name,Math.max(t,ctx.currentTime),level,side)},()=>{});return}
+  const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=sounds[name].buffer;g.gain.value=level;s.connect(g)
   if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=side;g.connect(p).connect(master)}else g.connect(master)
-  sounds[name](t,hz)}
-}
+  s.start(t,sounds[name].start)}
+ play.load=load;return play}
 const chain=ctx=>{ // a little room around the sound, and a limiter so a fast slide never gets loud
  const input=ctx.createGain(),limit=ctx.createDynamicsCompressor(),room=ctx.createConvolver(),wet=ctx.createGain(),level=ctx.createGain()
- const n=ctx.sampleRate*.9|0,echo=ctx.createBuffer(2,n,ctx.sampleRate)
+ const n=ctx.sampleRate*.7|0,echo=ctx.createBuffer(2,n,ctx.sampleRate)
  for(const c of [0,1]){const d=echo.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**4}
- room.buffer=echo;input.gain.value=1;wet.gain.value=.2;limit.threshold.value=-20;limit.ratio.value=20;limit.attack.value=.001;level.gain.value=.7
+ room.buffer=echo;input.gain.value=1.2;wet.gain.value=.12;limit.threshold.value=-9;limit.knee.value=6;limit.ratio.value=14;limit.attack.value=.002;limit.release.value=.12;level.gain.value=.7
  input.connect(limit);input.connect(room).connect(wet).connect(limit);limit.connect(level).connect(ctx.destination);return input}
-const scale=[262,294,330,349,392,440,494,523,587,659,698,784] // the white piano keys from middle C up to G
 let ctx,play,on=true
 try{on=localStorage.getItem('studioSound')!=='off'}catch{}
+const recordings=new Promise(done=>{const add=()=>{const s=document.createElement('script');s.src='sounds.js?v=3';s.onload=done;document.head.append(s)}
+ document.readyState==='complete'?add():addEventListener('load',add)})
 // Browsers keep a page silent until its first click or tap.
 const wake=()=>{if(!on)return
- if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();play=player(ctx,chain(ctx))}
+ if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ctx=new A();play=player(ctx,chain(ctx));recordings.then(()=>{for(const name in window.studioSounds)play.load(name)})}
  if(ctx.state!=='running')ctx.resume().catch(()=>{})}
 for(const type of ['pointerdown','pointerup','touchend','click','keydown'])addEventListener(type,wake,{capture:true,passive:true})
-window.studioKeys={player,chain,scale} // used by the sound check
+window.studioKeys={player,chain,recordings} // used by the sound check
 
 const switches=[]
 const soundButton=()=>{const b=document.createElement('button');b.type='button';b.className='soundSwitch'
@@ -124,7 +84,7 @@ const keyboard=(scroller,board,parts,picture,materials,widths,names)=>{
   })
   frame=moving?requestAnimationFrame(tick):0}
  const hit=(i,delay,level)=>{
-  if(on&&ctx&&ctx.state==='running')play(materials[i],ctx.currentTime+.005+delay,scale[i],level,(i/(count-1)-.5)*1.2)
+  if(on&&ctx&&ctx.state==='running'&&window.studioSounds)play(materials[i],ctx.currentTime+.005+delay,level,(i/(count-1)-.5)*1.2)
   setTimeout(()=>{keys[i].v+=4;run()},delay*1000)}
  let when=0
  const reach=i=>{ // a quick slide still plays every part it passed
@@ -185,9 +145,9 @@ const keyboard=(scroller,board,parts,picture,materials,widths,names)=>{
 }
 const id=n=>document.getElementById(n),train=id('train'),deck=id('bridgeDeck')
 keyboard(train.parentElement,train,[...train.children],'rail.webp',
- ['ball','stone','vinyl','paper','bronze','crystal','pencil','neon','wood','gold','jelly'],
+ ['ball','concrete','vinyl','comic','bronze','crystal','blueprint','neon','wood','gold','jelly'],
  [55,55,53,51,50,50,49,50,46,45,46],groups.map(g=>g.title))
 keyboard(id('appBridge'),deck,[...deck.querySelectorAll('a')],deck.querySelector('img').getAttribute('src'),
- ['stone','stone','iron','stone','piston','carbon','steel','bronze','stone','crystal','pencil','paper'],Array(12).fill(1))
+ ['pylon','painted','iron','limestone','piston','carbon','steel','copper','terrazzo','glass','drafting','poster'],Array(12).fill(1))
 document.querySelector('#intro .line').after(soundButton());id('allApps').after(soundButton());label()
 }
