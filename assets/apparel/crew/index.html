@@ -157,6 +157,12 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
 </style>
 <link rel="stylesheet" href="./item-traits.css">
 <style id="shop-showroom-css">
+.walk-3d{position:relative;display:block;margin:14px 0 0;border:1px solid var(--lime);overflow:hidden;color:#fff;text-decoration:none}
+.walk-3d img{display:block;width:100%;height:clamp(120px,20vw,220px);object-fit:cover}
+.walk-3d span{position:absolute;inset:auto 0 0;padding:34px 14px 12px;background:linear-gradient(#0000,#000d)}
+.walk-3d strong{display:block;font-size:clamp(18px,2.4vw,26px);line-height:1.15}
+.walk-3d small{font-size:14px;color:#dfe2d8}
+.walk-3d:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 #selection .shop-nav{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:8px}
 .shop-nav>.shop-nav-group:last-child{justify-self:end}
 .shop-nav .work-label{border-left:1px solid #adb0a4;margin-left:5px;padding-left:11px;color:var(--lime);font:800 10px/1.3 "Segoe UI",sans-serif;letter-spacing:.13em}
@@ -234,6 +240,7 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
       <div class="shop-menu-panel">
         <nav class="shop-menu-list" aria-label="Browse shop">
           <a class="shop-menu-row" href="./showroom/?v=en2">Showroom &amp; workshop</a>
+          <a class="shop-menu-row" href="./showroom-3d/">3D shop tour</a>
           <a class="shop-menu-row" href="?crew=1" data-plan-crew>Build &amp; price your crew</a>
           <a class="shop-menu-row" href="?crew=1&amp;tpu=1" data-plan-crew data-open-tpu>TPU Lab</a>
           <div id="shop-cut-picker" role="group" aria-label="Filter by fit">
@@ -309,6 +316,7 @@ main{max-width:1120px;padding:0 clamp(4px,1.4vw,18px) 24px}
 </header>
 <section id="shop-home" hidden aria-label="Interactive showroom">
  <a class="cta" href="./showroom/?v=en2" hidden>Open showroom &amp; workshop</a>
+ <a class="walk-3d" href="./showroom-3d/"><img src="./showroom-3d/tile.webp" alt="" width="960" height="360" loading="lazy"><span><strong>Walk through the shop in 3D</strong><small>From the quay to the fitting room</small></span></a>
 </section>
 <nav class="nosmo-series" id="shop-ready" aria-label="NOSMO collections" hidden>
  <button type="button" data-range="Mandatory" aria-pressed="false" aria-label="Mandatory" aria-describedby="line-mandatory-desc"><span>Mandatory</span><small id="line-mandatory-desc">Standard fabrics, everyday build</small></button>
